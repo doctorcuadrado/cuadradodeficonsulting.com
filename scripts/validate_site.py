@@ -10,10 +10,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = (
-    ROOT / "index.html",
-    ROOT / "precision-performance" / "index.html",
-    ROOT / "precision-performance" / "terms.html",
+PAGES = tuple(
+    path for path in ROOT.rglob("*.html")
+    if not path.name.endswith(".dc.html") and ".git" not in path.parts
 )
 SKIP_SCHEMES = ("http:", "https:", "mailto:", "tel:", "data:", "javascript:")
 

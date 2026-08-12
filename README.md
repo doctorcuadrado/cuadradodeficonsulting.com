@@ -7,6 +7,7 @@ Sitio web estático oficial, listo para GitHub Pages.
 - `/` — página corporativa principal.
 - `/precision-performance/` — Precision Performance.
 - `/precision-performance/terms.html` — términos y condiciones.
+- `/precision-wellness/` — plataforma Precision Wellness Intelligence y sus programas especializados.
 
 ## Probar localmente
 
@@ -37,4 +38,10 @@ El archivo `CNAME` conserva el dominio personalizado. `_headers` documenta las c
 
 ## Archivos editables
 
-Los archivos con extensión `.dc.html` y los scripts `import_*.py` son fuentes de edición/importación. Las páginas que se publican son `index.html`, `precision-performance/index.html`, `precision-performance/terms.html` y sus recursos dentro de `precision-performance/assets/`.
+Los archivos con extensión `.dc.html` y los scripts de importación/exportación son fuentes de edición. Las páginas que se publican son `index.html`, `precision-wellness/index.html`, `precision-performance/index.html`, `precision-performance/terms.html` y sus respectivos recursos.
+
+Para regenerar el archivo autocontenido de Precision Wellness para Claude Design:
+
+```bash
+python3 precision-wellness/export_for_claude_design.py
+```
