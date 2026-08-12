@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<script src="./image-slot.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,16..72,300..500&amp;display=swap" rel="stylesheet">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precision Performance™ | Precision Health Intelligence by Cuadrado</title>
+<meta name="description" content="Plataforma insignia de Precision Health Intelligence de Cuadrado DeFi Consulting LLC para rendimiento y recuperación personalizada con contexto nutrigenómico.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cuadrado DeFi Consulting LLC">
+<meta property="og:title" content="Precision Performance™ | Precision Health Intelligence by Cuadrado">
+<meta property="og:description" content="Plataforma insignia de Precision Health Intelligence de Cuadrado para rendimiento y recuperación personalizada con contexto nutrigenómico.">
+<meta property="og:url" content="https://cuadradodeficonsulting.com/precision-performance/">
+<meta property="og:locale" content="es_PR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:ppPageOut .38s var(--brand-ease) both}
+  ::view-transition-new(root){animation:ppPageIn .52s var(--brand-ease) both}
+  @keyframes ppPageOut{to{opacity:0;filter:brightness(.72)}}
+  @keyframes ppPageIn{from{opacity:0;filter:brightness(.72)}to{opacity:1;filter:brightness(1)}}
+  body{margin:0;background:#070b12;color:#f4f0e8;font-family:"Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  ::selection{background:rgba(199,166,90,.28)}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+:root{
+  color-scheme:dark;
+  --brand-midnight:#070b12;
+  --brand-navy:#0b1018;
+  --brand-charcoal:#10131a;
+  --brand-gold:#c7a65a;
+  --brand-gold-light:#d8bc75;
+  --brand-ivory:#f4f0e8;
+  --brand-muted:#9ea7b4;
+  --brand-blue:#5f8fa8;
+  --brand-border:rgba(199,166,90,.18);
+  --brand-motion-fast:.28s;
+  --brand-motion-standard:.42s;
+  --brand-motion-reveal:.82s;
+  --brand-ease:cubic-bezier(.16,1,.3,1);
+}
+html,body{background:#070b12;max-width:100%}
+img,canvas{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid #c7a65a;outline-offset:3px;border-radius:6px}
+input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
+
+/* ---- Cuadrado parent brand → Precision Performance product system ---- */
+.pp-shell{
+  background:
+    linear-gradient(rgba(95,143,168,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(95,143,168,.018) 1px,transparent 1px),
+    var(--brand-midnight);
+  background-size:56px 56px;
+  animation:ppBrandEntry .68s var(--brand-ease) both;
+}
+@keyframes ppBrandEntry{from{opacity:.01}to{opacity:1}}
+.pp-header{border-bottom-color:var(--brand-border)!important}
+.pp-header-inner{max-width:1280px!important}
+.pp-master-brand{position:relative;display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--brand-ivory)}
+.pp-master-mark{display:inline-flex;width:27px;height:27px;flex:none;align-items:center;justify-content:center;border:1px solid rgba(199,166,90,.46);border-radius:50%}
+.pp-master-mark::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--brand-gold);box-shadow:0 0 12px rgba(199,166,90,.8)}
+.pp-master-copy{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+.pp-master-name{font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:.14em;color:var(--brand-gold)}
+.pp-master-sub{margin-top:4px;font-size:7.5px;font-weight:600;letter-spacing:.17em;color:#7f8997}
+.pp-parent-cue{position:absolute;left:37px;top:calc(100% + 5px);font-size:6.5px;font-weight:700;letter-spacing:.14em;color:#788392;white-space:nowrap;transition:color var(--brand-motion-fast) ease,transform var(--brand-motion-fast) var(--brand-ease)}
+.pp-master-brand:hover .pp-parent-cue{color:var(--brand-gold-light);transform:translateX(-2px)}
+.pp-master-brand:hover .pp-master-mark{border-color:var(--brand-gold);box-shadow:0 0 22px rgba(199,166,90,.1)}
+.pp-brand-divider{width:1px;height:28px;background:var(--brand-border);margin:0 2px}
+.pp-header-product{font-size:9px;font-weight:600;letter-spacing:.15em;color:var(--brand-ivory);white-space:nowrap}
+.pp-hero-endorsement{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:9.5px;font-weight:600;letter-spacing:.17em;color:#7f8997}
+.pp-hero-endorsement a{color:var(--brand-gold);text-decoration:none;border-bottom:1px solid rgba(199,166,90,.35);padding-bottom:2px}
+.pp-primary-action{
+  color:var(--brand-midnight)!important;
+  background:linear-gradient(110deg,var(--brand-gold-light),var(--brand-gold))!important;
+  border:1px solid var(--brand-gold)!important;
+  box-shadow:0 14px 38px rgba(199,166,90,.14)!important;
+  transition:transform var(--brand-motion-standard) var(--brand-ease),box-shadow var(--brand-motion-standard) var(--brand-ease),filter var(--brand-motion-standard) var(--brand-ease)!important;
+}
+.pp-primary-action:hover{transform:translateY(-3px)!important;filter:brightness(1.07);box-shadow:0 20px 50px rgba(199,166,90,.24)!important}
+.pp-footer-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:18px}
+.pp-footer-product{margin:2px 0 10px;color:var(--brand-ivory);font-size:13px;font-weight:650;letter-spacing:.17em}
+.pp-footer-endorsement{margin:0 0 14px!important;color:var(--brand-gold)!important;font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase}
+.pp-shell>footer{background:linear-gradient(rgba(95,143,168,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(95,143,168,.018) 1px,transparent 1px),var(--brand-midnight)!important;background-size:56px 56px!important}
+.pp-shell a,.pp-shell button{transition-timing-function:var(--brand-ease)!important}
+.pp-shell a:focus-visible,.pp-shell button:focus-visible{outline:2px solid var(--brand-gold-light);outline-offset:4px}
+.pp-route-transition{position:fixed;inset:0;z-index:5000;pointer-events:none;opacity:0;background:radial-gradient(ellipse 48% 48% at 50% 52%,rgba(199,166,90,.065),transparent 68%),var(--brand-midnight);transition:opacity .38s var(--brand-ease)}
+.pp-route-transition.is-active{opacity:1}
+
+/* Minimal product narrative */
+.ppm-hero{min-height:100svh;display:flex;align-items:center;padding:150px 32px 100px!important;position:relative;overflow:hidden}
+.ppm-hero-inner{position:relative;z-index:2;width:100%;max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);gap:7rem;align-items:center}
+.ppm-endorsement{margin:0 0 3.5rem;font-size:9px;font-weight:700;letter-spacing:.19em;line-height:1.7;color:#8c96a4;text-transform:uppercase}
+.ppm-endorsement a{color:var(--brand-gold);text-decoration:none;border-bottom:1px solid rgba(199,166,90,.3);padding-bottom:3px}
+.ppm-hero h1{margin:0;font-size:clamp(4.4rem,8vw,8.6rem);font-weight:650;letter-spacing:-.07em;line-height:.82}
+.ppm-hero h1 span{display:block}.ppm-hero h1 span:last-child{color:var(--brand-gold)}
+.ppm-subtitle{margin:3rem 0 0;font-family:'Newsreader',serif;font-style:italic;font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:1.12;color:#d3cdc2}
+.ppm-copy{max-width:570px;margin:1.7rem 0 0;font-size:1.05rem;line-height:1.7;color:var(--brand-muted)}
+.ppm-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:3rem}
+.ppm-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:100px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ppm-secondary-action{color:var(--brand-ivory);border:1px solid rgba(244,240,232,.22);transition:transform var(--brand-motion-standard) var(--brand-ease),border-color var(--brand-motion-standard) ease}
+.ppm-secondary-action:hover{transform:translateY(-3px);border-color:rgba(244,240,232,.48)}
+.ppm-dna{position:relative;width:100%;height:min(72vh,720px);min-height:520px;opacity:.72}
+.ppm-dna::before,.ppm-dna::after{content:'';position:absolute;inset:2% 25%;border-left:1px solid rgba(199,166,90,.48);border-right:1px solid rgba(95,143,168,.22);border-radius:50%}
+.ppm-dna::before{transform:rotate(18deg)}.ppm-dna::after{transform:rotate(-18deg)}
+.ppm-dna span{position:absolute;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(199,166,90,.38),transparent)}
+.ppm-dna span:nth-child(1){top:11%;transform:rotate(18deg)}.ppm-dna span:nth-child(2){top:24%;transform:rotate(-14deg)}.ppm-dna span:nth-child(3){top:37%;transform:rotate(9deg)}.ppm-dna span:nth-child(4){top:50%;transform:rotate(-5deg)}.ppm-dna span:nth-child(5){top:63%;transform:rotate(9deg)}.ppm-dna span:nth-child(6){top:76%;transform:rotate(-14deg)}.ppm-dna span:nth-child(7){top:89%;transform:rotate(18deg)}
+.ppm-section{padding:clamp(110px,11vw,160px) 32px;position:relative}
+.ppm-section-inner{max-width:1120px;margin:0 auto}
+.ppm-kicker{display:block;margin-bottom:3rem;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brand-gold)}
+.ppm-statement{max-width:940px;margin:0;font-size:clamp(3.1rem,6vw,6.8rem);font-weight:600;letter-spacing:-.06em;line-height:.92}
+.ppm-statement em{font-family:'Newsreader',serif;font-weight:400;color:#d3cdc2}
+.ppm-program-line{display:flex;justify-content:space-between;gap:4rem;align-items:end;margin-top:6rem;padding-top:2.2rem;border-top:1px solid var(--brand-border)}
+.ppm-program-line p{max-width:600px;margin:0;font-size:1.05rem;line-height:1.75;color:var(--brand-muted)}
+.ppm-program-line span{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#727d8c}
+.ppm-pathways{margin-top:4rem;border-top:1px solid rgba(255,255,255,.1)}
+.ppm-pathway{width:100%;display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,.8fr);gap:2rem;align-items:center;padding:1.8rem 0;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:none;color:var(--brand-ivory);font-family:inherit;text-align:left;cursor:pointer}
+.ppm-pathway-num{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--brand-gold)}
+.ppm-pathway-name{font-size:clamp(1.55rem,3vw,2.8rem);font-weight:550;letter-spacing:-.03em}
+.ppm-pathway-detail{font-size:.9rem;line-height:1.6;color:var(--brand-muted);opacity:0;transform:translateX(-10px);transition:opacity var(--brand-motion-standard) ease,transform var(--brand-motion-standard) var(--brand-ease)}
+.ppm-pathway:hover .ppm-pathway-detail,.ppm-pathway:focus-visible .ppm-pathway-detail,.ppm-pathway.is-open .ppm-pathway-detail{opacity:1;transform:translateX(0)}
+.ppm-coaches{background:linear-gradient(180deg,var(--brand-navy),var(--brand-midnight))}
+.ppm-coach-lead{margin:0;font-size:clamp(3.4rem,7vw,7.4rem);font-weight:600;letter-spacing:-.065em;line-height:.9}
+.ppm-coach-lead span{display:block}.ppm-coach-lead em{font-family:'Newsreader',serif;font-weight:400;color:var(--brand-gold)}
+.ppm-coach-principles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:7rem;border-top:1px solid var(--brand-border)}
+.ppm-principle{padding:2.5rem 3.5rem 0 0}.ppm-principle+.ppm-principle{padding-left:3.5rem;border-left:1px solid var(--brand-border)}
+.ppm-principle h3{margin:0;font-size:clamp(1.5rem,2.8vw,2.4rem);font-weight:600;letter-spacing:-.03em}.ppm-principle p{margin:1rem 0 0;max-width:260px;font-size:.92rem;line-height:1.65;color:var(--brand-muted)}
+.ppm-coach-cta{margin-top:5rem}
+.ppm-process{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5rem;border-top:1px solid var(--brand-border)}
+.ppm-step{padding:2.5rem 2.5rem 0 0}.ppm-step+.ppm-step{padding-left:2.5rem;border-left:1px solid var(--brand-border)}
+.ppm-step span{font-size:.68rem;font-weight:700;letter-spacing:.18em;color:var(--brand-gold)}.ppm-step h3{margin:2.4rem 0 0;font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:600}.ppm-step p{margin:1rem 0 0;font-size:.86rem;line-height:1.65;color:var(--brand-muted)}
+.ppm-assurance{margin-top:6rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);font-size:.72rem;line-height:1.8;letter-spacing:.08em;text-transform:uppercase;color:#697483}
+#solicitar>.pp-pad{border:0!important;background:transparent!important;padding-top:40px!important;padding-bottom:40px!important}
+
+/* ---- corner FAQ dock: support content stays outside the main narrative ---- */
+#faq.pp-faq-dock{position:fixed!important;right:24px;bottom:24px;z-index:220;width:auto;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important;scroll-margin:0}
+.pp-faq-dock-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid rgba(199,166,90,.46);border-radius:100px;background:rgba(7,11,18,.94);color:var(--brand-ivory);font:700 11px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 16px 40px rgba(0,0,0,.38);backdrop-filter:blur(16px);cursor:pointer;transition:transform var(--brand-motion-standard) var(--brand-ease),border-color var(--brand-motion-standard) ease,box-shadow var(--brand-motion-standard) ease}
+.pp-faq-dock-toggle:hover{transform:translateY(-2px);border-color:var(--brand-gold);box-shadow:0 20px 48px rgba(0,0,0,.44),0 0 26px rgba(199,166,90,.08)}
+.pp-faq-dock-toggle strong{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand-gold);color:var(--brand-midnight);font-size:13px}
+.pp-faq-panel{position:absolute!important;right:0;bottom:calc(100% + 12px);width:min(520px,calc(100vw - 48px));max-height:min(72vh,680px);margin:0!important;padding:28px 26px 22px!important;overflow:auto;border:1px solid rgba(199,166,90,.24);border-radius:20px;background:rgba(11,16,24,.985);box-shadow:0 30px 80px rgba(0,0,0,.58);backdrop-filter:blur(22px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.985);transform-origin:bottom right;transition:opacity var(--brand-motion-standard) ease,transform var(--brand-motion-standard) var(--brand-ease),visibility var(--brand-motion-standard) ease}
+.pp-faq-dock.is-open .pp-faq-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.pp-faq-panel>div:first-of-type{margin:0 44px 22px 0!important;text-align:left!important}
+.pp-faq-panel>div:first-of-type p{margin-bottom:8px!important}
+.pp-faq-panel>div:first-of-type h2{font-size:28px!important}
+.pp-faq-panel [data-faq-q]{padding:19px 14px!important;font-size:15px!important}
+.pp-faq-panel [data-faq-a]>div{padding:2px 14px 24px!important}
+.pp-faq-panel [data-faq-a] p,.pp-faq-panel [data-faq-a] li{font-size:13.5px!important}
+.pp-faq-panel [data-faq-more-toggle]{margin-top:22px!important;padding:13px 0!important}
+.pp-faq-dock-close{position:absolute;top:19px;right:19px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.03);color:var(--brand-muted);font:500 15px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:color var(--brand-motion-fast) ease,border-color var(--brand-motion-fast) ease,background var(--brand-motion-fast) ease}
+.pp-faq-dock-close:hover{color:var(--brand-ivory);border-color:rgba(199,166,90,.48);background:rgba(199,166,90,.07)}
+
+/* ---- responsive: every grid in the source is a fixed-column inline style ---- */
+@media (max-width:1024px){
+  .pp-g5{grid-template-columns:repeat(3,1fr)!important}
+  .pp-g4{grid-template-columns:repeat(2,1fr)!important}
+  .pp-split{grid-template-columns:1fr!important;gap:36px!important}
+  .pp-rail{display:none!important}
+}
+@media (max-width:860px){
+  header nav a[href^="#"]:not([data-open-eval]){display:none}
+  header > div{padding:14px 20px!important}
+  .pp-g3{grid-template-columns:repeat(2,1fr)!important}
+  section,footer{padding-left:20px!important;padding-right:20px!important}
+  .ppm-hero-inner{grid-template-columns:1fr;gap:5rem}
+  .ppm-dna{max-width:560px;margin:0 auto}
+  .ppm-program-line{display:block}.ppm-program-line span{display:block;margin-top:2rem}
+  .ppm-coach-principles{grid-template-columns:1fr}.ppm-principle,.ppm-principle+.ppm-principle{padding:2rem 0;border-left:0;border-bottom:1px solid var(--brand-border)}
+  .ppm-process{grid-template-columns:repeat(2,1fr)}.ppm-step{padding-bottom:2.5rem}.ppm-step:nth-child(3){border-left:0}
+}
+@media (max-width:640px){
+  .pp-header-inner{gap:10px!important}
+  .pp-master-sub,.pp-brand-divider,.pp-header-product{display:none!important}
+  .pp-parent-cue{display:none}
+  .pp-master-name{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--brand-gold-light);text-shadow:0 0 14px rgba(199,166,90,.22)}
+  .pp-master-mark{width:25px;height:25px}
+  .pp-product-nav{gap:8px!important}
+  .pp-product-nav [data-langtoggle] button{padding:6px 9px!important}
+  .pp-product-nav [data-open-eval]{padding:9px 13px!important;font-size:11.5px!important}
+  .pp-hero-endorsement{max-width:310px;line-height:1.6;margin-bottom:15px;color:#aeb6c1;font-weight:700}
+  .pp-hero-endorsement a{color:var(--brand-gold-light)}
+  .pp-g5,.pp-g4,.pp-g3,.pp-g2{grid-template-columns:1fr!important}
+  section{padding-top:76px!important;padding-bottom:76px!important}
+  section[data-screen-label="Hero"]{padding-top:128px!important}
+  section[data-screen-label="Hero"] h1{font-size:clamp(32px,8.6vw,52px)!important}
+  .ppm-hero{padding-top:124px!important;padding-bottom:76px!important;min-height:auto}
+  .ppm-hero-inner,.ppm-hero-inner>div{min-width:0}
+  section.ppm-hero[data-screen-label="Hero"] h1{font-size:clamp(3.45rem,15vw,4.4rem)!important}
+  .ppm-endorsement{margin-bottom:2.6rem}
+  .ppm-actions{width:100%;flex-direction:column}.ppm-actions a{width:100%;max-width:100%}
+  .ppm-dna{height:420px;min-height:420px}
+  .ppm-section{padding-top:92px!important;padding-bottom:92px!important}
+  .ppm-program-line{margin-top:4rem}
+  .ppm-pathway{grid-template-columns:52px 1fr;gap:1rem;padding:1.5rem 0}
+  .ppm-pathway-detail{grid-column:2;opacity:0;max-height:0;overflow:hidden;transform:none}
+  .ppm-pathway.is-open .ppm-pathway-detail,.ppm-pathway:focus-visible .ppm-pathway-detail{opacity:1;max-height:120px;margin-top:.2rem}
+  .ppm-coach-principles{margin-top:5rem}
+  .ppm-process{grid-template-columns:1fr}.ppm-step,.ppm-step+.ppm-step{padding:2rem 0;border-left:0;border-bottom:1px solid var(--brand-border)}
+  .pp-pad{padding:28px 20px!important}
+  [data-eval-card]{padding:36px 22px 30px!important}
+  [data-eval-overlay]{padding:20px 12px!important}
+  #faq.pp-faq-dock{right:14px;bottom:14px;padding:0!important}
+  .pp-faq-panel{width:calc(100vw - 28px);max-height:74vh;padding:24px 18px 18px!important;border-radius:18px}
+  .pp-faq-dock-toggle{min-height:46px;padding:11px 15px;font-size:10px}
+  .pp-faq-panel>div:first-of-type h2{font-size:25px!important}
+}
+
+</style>
+</helmet>
+<div class="pp-shell" style="position:relative;width:100%;overflow:hidden">
+
+<!-- ============ HEADER ============ -->
+<header class="pp-header" data-hd="" style="position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;border-bottom:1px solid rgba(255,255,255,0);background:rgba(7,11,18,0)">
+  <div class="pp-header-inner" style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0">
+    <a href="/" aria-label="Volver a Cuadrado DeFi Consulting" class="pp-master-brand">
+      <span class="pp-master-mark" aria-hidden="true"></span>
+      <span class="pp-master-copy"><span class="pp-master-name">CUADRADO</span><span class="pp-master-sub">DEFI CONSULTING LLC</span></span>
+      <span class="pp-parent-cue" data-en="← BACK TO CUADRADO">← VOLVER A CUADRADO</span>
+    </a>
+    <span class="pp-brand-divider" aria-hidden="true"></span>
+    <span class="pp-header-product">PRECISION PERFORMANCE™</span>
+    </div>
+    <nav class="pp-product-nav" style="display:flex;align-items:center;gap:26px">
+      <a href="#programa" style="font-size:13.5px;color:#9ea7b4;text-decoration:none;font-weight:500" data-en="Program">El programa</a>
+      <a href="#vias" style="font-size:13.5px;color:#9ea7b4;text-decoration:none;font-weight:500" data-en="Pathways">Vías analizadas</a>
+      <a href="#entrenadores" style="font-size:13.5px;color:#9ea7b4;text-decoration:none;font-weight:500" data-en="Trainers">Entrenadores</a>
+      <a href="#faq" style="font-size:13.5px;color:#9ea7b4;text-decoration:none;font-weight:500" data-en="FAQ">Preguntas</a>
+      <div data-langtoggle="" style="display:flex;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:100px;overflow:hidden">
+        <button data-lang="es" style="border:0;background:rgba(255,255,255,.9);color:#070b12;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:6px 11px;cursor:pointer">ES</button>
+        <button data-lang="en" style="border:0;background:transparent;color:#9ea7b4;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:6px 11px;cursor:pointer">EN</button>
+      </div>
+      <a href="#solicitar" class="pp-primary-action" data-open-eval="cliente" style="font-size:13px;font-weight:600;color:#070b12;background:#f4f0e8;padding:9px 18px;border-radius:100px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,255,255,.12)" data-en="Request evaluation">Solicitar evaluación</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 1 · HERO ============ -->
+<section class="ppm-hero" data-screen-label="Hero">
+  <canvas data-pulse="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.38;pointer-events:none"></canvas>
+  <div class="ppm-hero-inner">
+    <div data-reveal="">
+      <p class="ppm-endorsement">A PRECISION HEALTH INTELLIGENCE PLATFORM BY<br><a href="/">CUADRADO DEFI CONSULTING LLC</a></p>
+      <h1><span>Precision</span><span>Performance™</span></h1>
+      <p class="ppm-subtitle" data-en="Personalized performance and recovery program.">Programa de rendimiento y recuperación personalizada.</p>
+      <p class="ppm-copy" data-en="Train, recover and optimize according to your biology.">Entrena, recupérate y optimiza de acuerdo a tu biología.</p>
+      <div class="ppm-actions">
+        <a href="#solicitar" class="pp-primary-action" data-open-eval="cliente" data-en="Request evaluation">Solicitar evaluación</a>
+        <a href="#entrenadores" class="ppm-secondary-action" data-en="For coaches">Para entrenadores</a>
+      </div>
+    </div>
+    <div class="ppm-dna" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section class="ppm-section" id="programa">
+  <div class="ppm-section-inner">
+    <span class="ppm-kicker" data-en="PRECISION WITH CONTEXT">PRECISIÓN CON CONTEXTO</span>
+    <h2 class="ppm-statement" data-reveal=""><span data-en="Biology is not a verdict. ">La biología no es un resultado. </span><em data-en="It is context.">Es contexto.</em></h2>
+    <div class="ppm-program-line" data-reveal="">
+      <p data-en="Genetic information, goals, training, nutrition and lifestyle are interpreted together to build a clearer performance strategy.">Información genética, objetivos, entrenamiento, nutrición y estilo de vida se interpretan en conjunto para construir una estrategia de rendimiento más clara.</p>
+      <span data-en="Whole-person interpretation">Interpretación de la persona completa</span>
+    </div>
+  </div>
+</section>
+
+<section class="ppm-section" id="vias" style="background:#0b1018">
+  <div class="ppm-section-inner">
+    <span class="ppm-kicker" data-en="WHAT WE ANALYZE">LO QUE ANALIZAMOS</span>
+    <h2 class="ppm-statement" data-reveal="" data-en="Eight signals. One integrated view.">Ocho señales. Una visión integrada.</h2>
+    <div class="ppm-pathways" data-reveal="">
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">01</span><span class="ppm-pathway-name" data-en="Nutrition">Nutrición</span><span class="ppm-pathway-detail" data-en="How biological context can inform nutritional strategy.">Contexto biológico para orientar la estrategia nutricional.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">02</span><span class="ppm-pathway-name" data-en="Recovery">Recuperación</span><span class="ppm-pathway-detail" data-en="Individual context for training load and recovery.">Contexto individual para carga y recuperación.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">03</span><span class="ppm-pathway-name" data-en="Metabolism">Metabolismo</span><span class="ppm-pathway-detail" data-en="Energy use and relevant metabolic pathways.">Uso de energía y vías metabólicas relevantes.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">04</span><span class="ppm-pathway-name" data-en="Sleep">Sueño</span><span class="ppm-pathway-detail" data-en="Patterns connected to rest and recovery context.">Patrones vinculados al contexto de descanso y recuperación.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">05</span><span class="ppm-pathway-name" data-en="Stress">Estrés</span><span class="ppm-pathway-detail" data-en="Context around stress response and adaptation.">Contexto sobre respuesta al estrés y adaptación.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">06</span><span class="ppm-pathway-name" data-en="Caffeine Response">Respuesta a cafeína</span><span class="ppm-pathway-detail" data-en="Individual differences in caffeine response.">Diferencias individuales en la respuesta a la cafeína.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">07</span><span class="ppm-pathway-name" data-en="Micronutrients">Micronutrientes</span><span class="ppm-pathway-detail" data-en="Relevant pathways for micronutrient context.">Vías relevantes para el contexto de micronutrientes.</span></button>
+      <button class="ppm-pathway" type="button"><span class="ppm-pathway-num">08</span><span class="ppm-pathway-name" data-en="Performance">Rendimiento</span><span class="ppm-pathway-detail" data-en="Training and performance context across the whole profile.">Contexto de entrenamiento y rendimiento del perfil completo.</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="ppm-section ppm-coaches" id="entrenadores">
+  <div class="ppm-section-inner">
+    <span class="ppm-kicker" data-en="FOR COACHES">PARA ENTRENADORES</span>
+    <h2 class="ppm-coach-lead" data-reveal=""><span data-en="You lead the training.">Tú diriges el entrenamiento.</span><em data-en="We add biological context.">Nosotros añadimos contexto biológico.</em></h2>
+    <div class="ppm-coach-principles" data-reveal="">
+      <div class="ppm-principle"><h3 data-en="Personalize">Personaliza</h3><p data-en="Add individual context to programming conversations.">Añade contexto individual a las conversaciones de programación.</p></div>
+      <div class="ppm-principle"><h3 data-en="Differentiate">Diferencia</h3><p data-en="Offer a more precise experience without replacing your expertise.">Ofrece una experiencia más precisa sin sustituir tu experiencia.</p></div>
+      <div class="ppm-principle"><h3 data-en="Understand">Comprende</h3><p data-en="See training, recovery and nutrition through a broader lens.">Observa entrenamiento, recuperación y nutrición desde una perspectiva más amplia.</p></div>
+    </div>
+    <div class="ppm-coach-cta"><a href="#solicitar" class="pp-primary-action" data-open-eval="entrenador" style="display:inline-flex;padding:16px 30px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase" data-en="Partner with Precision Performance">Asóciate con Precision Performance</a></div>
+  </div>
+</section>
+
+<section class="ppm-section" id="proceso">
+  <div class="ppm-section-inner">
+    <span class="ppm-kicker" data-en="HOW IT WORKS">CÓMO FUNCIONA</span>
+    <h2 class="ppm-statement" data-reveal="" data-en="Four steps. Clear direction.">Cuatro pasos. Dirección clara.</h2>
+    <div class="ppm-process" data-reveal="">
+      <div class="ppm-step"><span>01</span><h3 data-en="Evaluate">Evalúa</h3><p data-en="Goals, history and informed consent.">Objetivos, historial y consentimiento informado.</p></div>
+      <div class="ppm-step"><span>02</span><h3 data-en="Analyze">Analiza</h3><p data-en="Non-invasive sample processed by an independent accredited laboratory.">Muestra no invasiva procesada por un laboratorio externo acreditado.</p></div>
+      <div class="ppm-step"><span>03</span><h3 data-en="Build">Construye</h3><p data-en="Professional interpretation becomes your personalized Blueprint™.">La interpretación profesional se convierte en tu Blueprint™ personalizado.</p></div>
+      <div class="ppm-step"><span>04</span><h3 data-en="Apply">Aplica</h3><p data-en="Review findings and define practical next steps.">Revisa hallazgos y define próximos pasos prácticos.</p></div>
+    </div>
+    <p class="ppm-assurance" data-en="Non-invasive sample · independent accredited laboratory · informed consent · professional interpretation · no guaranteed outcomes">Muestra no invasiva · laboratorio externo acreditado · consentimiento informado · interpretación profesional · sin resultados garantizados</p>
+  </div>
+</section>
+
+<div hidden data-pp-archive="true">
+<section data-screen-label="Hero" style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:160px 32px 100px;overflow:hidden">
+  <canvas data-pulse="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75;pointer-events:none"></canvas>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 42%,rgba(199,166,90,.10),transparent 70%);pointer-events:none"></div>
+  <div style="position:relative;max-width:960px;display:flex;flex-direction:column;align-items:center">
+    <div class="pp-hero-endorsement" data-reveal=""><span>A PRECISION HEALTH PLATFORM BY</span><a href="/">CUADRADO DEFI CONSULTING LLC</a></div>
+    <div data-reveal="" style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid rgba(255,255,255,.14);border-radius:100px;margin-bottom:34px;background:rgba(255,255,255,.02)">
+      <span style="width:5px;height:5px;border-radius:50%;background:#c7a65a;box-shadow:0 0 8px rgba(199,166,90,.9)"></span>
+      <span style="font-size:11.5px;letter-spacing:.2em;font-weight:600;color:#d3cdc2" data-en="PRECISION PERFORMANCE MEDICINE">MEDICINA DE RENDIMIENTO DE PRECISIÓN</span>
+
+    </div>
+    <h1 data-reveal="" style="margin:0;font-size:clamp(52px,8.4vw,110px);font-weight:700;letter-spacing:-.035em;line-height:.96">Precision&nbsp;Performance<span style="font-size:.32em;font-weight:500;vertical-align:super;color:#7f8997">™</span></h1>
+    <p data-reveal="" style="margin:22px 0 0;font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:clamp(19px,2.4vw,26px);color:#d3cdc2;letter-spacing:.01em" data-en="Personalized Performance &amp; Recovery Program">Programa de Rendimiento y Recuperación Personalizada</p>
+    <p data-reveal="" style="margin:30px auto 0;max-width:640px;font-size:clamp(17px,1.7vw,20px);line-height:1.6;color:#9ea7b4;font-weight:400" data-en="Train, recover and optimize according to your biology.">Entrena, recupérate y optimiza de acuerdo a tu biología.</p>
+    <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:42px">
+      <a href="#solicitar" class="pp-primary-action" data-open-eval="cliente" style="font-size:15px;font-weight:600;color:#070b12;background:#f4f0e8;padding:15px 30px;border-radius:100px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,255,255,.14)" data-en="Request your evaluation">Solicitar evaluación</a>
+      <a href="#entrenadores" style="font-size:15px;font-weight:600;color:#f4f0e8;background:transparent;border:1px solid rgba(255,255,255,.2);padding:15px 30px;border-radius:100px;text-decoration:none;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.04)" data-en="For trainers &amp; gyms">Para entrenadores y gimnasios</a>
+    </div>
+    <div data-reveal="" style="margin-top:56px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-size:12.5px;letter-spacing:.14em;color:#697483;font-weight:500">
+      <span data-en="GENOMICS">GENÓMICA</span><span style="color:#343c48">·</span>
+      <span data-en="SPORTS SCIENCE">CIENCIA DEL DEPORTE</span><span style="color:#343c48">·</span>
+      <span data-en="PRECISION MEDICINE">MEDICINA DE PRECISIÓN</span>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#697483">
+    <span style="font-size:10.5px;letter-spacing:.24em;font-weight:600" data-en="SCROLL">DESLIZA</span>
+    <span style="width:1px;height:34px;background:linear-gradient(#697483,transparent)"></span>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section data-screen-label="Trust Bar" style="position:relative;padding:56px 32px 36px;background:#0b1018;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden">
+  <canvas data-biowaves="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div style="position:relative;max-width:1120px;margin:0 auto">
+    <div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch">
+      <div style="flex:1 1 280px;display:flex;align-items:center;gap:16px;padding:14px 30px;justify-content:center;text-align:left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" style="flex:none" aria-hidden="true">
+          <path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6L12 2.5Z" stroke-linejoin="round"></path>
+          <path d="M8.5 12.2l2.4 2.4L15.5 10" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:14px;font-weight:600;line-height:1.35;color:#f4f0e8" data-en="Specialized processing">Procesamiento especializado</span>
+          <span style="font-size:12.5px;line-height:1.5;color:#7f8997" data-en="Analysis performed by an accredited third-party laboratory under applicable quality standards.">Análisis realizado por un laboratorio externo certificado bajo estándares aplicables de calidad.</span>
+        </div>
+      </div>
+      <div style="flex:1 1 280px;display:flex;align-items:center;gap:16px;padding:14px 30px;justify-content:center;text-align:left;border-left:1px solid rgba(255,255,255,.1)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" style="flex:none" aria-hidden="true">
+          <path d="M12 21s7-6.1 7-11.6A7 7 0 0 0 5 9.4C5 14.9 12 21 12 21Z" stroke-linejoin="round"></path>
+          <circle cx="12" cy="9.4" r="2.4"></circle>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:14px;font-weight:600;line-height:1.35;color:#f4f0e8" data-en="Professional care from Puerto Rico">Atención profesional desde Puerto Rico</span>
+          <span style="font-size:12.5px;line-height:1.5;color:#7f8997" data-en="Assessment, interpretation and guidance provided by Kevin M. Rivera Cuadrado, PharmD, a licensed pharmacist in Puerto Rico.">Evaluación, interpretación y acompañamiento ofrecidos por el Dr. Rivera Cuadrado, PharmD, farmacéutico licenciado en Puerto Rico.</span>
+        </div>
+      </div>
+      <div style="flex:1 1 280px;display:flex;align-items:center;gap:16px;padding:14px 30px;justify-content:center;text-align:left;border-left:1px solid rgba(255,255,255,.1)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" style="flex:none" aria-hidden="true">
+          <rect x="5" y="10.5" width="14" height="10" rx="2"></rect>
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-linecap="round"></path>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:14px;font-weight:600;line-height:1.35;color:#f4f0e8" data-en="Encrypted protection &amp; controlled access">Protección cifrada y acceso controlado</span>
+          <span style="font-size:12.5px;line-height:1.5;color:#7f8997" data-en="Information managed with access controls and protection measures designed for sensitive data.">Información gestionada mediante controles de acceso y medidas de protección diseñadas para datos sensibles.</span>
+        </div>
+      </div>
+    </div>
+    <p data-reveal="" style="margin:26px 0 0;text-align:center;font-size:12px;line-height:1.6;color:#697483" data-en="Genetic analysis is performed by a third-party laboratory. Precision Human Institute™ manages the experience, professional interpretation and development of the Precision Performance Blueprint™.">El análisis genético es realizado por un laboratorio externo. Precision Human Institute™ administra la experiencia, la interpretación profesional y el desarrollo del Precision Performance Blueprint™.</p>
+  </div>
+</section>
+
+<!-- ============ TARGET STRIP ============ -->
+<section style="position:relative;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:56px 32px;background:#0b1018;overflow:hidden">
+  <div style="position:relative;max-width:1120px;margin:0 auto">
+    <p data-reveal="" style="margin:0 0 24px;text-align:center;font-size:11.5px;letter-spacing:.22em;color:#697483;font-weight:600" data-en="DESIGNED FOR">DISEÑADO PARA</p>
+    <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <span style="font-size:14px;color:#e8e8ea;border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:12px 24px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.4);background:rgba(199,166,90,.05)" data-en="Strength &amp; body composition athletes">Atletas de fuerza y composición corporal</span>
+      <span style="font-size:14px;color:#e8e8ea;border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:12px 24px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.4);background:rgba(199,166,90,.05)" data-en="Endurance athletes">Atletas de resistencia</span>
+      <span style="font-size:14px;color:#e8e8ea;border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:12px 24px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.4);background:rgba(199,166,90,.05)" data-en="Committed gym members">Miembros de gimnasio comprometidos</span>
+      <span style="font-size:14px;color:#e8e8ea;border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:12px 24px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.4);background:rgba(199,166,90,.05)" data-en="Trainers &amp; performance coaches">Entrenadores y coaches de rendimiento</span>
+      <span style="font-size:14px;color:#e8e8ea;border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:12px 24px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.4);background:rgba(199,166,90,.05)" data-en="High-performing professionals">Profesionales de alto desempeño</span>
+    </div>
+    <p data-reveal="" style="margin:26px 0 0;text-align:center;font-size:14.5px;line-height:1.6;color:#7f8997" data-en="For people who want to better understand their individual response to training, nutrition and recovery.">Para personas que desean comprender mejor su respuesta individual al entrenamiento, la nutrición y la recuperación.</p>
+  </div>
+</section>
+
+<!-- ============ 2 · WHY GENERIC FITNESS FAILS ============ -->
+<section data-screen-label="Problem" style="padding:120px 32px">
+  <div style="max-width:1120px;margin:0 auto">
+    <div style="max-width:740px;margin:0 auto 24px;text-align:center">
+      <p data-reveal="" style="margin:0 0 20px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="THE PROBLEM">EL PROBLEMA</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.14"><span data-en="The generic approach ignores ">El enfoque genérico ignora </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="your individual biology.">tu biología individual.</span></h2>
+      <p data-reveal="" data-en="Most programs are built around averages. Yet each person can respond differently to training, nutrition, rest and the stimuli of their environment." style="margin:26px 0 0;font-size:18px;line-height:1.7;color:#9ea7b4">La mayoría de los programas se construyen alrededor de promedios. Sin embargo, cada persona puede responder de manera diferente al entrenamiento, la nutrición, el descanso y los estímulos de su entorno.</p>
+      <p data-reveal="" data-en="When a strategy doesn't account for your individual characteristics, it can be harder to identify what to adjust, what to keep, and what needs a different kind of attention." style="margin:16px 0 0;font-size:15px;line-height:1.65;color:#7a7a80">Cuando una estrategia no considera tus características individuales, puede ser más difícil identificar qué ajustar, qué mantener y qué necesita una atención diferente.</p>
+    </div>
+
+    <div class="pp-g3" data-reveal="" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px">
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a6.7 6.7 0 0 0 9.2 9.2Z" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Inconsistent recovery">Recuperación inconsistente</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="The same training load can produce different responses between people. Sleep, stress, physical history, nutrition and certain biological predispositions can influence recovery.">Una misma carga de entrenamiento puede producir respuestas diferentes entre personas. El sueño, el estrés, el historial físico, la nutrición y ciertas predisposiciones biológicas pueden influir en la recuperación.</p>
+      </div>
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M4 17 9 10l4 3 6-8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Fatigue &amp; limited adaptation">Fatiga y adaptación limitada</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Increasing volume or intensity doesn't always produce better results. Without an individualized strategy, it can be hard to tell progress apart from overload and the need for recovery.">Aumentar el volumen o la intensidad no siempre produce mejores resultados. Sin una estrategia individualizada, puede ser difícil distinguir entre progreso, sobrecarga y necesidad de recuperación.</p>
+      </div>
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Performance plateau">Estancamiento en el rendimiento</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="When a program doesn't account for your individual response, results can stall even with discipline and consistency. The issue isn't always effort — it can be precision.">Cuando el programa no considera la respuesta individual, los resultados pueden detenerse aunque exista disciplina y consistencia. El problema no siempre es falta de esfuerzo; puede ser falta de precisión.</p>
+      </div>
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M9 20V10M15 20V4" stroke-linecap="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Misaligned training">Entrenamiento mal alineado</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Not everyone responds the same way to strength, power, endurance, volume or frequency. Using a strategy designed for a different profile can reduce training efficiency.">No todas las personas responden igual a fuerza, potencia, resistencia, volumen o frecuencia. Utilizar una estrategia diseñada para otro perfil puede reducir la eficiencia del entrenamiento.</p>
+      </div>
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.2"></circle><path d="M12 3.8v16.4M3.8 12h16.4" stroke-linecap="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Nutrition based on averages">Nutrición basada en promedios</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="General recommendations don't always account for differences in metabolism, tolerance, and sensitivity to nutrients, caffeine, fats or carbohydrates.">Las recomendaciones generales no siempre consideran diferencias en metabolismo, tolerancia, sensibilidad a nutrientes, cafeína, grasas o carbohidratos.</p>
+      </div>
+      <div style="padding:30px 26px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.3);box-shadow:0 16px 32px rgba(0,0,0,.26)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="5"></rect><path d="M7 12h10" stroke-linecap="round"></path></svg>
+        <h3 style="margin:16px 0 10px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Supplementation without context">Suplementación sin contexto</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Choosing supplements based on trends, advertising or general advice can lead to decisions that are unnecessary or not relevant to each person's goals and circumstances.">Elegir suplementos por tendencias, publicidad o recomendaciones generales puede llevar a decisiones innecesarias o poco relevantes para los objetivos y circunstancias de cada persona.</p>
+      </div>
+    </div>
+
+    <div class="pp-pad" data-reveal="" style="margin-top:18px;padding:44px 44px;border:1px solid rgba(199,166,90,.3);border-radius:16px;background:linear-gradient(135deg,rgba(199,166,90,.1),rgba(199,166,90,.02))">
+      <span style="font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.1em;color:#c7a65a" data-en="THE SHIFT">EL CAMBIO</span>
+      <h3 style="margin:16px 0 14px;font-size:clamp(21px,2.4vw,28px);font-weight:600;color:#f4f0e8;letter-spacing:-.01em;line-height:1.25" data-en="From general recommendations to more informed decisions.">De recomendaciones generales a decisiones más informadas.</h3>
+      <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#c1c1c6;max-width:640px" data-en="Precision Performance™ integrates genetic information, personal goals, lifestyle and professional judgment to help you build a more individualized, applicable strategy.">Precision Performance™ integra información genética, objetivos personales, estilo de vida y criterio profesional para ayudarte a construir una estrategia más individualizada y aplicable.</p>
+      <p style="margin:0;font-size:17px;line-height:1.6;font-weight:500;color:#f4f0e8" data-en="It's not about training more.&lt;br&gt;It's about better understanding what you're trying to optimize.">No se trata de entrenar más.<br>Se trata de comprender mejor qué estás intentando optimizar.</p>
+    </div>
+
+    <div class="pp-pad" data-reveal="" style="margin-top:44px;padding:40px 44px;border-top:1px solid rgba(255,255,255,.1);text-align:center">
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.22em;color:#7f8997;font-weight:600" data-en="THE DIFFERENCE">LA DIFERENCIA</p>
+      <h3 style="margin:0 0 16px;font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.25;color:#f4f0e8" data-en="Your genes don't determine your destiny.&lt;br&gt;They provide context.">Tus genes no determinan tu destino.<br>Aportan contexto.</h3>
+      <p style="margin:0 auto;max-width:660px;font-size:15px;line-height:1.7;color:#9ea7b4" data-en="Genetics represents one part of the equation. Precision Performance™ also considers your goals, relevant history, habits, environment and experience to interpret results within a fuller context.">La genética representa una parte de la ecuación. Precision Performance™ considera también tus objetivos, historial relevante, hábitos, ambiente y experiencia para interpretar los resultados dentro de un contexto más completo.</p>
+      <p style="margin:20px auto 0;max-width:660px;font-size:12px;line-height:1.6;color:#697483" data-en="Genetic results reflect predispositions and associations, not absolute predictions. Performance, health and training response depend on multiple factors.">Los resultados genéticos reflejan predisposiciones y asociaciones, no predicciones absolutas. El rendimiento, la salud y la respuesta al entrenamiento dependen de múltiples factores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · WHY BIOLOGY MATTERS ============ -->
+<section id="archived-programa" style="padding:130px 32px;background:#0b1018;border-top:1px solid rgba(255,255,255,.06);scroll-margin-top:70px">
+  <div style="max-width:1220px;margin:0 auto">
+    <div style="max-width:760px;margin:0 auto 72px;text-align:center">
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="WHY BIOLOGY MATTERS">POR QUÉ IMPORTA TU BIOLOGÍA</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-shadow:none;text-rendering:optimizeLegibility"><span data-en="Genetics is ">La genética es </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="only one part.">solo una parte.</span></h2>
+      <p data-reveal="" data-en="Your genetic information provides context, but it doesn't tell the whole story. Precision Performance™ integrates multiple dimensions of your life to build a more individualized, practical and relevant strategy." style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#9ea7b4;text-shadow:none">Tu información genética aporta contexto, pero no cuenta toda la historia. Precision Performance™ integra múltiples dimensiones de tu vida para construir una estrategia más individualizada, práctica y relevante.</p>
+    </div>
+    <div class="pp-g5" data-reveal="" style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:stretch;position:relative">
+      <div class="pp-rail" style="position:absolute;top:57px;left:9%;right:29%;height:1px;background:linear-gradient(90deg,transparent,rgba(199,166,90,.28),rgba(199,166,90,.28))"></div>
+      <div style="padding:34px 24px;min-height:206px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;text-align:center;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <div style="width:40px;height:40px;margin:0 auto 20px;border-radius:50%;border:1px solid rgba(199,166,90,.4);display:flex;align-items:center;justify-content:center;color:#c7a65a;font-family:ui-monospace,monospace;font-size:13px;flex:none">01</div>
+        <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:600" data-en="Genetic information">Información genética</h3>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Variants related to nutrition, training, recovery and performance.">Variantes relacionadas con nutrición, entrenamiento, recuperación y rendimiento.</p>
+      </div>
+      <div style="padding:34px 24px;min-height:206px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;text-align:center;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <div style="width:40px;height:40px;margin:0 auto 20px;border-radius:50%;border:1px solid rgba(199,166,90,.4);display:flex;align-items:center;justify-content:center;color:#c7a65a;font-family:ui-monospace,monospace;font-size:13px;flex:none">02</div>
+        <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:600" data-en="Personal goals">Objetivos personales</h3>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Strength, body composition, endurance, recovery and specific performance.">Fuerza, composición corporal, resistencia, recuperación y rendimiento específico.</p>
+      </div>
+      <div style="padding:34px 24px;min-height:206px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;text-align:center;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <div style="width:40px;height:40px;margin:0 auto 20px;border-radius:50%;border:1px solid rgba(199,166,90,.4);display:flex;align-items:center;justify-content:center;color:#c7a65a;font-family:ui-monospace,monospace;font-size:13px;flex:none">03</div>
+        <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:600" data-en="Training history">Historial de entrenamiento</h3>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Experience, load, preferences, prior injuries and response to previous programs.">Experiencia, cargas, preferencias, lesiones previas y respuesta a programas anteriores.</p>
+      </div>
+      <div style="padding:34px 24px;min-height:206px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;text-align:center;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <div style="width:40px;height:40px;margin:0 auto 20px;border-radius:50%;border:1px solid rgba(199,166,90,.4);display:flex;align-items:center;justify-content:center;color:#c7a65a;font-family:ui-monospace,monospace;font-size:13px;flex:none">04</div>
+        <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:600" data-en="Nutrition &amp; lifestyle">Nutrición y estilo de vida</h3>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Diet, sleep, stress, schedule, habits, tolerances and everyday environment.">Alimentación, sueño, estrés, horarios, hábitos, tolerancias y entorno cotidiano.</p>
+      </div>
+      <div style="padding:34px 24px;min-height:206px;display:flex;flex-direction:column;border:1px solid rgba(199,166,90,.24);border-radius:14px;text-align:center;background:linear-gradient(160deg,rgba(199,166,90,.07),rgba(199,166,90,.02));transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.42)">
+        <div style="width:40px;height:40px;margin:0 auto 20px;border-radius:50%;background:#c7a65a;display:flex;align-items:center;justify-content:center;color:#070b12;font-weight:700;flex:none">★</div>
+        <span style="display:block;margin-bottom:6px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#c7a65a" data-en="THE RESULT">EL RESULTADO</span>
+        <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:700" data-en="Your integrated strategy">Tu estrategia integrada</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#c1c1c6" data-en="A Precision Performance Blueprint™ designed to turn all of that information into clear, actionable recommendations.">Un Precision Performance Blueprint™ diseñado para convertir toda esa información en recomendaciones claras y aplicables.</p>
+      </div>
+    </div>
+    <p data-reveal="" style="margin:44px 0 0;text-align:center;font-size:19px;line-height:1.6;font-weight:500;color:#f4f0e8" data-en="Your genes provide context.&lt;br&gt;Your complete story defines the strategy.">Tus genes aportan contexto.<br>Tu historia completa define la estrategia.</p>
+    <p data-reveal="" style="margin:16px 0 0;text-align:center;font-size:12px;line-height:1.6;color:#697483;max-width:640px;margin-left:auto;margin-right:auto" data-en="Genetics reflects associations and predispositions. It does not, on its own, determine performance, health or individual response.">La genética refleja asociaciones y predisposiciones. No determina por sí sola el rendimiento, la salud ni la respuesta individual.</p>
+  </div>
+</section>
+
+<!-- ============ 4 · PATHWAYS ============ -->
+<section id="archived-vias" style="padding:120px 32px;position:relative;overflow:hidden;scroll-margin-top:70px">
+  <canvas data-constellation="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none"></canvas>
+  <div style="position:relative;max-width:1120px;margin:0 auto">
+    <div style="max-width:760px;margin:0 auto 60px;text-align:center">
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="PRECISION PATHWAYS">VÍAS DE PRECISIÓN</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1"><span data-en="The pathways we integrate ">Las vías que integramos </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="into your strategy">en tu estrategia</span></h2>
+      <p data-reveal="" data-en="We analyze variants and biological pathways related to performance, nutrition and recovery to integrate them with your goals, history and lifestyle. You won't receive a gene list — you'll receive context to build your Blueprint™." style="margin:22px 0 0;font-size:17px;line-height:1.65;color:#9ea7b4">Analizamos variantes y vías biológicas relacionadas con rendimiento, nutrición y recuperación para integrarlas con tus objetivos, historial y estilo de vida. No recibirás una lista de genes, sino contexto para construir tu Blueprint™.</p>
+    </div>
+    <div class="pp-g4" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease;box-shadow:0 0 0 rgba(0,0,0,0)" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><path d="M9 20V10M15 20V4" stroke-linecap="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Power &amp; muscle composition">Potencia y composición muscular</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">ACTN3 · ACE</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Variants related to muscle characteristics, power, strength and response to different training stimuli.">Variantes relacionadas con características musculares, potencia, fuerza y respuesta a diferentes estímulos de entrenamiento.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a6.7 6.7 0 0 0 9.2 9.2Z" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Endurance &amp; aerobic capacity">Resistencia y capacidad aeróbica</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">NFIA-AS2 · ADRB3 · PPARGC1A</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Pathways associated with aerobic adaptation, energy utilization and response to endurance training.">Vías asociadas con adaptación aeróbica, utilización de energía y respuesta al entrenamiento de resistencia.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><path d="M4 17 9 10l4 3 6-8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Recovery &amp; oxidative stress">Recuperación y estrés oxidativo</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">GSTP1 · NFE2L2</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Information related to antioxidant mechanisms, physical stress response and recovery processes.">Información relacionada con mecanismos antioxidantes, respuesta al estrés físico y procesos de recuperación.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" stroke-linecap="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Appetite, satiety &amp; behavior">Apetito, saciedad y conducta</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">BDNF · LEPR · FTO</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Variants associated with satiety signaling, appetite regulation and factors that can influence adherence to a nutritional strategy.">Variantes asociadas con señales de saciedad, regulación del apetito y factores que pueden influir en la adherencia a una estrategia nutricional.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.2"></circle><path d="M12 8v4l2.6 2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Effort perception &amp; pain sensitivity">Percepción del esfuerzo y sensibilidad al dolor</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">COMT</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Information related to catecholamine processing, effort perception and individual differences in pain sensitivity.">Información relacionada con el procesamiento de catecolaminas, la percepción del esfuerzo y diferencias individuales en sensibilidad al dolor.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><path d="M12 3.5 5 6v6c0 4.4 3 7.5 7 8.5 4-1 7-4.1 7-8.5V6l-7-2.5Z" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Connective tissue &amp; injury predisposition">Tejido conectivo y predisposición a lesiones</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">COL5A1 · COL1A1 · WNT16</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Variants associated with connective tissue, bone structure and possible predispositions relevant to recovery and training planning.">Variantes asociadas con tejido conectivo, estructura ósea y posibles predisposiciones relevantes para recuperación y planificación del entrenamiento.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="5"></rect><path d="M7 12h10" stroke-linecap="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Caffeine response">Respuesta a la cafeína</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">CYP1A2 · ADORA2A</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Information on caffeine metabolism, individual sensitivity and possible differences in sleep, anxiety and performance.">Información sobre metabolismo de cafeína, sensibilidad individual y posibles diferencias en sueño, ansiedad y rendimiento.</p>
+      </div>
+      <div style="padding:26px 22px;min-height:196px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><circle cx="6" cy="6" r="1.6"></circle><circle cx="18" cy="6" r="1.6"></circle><circle cx="6" cy="18" r="1.6"></circle><circle cx="18" cy="18" r="1.6"></circle><path d="M12 12 6 6M12 12l6-6M12 12 6 18M12 12l6 6" stroke-linecap="round"></path></svg>
+        <h3 style="margin:14px 0 6px;font-size:16px;font-weight:600;color:#f4f0e8" data-en="Vitamins &amp; nutrient response">Vitaminas y respuesta a nutrientes</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:#697483;font-family:ui-monospace,monospace;letter-spacing:.05em">FUT2 · MTHFR · FADS1</p>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#7f8997" data-en="Variants related to vitamin D, vitamin B12, folate, omega-3 and other relevant nutritional responses.">Variantes relacionadas con vitamina D, vitamina B12, folato, omega-3 y otras respuestas nutricionales relevantes.</p>
+      </div>
+    </div>
+    <p data-reveal="" data-en="These pathways are illustrative. The final panel is selected and interpreted according to each participant's goals, background and individual context." style="margin:32px 0 0;text-align:center;font-size:12.5px;color:#697483;font-style:italic;font-family:'Newsreader',serif">Estas vías son ilustrativas. El panel final se selecciona e interpreta según los objetivos, antecedentes y contexto individual de cada participante.</p>
+    <p data-reveal="" data-en="Genetic associations reflect population-level predispositions and do not, on their own, determine performance, health or training response." style="margin:12px 0 0;text-align:center;font-size:11.5px;color:#586271;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.6"><br></p>
+  </div>
+</section>
+
+<!-- ============ 5 · WHAT CLIENTS RECEIVE ============ -->
+<section style="padding:130px 32px;background:#0b1018;border-top:1px solid rgba(255,255,255,.06)">
+  <div style="max-width:1120px;margin:0 auto">
+    <div style="max-width:760px;margin:0 auto 60px;text-align:center">
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="WHAT YOU RECEIVE">LO QUE RECIBES</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1"><span data-en="Your Precision Performance ">Tu Precision Performance </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="Blueprint™">Blueprint™</span></h2>
+      <p data-reveal="" data-en="This is not a report you're left to decode. Your genetic data is interpreted and integrated with your goals, training, nutrition and lifestyle into a personalized system — and explained to you directly in a private consultation." style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#9ea7b4">No es un reporte que debas descifrar por tu cuenta. Tu información genética se interpreta e integra con tus objetivos, entrenamiento, nutrición y estilo de vida en un sistema personalizado — y se te explica directamente en una consulta privada.</p>
+    </div>
+    <div class="pp-g3" data-reveal="" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div style="padding:30px 24px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.32);box-shadow:0 16px 34px rgba(0,0,0,.28)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" stroke-linecap="round"></path></svg>
+        <span style="display:block;margin-top:16px;font-family:ui-monospace,monospace;font-size:12px;color:#c7a65a">01</span>
+        <h3 style="margin:14px 0 12px;font-size:17px;font-weight:600;color:#f4f0e8" data-en="Initial assessment &amp; sample collection">Evaluación inicial y toma de muestra</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="We begin with an assessment of your goals, lifestyle, training experience and relevant background. During the visit, a simple cheek-swab sample is collected.">Comenzamos con una evaluación de tus objetivos, estilo de vida, experiencia de entrenamiento e información relevante. Durante el encuentro se realiza una toma sencilla de muestra mediante hisopo bucal.</p>
+      </div>
+      <div style="padding:30px 24px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.32);box-shadow:0 16px 34px rgba(0,0,0,.28)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M9 20V10M15 20V4M6 20v-5" stroke-linecap="round"></path></svg>
+        <span style="display:block;margin-top:16px;font-family:ui-monospace,monospace;font-size:12px;color:#c7a65a">02</span>
+        <h3 style="margin:14px 0 12px;font-size:17px;font-weight:600;color:#f4f0e8" data-en="Training Blueprint">Blueprint de entrenamiento</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Personalized recommendations on strength, endurance, power, volume, frequency and recovery, based on the tendencies identified in your genetic profile.">Recomendaciones personalizadas sobre fuerza, resistencia, potencia, volumen, frecuencia y recuperación, basadas en las tendencias identificadas en tu perfil genético.</p>
+      </div>
+      <div style="padding:30px 24px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.32);box-shadow:0 16px 34px rgba(0,0,0,.28)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><circle cx="6" cy="6" r="1.6"></circle><circle cx="18" cy="6" r="1.6"></circle><circle cx="6" cy="18" r="1.6"></circle><circle cx="18" cy="18" r="1.6"></circle><path d="M12 12 6 6M12 12l6-6M12 12 6 18M12 12l6 6" stroke-linecap="round"></path></svg>
+        <span style="display:block;margin-top:16px;font-family:ui-monospace,monospace;font-size:12px;color:#c7a65a">03</span>
+        <h3 style="margin:14px 0 12px;font-size:17px;font-weight:600;color:#f4f0e8" data-en="Nutrition &amp; Supplementation Blueprint">Blueprint de nutrición y suplementación</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Individualized considerations on macronutrients, micronutrients, caffeine, metabolic response and evidence-based supplementation, always accounting for your personal context.">Consideraciones individualizadas sobre macronutrientes, micronutrientes, cafeína, respuesta metabólica y suplementación basada en evidencia, siempre considerando tu contexto personal.</p>
+      </div>
+      <div style="padding:30px 24px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.32);box-shadow:0 16px 34px rgba(0,0,0,.28)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M12 3.5 5 6v6c0 4.4 3 7.5 7 8.5 4-1 7-4.1 7-8.5V6l-7-2.5Z" stroke-linejoin="round"></path></svg>
+        <span style="display:block;margin-top:16px;font-family:ui-monospace,monospace;font-size:12px;color:#c7a65a">04</span>
+        <h3 style="margin:14px 0 12px;font-size:17px;font-weight:600;color:#f4f0e8" data-en="Recovery &amp; Prevention Blueprint">Blueprint de recuperación y prevención</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#7f8997" data-en="Insight into recovery, sleep, stress, connective tissue, bone health and potential predispositions related to injury risk and training adaptation.">Información orientada a la recuperación, sueño, estrés, tejido conectivo, salud ósea y posibles predisposiciones relacionadas con lesiones y adaptación al entrenamiento.</p>
+      </div>
+      <div style="grid-column:span 1;padding:30px 24px;border:1px solid rgba(199,166,90,.3);border-radius:14px;background:linear-gradient(160deg,rgba(199,166,90,.12),rgba(199,166,90,.02));transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease" style-hover="transform:translateY(-4px);border-color:rgba(199,166,90,.5);box-shadow:0 16px 34px rgba(199,166,90,.14)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M4 6h13M4 12h9M4 18h6" stroke-linecap="round"></path><path d="m17.5 15.5 2 2 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="display:block;margin-top:16px;font-family:ui-monospace,monospace;font-size:12px;color:#c7a65a">05</span>
+        <h3 style="margin:14px 0 12px;font-size:17px;font-weight:600;color:#f4f0e8" data-en="Private results consultation">Consulta privada de resultados</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#c1c1c6" data-en="A private 30-minute session with Kevin M. Rivera Cuadrado, PharmD, to walk through your results, answer your questions and turn the information into clear, actionable next steps.">Una consulta el Dr. Rivera Cuadrado, PharmD, para explicar tus resultados, contestar preguntas y convertir la información en próximos pasos claros y aplicables.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 6 · WHY TRAINERS PARTNER ============ -->
+<section id="archived-entrenadores" style="padding:130px 32px;scroll-margin-top:70px">
+  <div style="max-width:1120px;margin:0 auto">
+    <div style="max-width:760px;margin:0 auto 64px;text-align:center">
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="FOR TRAINERS &amp; GYM OWNERS">PARA ENTRENADORES Y DUEÑOS DE GIMNASIO</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.15;text-shadow:none"><span data-en="Elevate your service. ">Eleva tu servicio. </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="Differentiate your methodology.">Diferencia tu metodología.</span></h2>
+      <p data-reveal="" data-en="You bring the relationship, the practical experience and the training execution. We bring the genetic assessment, professional interpretation and a Blueprint™ designed to help you personalize each client's strategy." style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#9ea7b4;text-shadow:none">Tú aportas la relación, la experiencia práctica y la ejecución del entrenamiento. Nosotros aportamos la evaluación genética, la interpretación profesional y un Blueprint™ diseñado para ayudarte a personalizar la estrategia de cada cliente.</p>
+    </div>
+
+    <div class="pp-g4" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:56px">
+      <div style="padding:28px;min-height:186px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M12 3 20 12 12 21 4 12Z" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 8px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Differentiate your offer">Diferencia tu propuesta</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#7f8997" data-en="Integrate a personalized performance experience that adds scientific and technological depth to your current services.">Integra una experiencia de rendimiento personalizada que añade profundidad científica y tecnológica a tus servicios actuales.</p>
+      </div>
+      <div style="padding:28px;min-height:186px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" stroke-linecap="round"></path></svg>
+        <h3 style="margin:14px 0 8px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Strengthen the client experience">Fortalece la experiencia del cliente</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#7f8997" data-en="Help your clients better understand their training, nutrition and recovery through recommendations organized around their individual context.">Ayuda a tus clientes a comprender mejor su entrenamiento, nutrición y recuperación mediante recomendaciones organizadas alrededor de su contexto individual.</p>
+      </div>
+      <div style="padding:28px;min-height:186px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M4 17 9 10l4 3 6-8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 8px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Create a new line of value">Crea una nueva línea de valor</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#7f8997" data-en="Offer Precision Performance™ as a complementary service within your gym, coaching practice or transformation program.">Ofrece Precision Performance™ como un servicio complementario dentro de tu gimnasio, coaching o programa de transformación.</p>
+      </div>
+      <div style="padding:28px;min-height:186px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.2"></circle><path d="m15 9-4.2 2.8L9 16l4.2-2.8Z" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:14px 0 8px;font-size:16.5px;font-weight:600;color:#f4f0e8" data-en="Reduce trial and error">Reduce el ensayo y error</h3>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#7f8997" data-en="Use additional information to guide conversations on volume, recovery, nutrition and other adjustments, without relying solely on generic recommendations.">Utiliza información adicional para orientar conversaciones sobre volumen, recuperación, nutrición y otros ajustes, sin depender únicamente de recomendaciones genéricas.</p>
+      </div>
+    </div>
+
+    <div class="pp-pad" data-reveal="" style="border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:48px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)">
+      <p style="margin:0 0 14px;text-align:center;font-size:11.5px;letter-spacing:.22em;color:#7f8997;font-weight:600" data-en="HOW THE PARTNERSHIP WORKS">CÓMO FUNCIONA LA ALIANZA</p>
+      <h3 style="margin:0 0 40px;text-align:center;font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.35;color:#f4f0e8"><span data-en="You lead the training. ">Tú diriges el entrenamiento. </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="We expand the context.">Nosotros ampliamos el contexto.</span></h3>
+      <div class="pp-g4" style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
+        <div class="pp-rail" style="position:absolute;top:19px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,rgba(199,166,90,.35),rgba(199,166,90,.35),transparent)"></div>
+        <div style="text-align:center;position:relative">
+          <span style="display:flex;width:38px;height:38px;margin:0 auto;border-radius:50%;background:#0b1018;border:1px solid rgba(199,166,90,.4);align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:13px;color:#c7a65a;position:relative;z-index:1">01</span>
+          <h4 style="margin:16px 0 6px;font-size:15.5px;font-weight:600;color:#f4f0e8" data-en="You refer the client">Refieres al cliente</h4>
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#7f8997" data-en="You introduce Precision Performance™ as a complementary tool within the relationship you've already built.">Presentas Precision Performance™ como una herramienta complementaria dentro de la relación que ya has construido.</p>
+          <span style="display:inline-block;font-size:12.5px;font-weight:600;color:#c7a65a" data-en="You keep the relationship.">Tú mantienes la relación.</span>
+        </div>
+        <div style="text-align:center;position:relative">
+          <span style="display:flex;width:38px;height:38px;margin:0 auto;border-radius:50%;background:#0b1018;border:1px solid rgba(199,166,90,.4);align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:13px;color:#c7a65a;position:relative;z-index:1">02</span>
+          <h4 style="margin:16px 0 6px;font-size:15.5px;font-weight:600;color:#f4f0e8" data-en="We conduct the assessment">Realizamos la evaluación</h4>
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#7f8997" data-en="We coordinate the visit, review goals and relevant background, and collect the sample via a cheek swab.">Coordinamos el encuentro, revisamos objetivos e información relevante y realizamos la toma de muestra mediante hisopo bucal.</p>
+          <span style="display:inline-block;font-size:12.5px;font-weight:600;color:#c7a65a" data-en="We manage the process.">Nosotros administramos el proceso.</span>
+        </div>
+        <div style="text-align:center;position:relative">
+          <span style="display:flex;width:38px;height:38px;margin:0 auto;border-radius:50%;background:#0b1018;border:1px solid rgba(199,166,90,.4);align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:13px;color:#c7a65a;position:relative;z-index:1">03</span>
+          <h4 style="margin:16px 0 6px;font-size:15.5px;font-weight:600;color:#f4f0e8" data-en="We build the Blueprint™">Creamos el Blueprint™</h4>
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#7f8997" data-en="We integrate the genetic information with the participant's goals, training history, nutrition and lifestyle.">Integramos la información genética con los objetivos, historial de entrenamiento, nutrición y estilo de vida del participante.</p>
+          <span style="display:inline-block;font-size:12.5px;font-weight:600;color:#c7a65a" data-en="We turn data into context.">Convertimos datos en contexto.</span>
+        </div>
+        <div style="text-align:center;position:relative">
+          <span style="display:flex;width:38px;height:38px;margin:0 auto;border-radius:50%;background:#0b1018;border:1px solid rgba(199,166,90,.4);align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:13px;color:#c7a65a;position:relative;z-index:1">04</span>
+          <h4 style="margin:16px 0 6px;font-size:15.5px;font-weight:600;color:#f4f0e8" data-en="You apply the strategy">Aplican la estrategia</h4>
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#7f8997" data-en="The client receives a private results consultation, and the trainer uses the Blueprint™ to help personalize their programming within their own professional judgment.">El cliente recibe una consulta privada de resultados y el entrenador utiliza el Blueprint™ como apoyo para personalizar su programación dentro de su propio criterio profesional.</p>
+          <span style="display:inline-block;font-size:12.5px;font-weight:600;color:#c7a65a" data-en="You keep leading the training.">Tú continúas liderando el entrenamiento.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pp-pad" data-reveal="" style="margin-top:40px;padding:44px;border:1px solid rgba(255,255,255,.1);border-radius:20px;text-align:center;background:rgba(255,255,255,.015)">
+      <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="A PARTNERSHIP, NOT A REPLACEMENT">UNA ALIANZA, NO UN REEMPLAZO</p>
+      <h3 style="margin:0 0 14px;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-.01em;color:#f4f0e8" data-en="Your expertise stays at the center.">Tu experiencia sigue al centro.</h3>
+      <p style="margin:0 auto;max-width:640px;font-size:15px;line-height:1.7;color:#9ea7b4" data-en="Precision Performance™ does not replace the trainer. It adds a layer of information that can enrich planning, improve client communication and strengthen a more personalized service experience.">Precision Performance™ no reemplaza al entrenador. Añade una capa de información que puede enriquecer la planificación, mejorar la comunicación con el cliente y fortalecer una experiencia de servicio más personalizada.</p>
+      <p style="margin:18px auto 0;max-width:640px;font-size:12px;line-height:1.6;color:#697483" data-en="Each Blueprint™ is interpreted and contextualized for the individual, and designed to be applied alongside the trainer's professional judgment and each participant's goals and circumstances.">Cada Blueprint™ se interpreta y contextualiza para la persona, y está diseñado para aplicarse junto con el criterio profesional del entrenador y los objetivos y circunstancias de cada participante.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px">
+        <a href="#solicitar" data-open-eval="entrenador" style="font-size:15px;font-weight:600;color:#070b12;background:#c7a65a;padding:15px 30px;border-radius:100px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 36px rgba(199,166,90,.3)" data-en="Become a partner trainer">Convertirme en entrenador aliado</a>
+        <a href="#faq" style="font-size:15px;font-weight:600;color:#f4f0e8;background:transparent;border:1px solid rgba(255,255,255,.22);padding:15px 30px;border-radius:100px;text-decoration:none;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)" data-en="Learn about the partnership model">Conocer el modelo de alianza</a>
+      </div>
+      <p style="margin:22px 0 0;font-size:12.5px;color:#697483" data-en="Program available to personal trainers, performance coaches, private studios and select gyms.">Programa disponible para entrenadores personales, coaches de rendimiento, estudios privados y gimnasios seleccionados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · FOUNDER ============ -->
+<section style="padding:130px 32px;background:#0b1018;border-top:1px solid rgba(255,255,255,.06);position:relative">
+  <div class="pp-split" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:0.85fr 1.15fr;gap:72px;align-items:center">
+    <div data-reveal="" style="position:relative">
+      <div style="aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.08)">
+        <image-slot id="founder-portrait" shape="rect" placeholder="Foto del fundador"></image-slot>
+      </div>
+      <div style="position:absolute;bottom:18px;left:18px;right:18px;padding:14px 16px;border-radius:10px;background:rgba(8,8,10,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)">
+        <p style="margin:0;font-size:13px;font-weight:600;color:#f4f0e8;line-height:1.4" data-en="Kevin M. Rivera Cuadrado, PharmD">Kevin M. Rivera Cuadrado, PharmD</p>
+        <p style="margin:3px 0 0;font-size:11px;line-height:1.5;color:#7f8997" data-en="Founder · Licensed Pharmacist, Puerto Rico">Fundador · Farmacéutico licenciado, Puerto Rico</p>
+        <p style="margin:2px 0 0;font-size:10.5px;line-height:1.5;color:#7a7a80" data-en="University of Puerto Rico Medical Sciences Campus, School of Pharmacy">Egresado del Recinto de Ciencias Médicas, Universidad de Puerto Rico, Escuela de Farmacia</p>
+        <p style="margin:2px 0 0;font-size:10.5px;line-height:1.5;color:#7a7a80" data-en="Precision medicine, pharmacogenomics &amp; nutrigenomics">Medicina de precisión, farmacogenómica y nutrigenómica</p>
+      </div>
+    </div>
+    <div>
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="THE FOUNDER">EL FUNDADOR</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.12"><span data-en="Clinical science.">Ciencia clínica.</span> <span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="Lived experience.">Experiencia vivida.</span></h2>
+      <p data-reveal="" data-en="Precision Performance™ was founded by Kevin M. Rivera Cuadrado, PharmD, a licensed pharmacist in Puerto Rico and graduate of the University of Puerto Rico Medical Sciences Campus, School of Pharmacy, with training in human biology, pharmacology and precision medicine." style="margin:26px 0 0;font-size:18.5px;line-height:1.7;color:#c1c1c6">Precision Performance™ fue creado por Kevin M. Rivera Cuadrado, PharmD, farmacéutico licenciado en Puerto Rico y egresado del Recinto de Ciencias Médicas de la Universidad de Puerto Rico, Escuela de Farmacia, con formación en biología humana, farmacología y medicina de precisión.</p>
+      <p data-reveal="" data-en="But this program was not born only from books, scientific studies or lab results. It was born from a personal experience facing a chronic condition, profound changes in the body, and years searching for answers beyond the traditional trial-and-error approach." style="margin:20px 0 0;font-size:17px;line-height:1.7;color:#9ea7b4">Pero este programa no nació únicamente de libros, estudios científicos o resultados de laboratorio. Nació de una experiencia personal enfrentando una condición crónica, cambios profundos en el cuerpo y años buscando respuestas más allá del enfoque tradicional de ensayo y error.</p>
+      <p data-reveal="" data-en="That experience left a clear lesson:" style="margin:20px 0 0;font-size:17px;line-height:1.7;color:#9ea7b4">Esa experiencia dejó una lección clara:</p>
+      <div data-reveal="" style="margin:28px 0 0;padding:6px 0 6px 26px;border-left:2px solid #c7a65a">
+        <p data-en="The human body does not respond to averages. It responds to its own biology." style="margin:0;font-size:21px;line-height:1.5;font-weight:500;color:#f4f0e8;letter-spacing:-.005em">El cuerpo humano no responde a promedios.<br>Responde a su propia biología.</p>
+      </div>
+      <p data-reveal="" data-en="Precision Performance™ integrates genetic information, personal goals, lifestyle and professional judgment to transform complex data into clear, applicable recommendations." style="margin:28px 0 0;font-size:17px;line-height:1.7;color:#9ea7b4">Precision Performance™ integra información genética, objetivos personales, estilo de vida y criterio profesional para transformar datos complejos en recomendaciones claras y aplicables.</p>
+      <p data-reveal="" data-en="It was not designed for the average athlete.&lt;br&gt;It was designed for the person who wants to understand their body and train with greater precision." style="margin:20px 0 0;font-size:17px;line-height:1.7;color:#9ea7b4">No fue diseñado para el atleta promedio.<br>Fue diseñado para la persona que quiere comprender su cuerpo y entrenar con mayor precisión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · METHODOLOGY ============ -->
+<section style="padding:120px 32px 148px;position:relative;overflow:hidden">
+  <canvas data-biowaves-faint="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5"></canvas>
+  <div style="position:relative;max-width:1120px;margin:0 auto">
+    <div style="max-width:740px;margin:0 auto 60px;text-align:center">
+      <p data-reveal="" style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="METHODOLOGY">METODOLOGÍA</p>
+      <h2 data-reveal="" style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.15;text-shadow:none"><span data-en="Rigorous science, ">Ciencia rigurosa, </span><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2" data-en="interpreted with professional judgment.">interpretada con criterio profesional.</span></h2>
+      <p data-reveal="" data-en="We don't interpret genes in isolation — we interpret the whole person. Your genetics are one layer of context; the value lies in integrating them with your goals, training, nutrition, supplementation, lifestyle and relevant history to build recommendations made for you." style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#9ea7b4;text-shadow:none">No interpretamos genes de forma aislada — interpretamos a la persona completa. Tu genética es una capa de contexto; el verdadero valor está en integrarla con tus objetivos, entrenamiento, nutrición, suplementación, estilo de vida e historial relevante para construir recomendaciones hechas para ti.</p>
+    </div>
+    <div class="pp-g3" data-reveal="" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div class="pp-pad" style="padding:38px 32px;min-height:210px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.4-4.4" stroke-linecap="round"></path></svg>
+        <h3 style="margin:18px 0 10px;font-size:18px;font-weight:600" data-en="Evidence with context">Evidencia con contexto</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#7f8997" data-en="We work from variants and biological pathways backed by scientific research — weighing what each association can, and cannot, tell us about you.">Partimos de variantes y vías biológicas respaldadas por investigación científica, sopesando lo que cada asociación puede —y no puede— decir sobre ti.</p>
+      </div>
+      <div class="pp-pad" style="padding:38px 32px;min-height:210px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" stroke-linecap="round"></path></svg>
+        <h3 style="margin:18px 0 10px;font-size:18px;font-weight:600" data-en="Professional interpretation">Interpretación profesional</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#7f8997" data-en="Kevin M. Rivera Cuadrado, PharmD — a licensed pharmacist in Puerto Rico — reviews the results together with your goals, relevant history, training, nutrition and lifestyle.">Kevin M. Rivera Cuadrado, PharmD —farmacéutico licenciado en Puerto Rico— revisa los resultados junto con tus objetivos, historial relevante, entrenamiento, nutrición y estilo de vida.</p>
+      </div>
+      <div class="pp-pad" style="padding:38px 32px;min-height:210px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.015);transition:transform .3s ease,border-color .3s ease" style-hover="transform:translateY(-3px);border-color:rgba(199,166,90,.32)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7a65a" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <h3 style="margin:18px 0 10px;font-size:18px;font-weight:600" data-en="From data to action">De los datos a la acción</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#7f8997" data-en="You receive a personalized Precision Performance Blueprint™ and a private 1-hour consultation to review the findings, answer questions and define next steps.">Recibes un Precision Performance Blueprint™ personalizado y una consulta privada de 1 hora para revisar los hallazgos, aclarar preguntas y definir próximos pasos.</p>
+      </div>
+    </div>
+    <p data-reveal="" style="margin:44px 0 0;text-align:center;font-size:17px;line-height:1.6;font-weight:500;color:#f4f0e8" data-en="We don't hand you conclusions based on a single gene.&lt;br&gt;We build context around the whole person.">No entregamos conclusiones basadas en un solo gen.<br>Construimos contexto alrededor de la persona completa.</p>
+    <p data-reveal="" style="margin:16px 0 0;text-align:center;font-size:12px;line-height:1.6;color:#697483;max-width:640px;margin-left:auto;margin-right:auto" data-en="Results are interpreted within each participant's individual context to develop personalized recommendations based on available evidence — and reviewed together in a private consultation.">Los resultados se interpretan dentro del contexto individual de cada participante para desarrollar recomendaciones personalizadas basadas en la evidencia disponible — y se revisan en conjunto durante una consulta privada.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ · CORNER SUPPORT DOCK ============ -->
+</div>
+<section id="faq" class="pp-faq-dock" aria-label="Preguntas frecuentes">
+  <button class="pp-faq-dock-toggle" type="button" data-faq-dock-toggle="" aria-expanded="false" aria-controls="faq-dock-panel"><strong aria-hidden="true">?</strong><span data-en="FAQ">PREGUNTAS FRECUENTES</span></button>
+  <div id="faq-dock-panel" class="pp-faq-panel" data-faq-dock-panel="" aria-hidden="true">
+    <button class="pp-faq-dock-close" type="button" data-faq-dock-close="" aria-label="Cerrar preguntas frecuentes">✕</button>
+    <div style="text-align:center;margin-bottom:64px">
+      <p style="margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="QUESTIONS">PREGUNTAS</p>
+      <h2 style="margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-shadow:none" data-en="Frequently asked questions">Preguntas frecuentes</h2>
+    </div>
+
+    <div data-faq="" style="display:flex;flex-direction:column;gap:0">
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-01" id="faq-q-01" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="What is Precision Performance™?">¿Qué es Precision Performance™?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-01" role="region" aria-labelledby="faq-q-01" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Precision Performance™ is a personalized performance and recovery program that integrates genetic information, goals, training history, nutrition and lifestyle.">Precision Performance™ es un programa personalizado de rendimiento y recuperación que integra información genética, objetivos, historial de entrenamiento, nutrición y estilo de vida.</p>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The purpose isn't to hand you just a genetic test — it's to turn multiple sources of information into a Precision Performance Blueprint™ with clear, actionable recommendations.">El propósito no es entregarte únicamente una prueba genética, sino convertir distintas fuentes de información en un Precision Performance Blueprint™ con recomendaciones claras y aplicables.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-02" id="faq-q-02" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="How does the process work?">¿Cómo funciona el proceso?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-02" role="region" aria-labelledby="faq-q-02" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The process begins with an initial assessment to understand your goals, experience, habits and relevant background.">El proceso comienza con una evaluación inicial para conocer tus objetivos, experiencia, hábitos e información relevante.</p>
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="During the visit, a simple sample is collected via a cheek swab. The sample is sent to a specialized third-party laboratory for processing.">Durante el encuentro se realiza una toma sencilla de muestra mediante hisopo bucal. La muestra se envía a un laboratorio externo especializado para su procesamiento.</p>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Afterward, results are reviewed within your individual context, your Precision Performance Blueprint™ is developed, and a private 30-minute consultation is scheduled to walk you through the findings and next steps.">Después, los resultados se revisan dentro de tu contexto individual, se desarrolla tu Precision Performance Blueprint™ y se coordina una consulta privada de 30 minutos para explicarte los hallazgos y próximos pasos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-03" id="faq-q-03" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="What do I actually receive?">¿Qué recibo exactamente?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-03" role="region" aria-labelledby="faq-q-03" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="You receive a personalized Precision Performance Blueprint™ that may include considerations related to:">Recibes un Precision Performance Blueprint™ personalizado que puede incluir consideraciones relacionadas con:</p>
+            <ul style="margin:0 0 16px;padding:0 0 0 20px;list-style:none">
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="training &amp; adaptation">entrenamiento y adaptación</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="nutrition &amp; nutrient response">nutrición y respuesta a nutrientes</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="recovery &amp; sleep">recuperación y sueño</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="caffeine">cafeína</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="evidence-based supplementation">suplementación basada en evidencia</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="connective tissue &amp; relevant predispositions">tejido conectivo y predisposiciones relevantes</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:0;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="habits &amp; lifestyle">hábitos y estilo de vida</span></li>
+            </ul>
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="It also includes a private 30-minute consultation with Kevin M. Rivera Cuadrado, PharmD, to review the results and answer your questions.">También incluye una consulta privada de 30 minutos con Kevin M. Rivera Cuadrado, PharmD, para revisar los resultados y aclarar preguntas.</p>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="You're never handed a raw gene list. Every finding is interpreted, contextualized and explained to you personally.">Nunca recibes una lista de genes en crudo. Cada hallazgo se interpreta, se contextualiza y se te explica personalmente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-04" id="faq-q-04" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="Does the test diagnose diseases?">¿La prueba diagnostica enfermedades?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-04" role="region" aria-labelledby="faq-q-04" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Your results are interpreted within your individual context — not delivered as a diagnosis.">Tus resultados se interpretan dentro de tu contexto individual; no se entregan como un diagnóstico.</p>
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="They do not diagnose disease, do not determine your current health status, and do not replace a medical evaluation, diagnosis or treatment.">No diagnostican enfermedades, no determinan el estado actual de salud y no sustituyen una evaluación, diagnóstico o tratamiento médico.</p>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The variants analyzed reflect associations and predispositions that should be interpreted alongside other personal factors.">Las variantes analizadas reflejan asociaciones y predisposiciones que deben interpretarse junto con otros factores personales.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-05" id="faq-q-05" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="How long do results take?">¿Cuánto tardan los resultados?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-05" role="region" aria-labelledby="faq-q-05" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Results can take up to three weeks from the time the sample is received and accepted for processing by the laboratory.">Los resultados pueden tardar hasta tres semanas desde que la muestra es recibida y aceptada para procesamiento por el laboratorio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-06" id="faq-q-06" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="How is my information protected?">¿Cómo se protege mi información?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-06" role="region" aria-labelledby="faq-q-06" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Information is managed with access controls and protection measures designed for sensitive data.">La información se gestiona mediante controles de acceso y medidas de protección diseñadas para datos sensibles.</p>
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Genetic analysis is performed by a specialized third-party provider. Precision Human Institute™ uses the results to develop your Blueprint™ and provide the professional consultation.">El análisis genético es realizado por un proveedor externo especializado. Precision Human Institute™ utiliza los resultados para desarrollar el Blueprint™ y ofrecer la consulta profesional.</p>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Any additional storage, transfer or use of information follows the participant's consent, applicable privacy policies and corresponding agreements.">Cualquier almacenamiento adicional, transferencia o uso de la información debe realizarse según el consentimiento del participante, las políticas de privacidad aplicables y los acuerdos correspondientes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-07" id="faq-q-07" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+          <span data-en="What does the founding athlete price include?">¿Qué incluye el precio de fundador?</span>
+          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+        </button>
+        <div data-faq-a="" id="faq-a-07" role="region" aria-labelledby="faq-q-07" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+          <div style="max-width:800px;padding:6px 26px 34px 26px">
+            <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The founding athlete price of $1,795 includes:">El precio de fundador de $1,795 incluye:</p>
+            <ul style="margin:0 0 16px;padding:0;list-style:none">
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="initial assessment">evaluación inicial</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="cheek-swab sample collection">toma de muestra mediante hisopo bucal</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="genetic processing">procesamiento genético</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="professional results review">revisión profesional de resultados</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="your personalized Precision Performance Blueprint™">Precision Performance Blueprint™ personalizado</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="a private 30-minute results consultation">consulta privada de resultados de 30 minutos</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="recommendations on training, nutrition, recovery and supplementation within the program's scope">recomendaciones relacionadas con entrenamiento, nutrición, recuperación y suplementación dentro del alcance del programa</span></li>
+              <li style="position:relative;padding-left:16px;margin-bottom:0;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="personalized attention throughout the process">atención personalizada directa con el Dr. Rivera Cuadrado, PharmD</span></li>
+            </ul>
+            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The founding price is available to a limited number of participants during the program's initial stage.">El precio de fundador está disponible para un número limitado de participantes durante la etapa inicial del programa.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:4px">
+      <button data-faq-more-toggle="" aria-expanded="false" aria-controls="faq-more-panel" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:none;border:1px solid rgba(199,166,90,.28);border-radius:100px;color:#c7a65a;font-family:inherit;padding:16px 0;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.1em;margin-top:36px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.55);background:rgba(199,166,90,.06)">
+        <span data-faq-more-label-closed="" data-en="SEE MORE QUESTIONS">VER MÁS PREGUNTAS</span>
+        <span data-faq-more-label-open="" data-en="SEE FEWER QUESTIONS" style="display:none">VER MENOS PREGUNTAS</span>
+        <span data-faq-more-icon="" style="font-size:15px;transition:transform .3s ease">↓</span>
+      </button>
+      <div data-faq-more="" id="faq-more-panel" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease">
+        <div data-faq="" style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-09" id="faq-q-09" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+              <span data-en="Does it replace my trainer, physician or nutritionist?">¿Reemplaza a mi entrenador, médico o nutricionista?</span>
+              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+            </button>
+            <div data-faq-a="" id="faq-a-09" role="region" aria-labelledby="faq-q-09" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+              <div style="max-width:800px;padding:6px 26px 34px 26px">
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="No. Precision Performance™ is designed to complement the work of trainers and healthcare professionals.">No. Precision Performance™ está diseñado para complementar el trabajo de entrenadores y profesionales de la salud.</p>
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Your trainer continues to lead your training programming and execution. The Blueprint™ provides additional information that can be used within their own professional judgment.">Tu entrenador continúa liderando la programación y ejecución del entrenamiento. El Blueprint™ aporta información adicional que puede utilizarse dentro de su propio criterio profesional.</p>
+                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Medical, diagnostic or therapeutic decisions should be handled by the corresponding professional.">Las decisiones médicas, diagnósticas o terapéuticas deben ser atendidas por el profesional correspondiente.</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-10" id="faq-q-10" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+              <span data-en="How does the trainer partnership work?">¿Cómo funciona la alianza con entrenadores?</span>
+              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+            </button>
+            <div data-faq-a="" id="faq-a-10" role="region" aria-labelledby="faq-q-10" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+              <div style="max-width:800px;padding:6px 26px 34px 26px">
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The trainer refers the client and keeps the training relationship.">El entrenador refiere al cliente y mantiene la relación de entrenamiento.</p>
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Precision Human Institute™ manages the assessment, sample collection, interpretation and Blueprint™ development.">Precision Human Institute™ administra la evaluación, la toma de muestra, la interpretación y el desarrollo del Blueprint™.</p>
+                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="After the results consultation, the trainer can use that information to help personalize their programming, always considering physical condition, goals and the client's real response.">Después de la consulta de resultados, el entrenador puede utilizar esa información como apoyo para personalizar su programación, siempre considerando la condición física, los objetivos y la respuesta real del cliente.</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-11" id="faq-q-11" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+              <span data-en="What happens if the sample can't be processed?">¿Qué ocurre si la muestra no puede procesarse?</span>
+              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+            </button>
+            <div data-faq-a="" id="faq-a-11" role="region" aria-labelledby="faq-q-11" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+              <div style="max-width:800px;padding:6px 26px 34px 26px">
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="In some infrequent cases, a sample may be insufficient or not meet the criteria required for analysis.">En algunos casos poco frecuentes, una muestra puede resultar insuficiente o no cumplir con los criterios necesarios para el análisis.</p>
+                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="If this happens, the participant will be contacted to coordinate a new sample collection and to explain the corresponding next steps.">Si esto ocurre, se contactará al participante para coordinar una nueva toma de muestra y explicar los próximos pasos correspondientes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-13" id="faq-q-13" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
+              <span data-en="Can I do the program if I'm not a professional athlete?">¿Puedo realizar el programa si no soy atleta profesional?</span>
+              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
+            </button>
+            <div data-faq-a="" id="faq-a-13" role="region" aria-labelledby="faq-q-13" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
+              <div style="max-width:800px;padding:6px 26px 34px 26px">
+                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Yes. The program is for people committed to better understanding their response to training, nutrition and recovery.">Sí. El programa está dirigido a personas comprometidas con comprender mejor su respuesta al entrenamiento, la nutrición y la recuperación.</p>
+                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="You don't need to compete professionally. The assessment will determine whether the program fits your goals and circumstances.">No es necesario competir profesionalmente. La evaluación determinará si el programa es adecuado para tus objetivos y circunstancias.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · PRICING + CTA ============ -->
+<section id="solicitar" style="padding:120px 32px;position:relative;overflow:hidden;scroll-margin-top:70px">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 30%,rgba(199,166,90,.12),transparent 70%);pointer-events:none"></div>
+  <div class="pp-pad" data-reveal="" style="position:relative;max-width:820px;margin:0 auto;text-align:center;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:70px 48px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)">
+    <p style="margin:0 0 20px;font-size:11.5px;letter-spacing:.22em;color:#c7a65a;font-weight:600" data-en="PRECISION PERFORMANCE™">PRECISION PERFORMANCE™</p>
+    <h2 style="margin:0;font-size:clamp(32px,4.2vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.06">Deja atrás el ensayo y error.<br><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#d3cdc2">Entrena según tu biología.</span></h2>
+    <div style="margin:38px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:6px">
+      <span style="font-size:12px;letter-spacing:.16em;color:#7f8997;font-weight:600" data-en="FOUNDING ATHLETE PRICE · ONE PAYMENT">PRECIO ATLETA FUNDADOR · PAGO ÚNICO</span>
+      <div style="display:flex;align-items:baseline;gap:14px">
+        <span style="font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-.03em;color:#f4f0e8">$1,795<span style="font-size: 0.35em; font-weight: 500; color: rgb(138, 138, 144); margin-left: 8px;">USD</span></span>
+        <span style="font-size:20px;font-weight:600;color:#586271;text-decoration:line-through">$1,995</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px">
+      <a href="#" class="pp-primary-action" data-open-eval="cliente" style="font-size:16px;font-weight:600;color:#070b12;background:#f4f0e8;padding:16px 36px;border-radius:100px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 16px 44px rgba(255,255,255,.16)" data-en="Request your evaluation">Solicitar evaluación</a>
+      <a href="#" data-open-eval="entrenador" style="font-size:16px;font-weight:600;color:#f4f0e8;border:1px solid rgba(255,255,255,.22);padding:16px 36px;border-radius:100px;text-decoration:none;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)" data-en="Become a trainer partner">Convertirme en entrenador aliado</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="border-top:1px solid rgba(255,255,255,.08);padding:70px 32px 60px;background:#070b12">
+  <div style="max-width:1120px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start;margin-bottom:52px">
+      <div style="max-width:340px">
+        <a href="/" class="pp-footer-brand" aria-label="Volver a Cuadrado DeFi Consulting"><span class="pp-master-mark" aria-hidden="true"></span><span class="pp-master-copy"><span class="pp-master-name">CUADRADO</span><span class="pp-master-sub">DEFI CONSULTING LLC</span></span></a>
+        <div class="pp-footer-product">PRECISION PERFORMANCE™</div>
+        <p class="pp-footer-endorsement" data-en="A Precision Health Intelligence Platform by Cuadrado DeFi Consulting LLC">Una plataforma de Precision Health Intelligence de Cuadrado DeFi Consulting LLC</p>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#697483" data-en="Precision medicine · sports genomics · human performance · trainer partnerships.">Medicina de precisión · genómica deportiva · rendimiento humano · alianzas con entrenadores.</p>
+        <p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:#697483" data-en="Founded by Kevin M. Rivera Cuadrado, PharmD · Licensed Pharmacist, Puerto Rico">Fundado por Kevin M. Rivera Cuadrado, PharmD · Farmacéutico licenciado, Puerto Rico</p>
+      </div>
+      <div style="display:flex;gap:56px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <span style="font-size:11px;letter-spacing:.16em;color:#7f8997;font-weight:600" data-en="PROGRAM">PROGRAMA</span>
+          <a href="#programa" style="font-size:13.5px;color:#9ea7b4;text-decoration:none" data-en="How it works">Cómo funciona</a>
+          <a href="#vias" style="font-size:13.5px;color:#9ea7b4;text-decoration:none" data-en="Pathways">Vías analizadas</a>
+          <a href="#faq" style="font-size:13.5px;color:#9ea7b4;text-decoration:none" data-en="FAQ">Preguntas</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <span style="font-size:11px;letter-spacing:.16em;color:#7f8997;font-weight:600" data-en="CONTACT">CONTACTO</span>
+          <a href="#entrenadores" style="font-size:13.5px;color:#9ea7b4;text-decoration:none" data-en="Trainer partnerships">Alianzas con entrenadores</a>
+          <a href="#solicitar" data-open-eval="cliente" style="font-size:13.5px;color:#9ea7b4;text-decoration:none" data-en="Request evaluation">Solicitar evaluación</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding-top:26px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <p style="margin:0;font-size:12px;color:#49515d">© By Cuadrado DeFi Consulting LLC. 2026 Precision Human Institute™. Precision Performance™. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+      <nav style="display:flex;flex-wrap:wrap;gap:8px 22px">
+        <a href="terms.html" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Terms &amp; Conditions">Términos y Condiciones</a>
+        <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Privacy Policy">Política de Privacidad</a>
+        <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Disclaimer">Aviso Legal</a>
+        <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Informed Consent">Consentimiento Informado</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ EVALUATION REQUEST MODAL ============ -->
+<div data-eval-overlay="" style="position:fixed;inset:0;z-index:300;display:none;align-items:flex-start;justify-content:center;padding:64px 20px;overflow-y:auto;background:rgba(3,3,4,.78);backdrop-filter:blur(10px)">
+  <div class="pp-pad" data-eval-card="" style="position:relative;width:100%;max-width:560px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#10131a;box-shadow:0 40px 100px rgba(0,0,0,.5);padding:44px 40px 40px">
+
+    <button data-eval-close="" aria-label="Cerrar" style="position:absolute;top:20px;right:20px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#9ea7b4;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span data-eval-step-dot="1" style="width:6px;height:6px;border-radius:50%;background:#c7a65a"></span>
+      <span data-eval-step-label="" style="font-size:11px;letter-spacing:.2em;color:#7f8997;font-weight:600">01 · TUS DATOS</span>
+    </div>
+    <h3 data-eval-title="" style="margin:0 0 28px;font-size:26px;font-weight:600;letter-spacing:-.02em">Solicitar evaluación</h3>
+
+    <!-- ---- STEP 1: personal data ---- -->
+    <form data-eval-step="1" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;gap:10px">
+        <button type="button" data-eval-type="cliente" style="flex:1;padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4f0e8;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Soy atleta / cliente</button>
+        <button type="button" data-eval-type="entrenador" style="flex:1;padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#9ea7b4;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Soy entrenador refiriendo</button>
+      </div>
+
+      <label style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:12px;color:#7f8997;font-weight:500">Nombre completo</span>
+        <input required="" type="text" name="nombre" maxlength="80" autocomplete="name" placeholder="Tu nombre" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+      </label>
+      <div style="display:flex;gap:12px">
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;color:#7f8997;font-weight:500">Email</span>
+          <input required="" type="email" name="email" maxlength="120" autocomplete="email" placeholder="tu@email.com" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+        </label>
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;color:#7f8997;font-weight:500">Teléfono / WhatsApp</span>
+          <input required="" type="tel" name="telefono" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="+1 809 000 0000" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+        </label>
+      </div>
+
+      <label data-eval-trainer-field="" style="display:none;flex-direction:column;gap:6px">
+        <span style="font-size:12px;color:#7f8997;font-weight:500">Código de referencia (opcional)</span>
+        <input type="text" name="cliente_referido" maxlength="40" placeholder="No incluyas el nombre ni datos del cliente" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+      </label>
+
+      <label style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:12px;color:#7f8997;font-weight:500">Gimnasio / entrenador (opcional)</span>
+        <input type="text" name="gimnasio" maxlength="80" placeholder="Nombre del gimnasio o entrenador" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+      </label>
+
+      <p style="margin:2px 0 -4px;font-size:11.5px;line-height:1.5;color:#697483" data-en="Please do not share genetic data, diagnoses, lab results, medications or another person's personal information in this form. This channel is for scheduling only.">Por favor no compartas datos genéticos, diagnósticos, resultados de laboratorio, medicamentos ni información personal de otra persona en este formulario. Este canal es solo para agendar.</p>
+
+      <button type="submit" style="margin-top:8px;padding:15px;border-radius:100px;border:0;background:#f4f0e8;color:#070b12;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" data-en="Send request">Enviar solicitud</button>
+      <p style="margin:0;text-align:center;font-size:12px;color:#697483" data-en="Scheduling and initial contact only — do not include sensitive health information">Solo coordinación y contacto inicial — no incluyas información sensible de salud</p>
+    </form>
+
+    <!-- ---- CONFIRMATION ---- -->
+    <div data-eval-step="done" style="display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px 0 0">
+      <div style="width:52px;height:52px;border-radius:50%;background:#c7a65a;display:flex;align-items:center;justify-content:center;color:#070b12;font-size:24px;font-weight:700">✓</div>
+      <h3 style="margin:0;font-size:22px;font-weight:600" data-en="Thank you">Gracias</h3>
+      <p style="margin:0;max-width:400px;font-size:15px;line-height:1.65;color:#c1c1c6" data-en="The team will get in touch with you.">El equipo se pondrá en contacto contigo.</p>
+
+      <div data-eval-summary="" style="width:100%;margin-top:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.015);font-size:13px;line-height:1.7;color:#9ea7b4;text-align:left"></div>
+
+      <div style="width:100%;padding:18px 20px;border:1px solid rgba(199,166,90,.28);border-radius:12px;background:rgba(199,166,90,.06);text-align:left">
+        <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#e8e8ea" data-en="Your email app should have opened with the request ready to send. If it didn't open, use one of the options below.">Se abrió tu aplicación de correo con la solicitud lista para enviar. Si no se abrió, usa una de las opciones de abajo.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:9px">
+          <a data-eval-mailto="" href="#" style="font-size:13px;font-weight:600;color:#070b12;background:#c7a65a;padding:10px 18px;border-radius:100px;text-decoration:none" data-en="Open my email app">Abrir mi correo</a>
+          <button type="button" data-eval-copy="" style="font-size:13px;font-weight:600;color:#f4f0e8;background:transparent;border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:100px;font-family:inherit;cursor:pointer" data-en="Copy my details">Copiar mis datos</button>
+        </div>
+        <p style="margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Or write to us directly:">O escríbenos directamente:</p>
+        <p style="margin:2px 0 0;font-size:13px;font-weight:600;color:#f4f0e8">info@cuadradodeficonsulting.com</p>
+      </div>
+
+      <button type="button" data-eval-done="" style="margin-top:6px;padding:13px 30px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f4f0e8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" data-en="Close">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+
+  componentDidMount() {
+    const root = this.el || document;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const toHtml = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+
+    const setLang = (lang) => {
+      root.querySelectorAll('[data-en]').forEach(el => {
+        if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+        el.innerHTML = lang === 'en' ? toHtml(el.getAttribute('data-en')) : el.dataset.es;
+      });
+      root.querySelectorAll('[data-langtoggle] button').forEach(btn => {
+        const on = btn.getAttribute('data-lang') === lang;
+        btn.style.background = on ? 'rgba(255,255,255,.9)' : 'transparent';
+        btn.style.color = on ? '#070b12' : '#9ea7b4';
+        btn.style.fontWeight = on ? '700' : '600';
+      });
+      try { document.documentElement.lang = lang; } catch(e){}
+    };
+    root.querySelectorAll('[data-langtoggle] button').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+    });
+
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]')).filter(el => !el.closest('[hidden]'));
+    if (!reduce && 'IntersectionObserver' in window) {
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(26px)';
+        el.style.transition = 'opacity .82s cubic-bezier(.16,1,.3,1), transform .82s cubic-bezier(.16,1,.3,1)';
+        el.style.willChange = 'opacity, transform';
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => io.observe(el));
+    }
+
+    const hd = root.querySelector('[data-hd]');
+    const onScroll = () => {
+      if (!hd) return;
+      const s = window.scrollY > 40;
+      hd.style.background = s ? 'rgba(7,11,18,.82)' : 'rgba(7,11,18,0)';
+      hd.style.backdropFilter = s ? 'blur(18px) saturate(160%)' : 'none';
+      hd.style.webkitBackdropFilter = s ? 'blur(18px) saturate(160%)' : 'none';
+      hd.style.borderBottomColor = s ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,0)';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const routeOverlay = document.createElement('div');
+    routeOverlay.className = 'pp-route-transition';
+    routeOverlay.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(routeOverlay);
+    root.querySelectorAll('a[href="/"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+        event.preventDefault();
+        routeOverlay.classList.add('is-active');
+        window.setTimeout(() => window.location.assign(link.href), reduce ? 0 : 360);
+      });
+    });
+
+    const faqDock = root.querySelector('.pp-faq-dock');
+    const faqDockToggle = root.querySelector('[data-faq-dock-toggle]');
+    const faqDockPanel = root.querySelector('[data-faq-dock-panel]');
+    const faqDockClose = root.querySelector('[data-faq-dock-close]');
+    const setFaqDockOpen = (open) => {
+      if (!faqDock || !faqDockToggle || !faqDockPanel) return;
+      faqDock.classList.toggle('is-open', open);
+      faqDockToggle.setAttribute('aria-expanded', String(open));
+      faqDockPanel.setAttribute('aria-hidden', String(!open));
+    };
+    if (faqDock && faqDockToggle && faqDockPanel) {
+      faqDockToggle.addEventListener('click', () => {
+        setFaqDockOpen(faqDockToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      if (faqDockClose) faqDockClose.addEventListener('click', () => {
+        setFaqDockOpen(false);
+        faqDockToggle.focus();
+      });
+      root.querySelectorAll('a[href="#faq"]').forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          setFaqDockOpen(true);
+        });
+      });
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && faqDock.classList.contains('is-open')) {
+          setFaqDockOpen(false);
+          faqDockToggle.focus();
+        }
+      });
+    }
+
+    const allFaqItems = root.querySelectorAll('[data-faq-item]');
+    allFaqItems.forEach(item => {
+      const q = item.querySelector('[data-faq-q]');
+      const a = item.querySelector('[data-faq-a]');
+      const icon = item.querySelector('[data-faq-icon]');
+      q.addEventListener('click', () => {
+        const open = a.style.maxHeight && a.style.maxHeight !== '0px';
+        allFaqItems.forEach(other => {
+          const oa = other.querySelector('[data-faq-a]');
+          const oicon = other.querySelector('[data-faq-icon]');
+          const oq = other.querySelector('[data-faq-q]');
+          oa.style.maxHeight = '0px';
+          oa.style.opacity = '0';
+          oicon.textContent = '+';
+          oq.setAttribute('aria-expanded', 'false');
+          other.style.background = 'none';
+          other.style.borderLeftColor = 'transparent';
+        });
+        if (!open) {
+          a.style.maxHeight = a.scrollHeight + 40 + 'px';
+          a.style.opacity = '1';
+          icon.textContent = '−';
+          q.setAttribute('aria-expanded', 'true');
+          item.style.background = 'rgba(199,166,90,.045)';
+          item.style.borderLeftColor = '#c7a65a';
+        }
+      });
+    });
+
+    const moreToggle = root.querySelector('[data-faq-more-toggle]');
+    const moreWrap = root.querySelector('[data-faq-more]');
+    if (moreToggle && moreWrap) {
+      const closedLabel = moreToggle.querySelector('[data-faq-more-label-closed]');
+      const openLabel = moreToggle.querySelector('[data-faq-more-label-open]');
+      const icon = moreToggle.querySelector('[data-faq-more-icon]');
+      moreToggle.addEventListener('click', () => {
+        const open = moreToggle.getAttribute('aria-expanded') === 'true';
+        moreToggle.setAttribute('aria-expanded', String(!open));
+        if (icon) icon.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+        if (closedLabel) closedLabel.style.display = open ? '' : 'none';
+        if (openLabel) openLabel.style.display = open ? 'none' : '';
+        if (!open) {
+          moreWrap.style.maxHeight = moreWrap.scrollHeight + 60 + 'px';
+          moreWrap.style.opacity = '1';
+        } else {
+          moreWrap.style.maxHeight = '0px';
+          moreWrap.style.opacity = '0';
+        }
+      });
+    }
+
+    root.querySelectorAll('.ppm-pathway').forEach(item => {
+      item.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        root.querySelectorAll('.ppm-pathway').forEach(other => other.classList.remove('is-open'));
+        if (willOpen) item.classList.add('is-open');
+      });
+    });
+
+    this._initEvalModal(root);
+
+    const pulse = Array.from(root.querySelectorAll('[data-pulse]')).find(el => !el.closest('[hidden]'));
+    if (pulse) this._pulse = this._runPulse(pulse, reduce);
+
+    const con = Array.from(root.querySelectorAll('[data-constellation]')).find(el => !el.closest('[hidden]'));
+    if (con) this._con = this._runConstellation(con, reduce);
+
+    const waves = Array.from(root.querySelectorAll('[data-biowaves]')).find(el => !el.closest('[hidden]'));
+    if (waves) this._waves = this._runBioWaves(waves, reduce);
+
+    const faintHelix = Array.from(root.querySelectorAll('[data-biowaves-faint]')).find(el => !el.closest('[hidden]'));
+    if (faintHelix) this._faintHelix = this._runPulse(faintHelix, reduce);
+
+    const faintHelix2 = Array.from(root.querySelectorAll('[data-biowaves-faint2]')).find(el => !el.closest('[hidden]'));
+    if (faintHelix2) this._faintHelix2 = this._runPulse(faintHelix2, reduce);
+
+    const autoType = location.hash === '#solicitar-entrenador' ? 'entrenador' : (location.hash === '#solicitar' || location.hash === '#solicitar-cliente') ? 'cliente' : null;
+    if (autoType && this._openEvalModal) this._openEvalModal(autoType);
+  }
+
+  _runBioWaves(canvas, reduce) {
+    const ctx = canvas.getContext('2d');
+    let raf, t = 0, W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = () => window.innerWidth < 720;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const colors = ['rgba(199,166,90,0.5)', 'rgba(216,188,117,0.38)', 'rgba(95,143,168,0.3)'];
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const mobile = isMobile();
+      const lineCount = mobile ? 2 : 3;
+      const speed = (mobile ? 0.0035 : 0.006) * (reduce ? 0.15 : 1);
+      const opacity = mobile ? 0.5 : 1;
+      for (let i = 0; i < lineCount; i++) {
+        ctx.beginPath();
+        ctx.strokeStyle = colors[i % colors.length];
+        ctx.globalAlpha = opacity;
+        ctx.lineWidth = 1;
+        const amp = H * 0.09 * (1 - i * 0.18);
+        const freq = 0.006 + i * 0.0015;
+        const phase = t * speed + i * 2.1;
+        const baseY = H * (0.35 + i * 0.16);
+        for (let x = 0; x <= W; x += 6) {
+          const y = baseY + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 2.3 + phase * 1.4) * amp * 0.3;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      t += reduce ? 0.2 : 1;
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return { stop: () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); } };
+  }
+
+  componentWillUnmount() {
+    if (this._pulse) cancelAnimationFrame(this._pulse);
+    if (this._con) cancelAnimationFrame(this._con);
+  }
+
+  _initEvalModal(root) {
+    const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
+
+    const overlay = root.querySelector('[data-eval-overlay]');
+    if (!overlay) return;
+    const card = root.querySelector('[data-eval-card]');
+    const step1 = root.querySelector('[data-eval-step="1"]');
+    const stepDone = root.querySelector('[data-eval-step="done"]');
+    const mailtoLink = root.querySelector('[data-eval-mailto]');
+    const copyBtn = root.querySelector('[data-eval-copy]');
+    const stepLabel = root.querySelector('[data-eval-step-label]');
+    const title = root.querySelector('[data-eval-title]');
+    const summary = root.querySelector('[data-eval-summary]');
+    const trainerField = root.querySelector('[data-eval-trainer-field]');
+    const typeBtns = root.querySelectorAll('[data-eval-type]');
+
+    let formData = {};
+    let selectedType = 'cliente';
+
+    const applyType = (type) => {
+      selectedType = type;
+      typeBtns.forEach(b => {
+        const on = b.getAttribute('data-eval-type') === type;
+        b.style.background = on ? 'rgba(255,255,255,.04)' : 'transparent';
+        b.style.borderColor = on ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.14)';
+        b.style.color = on ? '#f4f0e8' : '#9ea7b4';
+        b.style.opacity = on ? '1' : '.6';
+      });
+      trainerField.style.display = type === 'entrenador' ? 'flex' : 'none';
+      title.textContent = type === 'entrenador' ? 'Referir a un cliente' : 'Solicitar evaluación';
+    };
+    typeBtns.forEach(b => b.addEventListener('click', () => applyType(b.getAttribute('data-eval-type'))));
+    applyType('cliente');
+
+    const showStep = (n) => {
+      if (step1) step1.style.display = n === 1 ? 'flex' : 'none';
+      if (stepDone) stepDone.style.display = n === 1 ? 'none' : 'flex';
+      if (stepLabel) stepLabel.textContent = n === 1 ? '01 · TUS DATOS' : '✓ LISTO';
+      overlay.scrollTop = 0;
+    };
+
+    const openModal = (type) => {
+      applyType(type || 'cliente');
+      showStep(1);
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    this._openEvalModal = openModal;
+
+    root.querySelectorAll('[data-open-eval]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(el.getAttribute('data-open-eval'));
+      });
+    });
+    root.querySelector('[data-eval-close]').addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    root.querySelector('[data-eval-done]').addEventListener('click', closeModal);
+
+    step1.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const clean = (v, max) => String(v == null ? '' : v)
+        .replace(/[<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, max);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const phoneRe = /^[+()\d\s.-]{7,24}$/;
+
+      const raw = Object.fromEntries(new FormData(step1).entries());
+      const nombre = clean(raw.nombre, 80);
+      const email = clean(raw.email, 120).toLowerCase();
+      const telefono = clean(raw.telefono, 24);
+      if (!nombre || !emailRe.test(email) || !phoneRe.test(telefono)) {
+        alert('Revisa tu nombre, email y teléfono: alguno no tiene un formato válido.');
+        return;
+      }
+
+      formData = {
+        tipo: selectedType,
+        nombre,
+        email,
+        telefono,
+        cliente_referido: clean(raw.cliente_referido, 40),
+        gimnasio: clean(raw.gimnasio, 80),
+      };
+
+      summary.replaceChildren();
+      const summaryName = document.createElement('strong');
+      summaryName.style.color = '#f4f0e8';
+      summaryName.textContent = formData.nombre || '';
+      summary.appendChild(summaryName);
+      const addSummaryLine = (value) => {
+        summary.appendChild(document.createElement('br'));
+        summary.appendChild(document.createTextNode(value));
+      };
+      addSummaryLine((formData.email || '') + ' · ' + (formData.telefono || ''));
+      if (selectedType === 'entrenador' && formData.cliente_referido) {
+        addSummaryLine('Código de referencia: ' + formData.cliente_referido);
+      }
+      if (formData.gimnasio) addSummaryLine(formData.gimnasio);
+
+      const esEntrenador = selectedType === 'entrenador';
+      const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación — ') + formData.nombre;
+      const lines = [
+        esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
+        'Nombre: ' + formData.nombre,
+        'Email: ' + formData.email,
+        'Teléfono / WhatsApp: ' + formData.telefono,
+      ];
+      if (esEntrenador && formData.cliente_referido) lines.push('Código de referencia: ' + formData.cliente_referido);
+      if (formData.gimnasio) lines.push('Gimnasio / entrenador: ' + formData.gimnasio);
+      lines.push('', 'Enviado desde la página de Precision Performance™', new Date().toLocaleString('es-PR'));
+
+      this._evalBody = lines.join('\n');
+      const mailtoHref = 'mailto:' + EVAL_INBOX +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(this._evalBody);
+
+      if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
+      try { window.location.href = mailtoHref; } catch (err) {}
+
+      showStep(2);
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const text = EVAL_INBOX + '\n\n' + (this._evalBody || '');
+        const original = copyBtn.textContent;
+        const flash = (msg) => {
+          copyBtn.textContent = msg;
+          setTimeout(() => { copyBtn.textContent = original; }, 2400);
+        };
+        const done = () => flash('Copiado ✓');
+        const fail = () => {
+          flash('No se pudo copiar');
+          window.prompt('Copia estos datos y envíalos a ' + EVAL_INBOX, text);
+        };
+        const legacyCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          if (ok) { done(); } else { fail(); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(legacyCopy);
+        } else {
+          legacyCopy();
+        }
+      });
+    }
+  }
+
+  _runPulse(canvas, reduce) {
+    const ctx = canvas.getContext('2d');
+    let raf, t = 0, W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = () => window.innerWidth < 720;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const helixDefs = [
+      { xFrac: 0.24, speed: 0.04, baseOpacity: 0.16, radiusFrac: 0.16, rungs: 15, blur: 0,   drift: 5,  driftSpeed: 0.04 },
+      { xFrac: 0.78, speed: 0.03, baseOpacity: 0.11, radiusFrac: 0.12, rungs: 13, blur: 1.4, drift: 7,  driftSpeed: 0.025 },
+      { xFrac: 0.5,  speed: 0.012, baseOpacity: 0.09, radiusFrac: 0.2,  rungs: 17, blur: 2.2, drift: 4,  driftSpeed: 0.03 },
+    ];
+
+    const drawHelix = (def, time, W, H, mobile) => {
+      const cx = def.xFrac * W;
+      const r = def.radiusFrac * Math.min(W, H * 1.4);
+      const topY = H * 0.06, botY = H * 0.98;
+      const rungCount = mobile ? Math.round(def.rungs * 0.7) : def.rungs;
+      const angleSpeed = time * def.speed * 0.16;
+      const driftX = Math.sin(time * def.driftSpeed * 0.05) * def.drift;
+      const midYBand = H * 0.5, bandHalf = H * 0.24;
+
+      ctx.save();
+      if (def.blur) ctx.filter = 'blur(' + def.blur + 'px)';
+
+      const strandPts = [[], []];
+      for (let s = 0; s < 2; s++) {
+        const phase = s === 0 ? 0 : Math.PI;
+        for (let i = 0; i <= rungCount; i++) {
+          const p = i / rungCount;
+          const y = topY + p * (botY - topY);
+          const angle = angleSpeed + p * Math.PI * 2.1 + phase;
+          const x = cx + driftX + Math.cos(angle) * r;
+          const depth = (Math.sin(angle) + 1) / 2;
+          strandPts[s].push({ x, y, depth });
+        }
+      }
+
+      for (let s = 0; s < 2; s++) {
+        ctx.beginPath();
+        strandPts[s].forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+        ctx.strokeStyle = 'rgba(199,166,90,' + (def.baseOpacity * 1.1).toFixed(3) + ')';
+        ctx.lineWidth = mobile ? 1 : 1.3;
+        ctx.stroke();
+      }
+
+      for (let i = 0; i <= rungCount; i += 1) {
+        const a = strandPts[0][i], b = strandPts[1][i];
+        if (!a || !b) continue;
+        const midDist = Math.abs(a.y - H * 0.5) / (H * 0.5);
+        const fade = 1 - Math.min(midDist * 0.35, 0.55);
+        const op = def.baseOpacity * (0.5 + a.depth * 0.5) * fade;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = 'rgba(95,143,168,' + op.toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        const nodeOp = op * 1.6;
+        [a, b].forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, mobile ? 1.1 : 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(216,188,117,' + Math.min(nodeOp, 0.5).toFixed(3) + ')';
+          ctx.fill();
+        });
+      }
+      ctx.restore();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const mobile = isMobile();
+      const activeHelices = mobile ? helixDefs.slice(0, 2) : helixDefs;
+      activeHelices.forEach((def) => drawHelix(def, t, W, H, mobile));
+      const darkX = W * 0.5, darkR = Math.max(W, H) * 0.42;
+      const grad = ctx.createRadialGradient(darkX, H * 0.42, 0, darkX, H * 0.42, darkR);
+      grad.addColorStop(0, 'rgba(7,11,18,0.55)');
+      grad.addColorStop(1, 'rgba(7,11,18,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      if (!reduce) t += mobile ? 0.55 : 0.85;
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return raf;
+  }
+
+  _runConstellation(canvas, reduce) {
+    const ctx = canvas.getContext('2d');
+    let raf, t = 0, W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const N = 26;
+    const nodes = [];
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    for (let i = 0; i < N; i++) {
+      nodes.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .00025, vy: (Math.random() - .5) * .00025, r: 1 + Math.random() * 2 });
+    }
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach(n => {
+        if (!reduce) { n.x += n.vx; n.y += n.vy; }
+        if (n.x < 0 || n.x > 1) n.vx *= -1;
+        if (n.y < 0 || n.y > 1) n.vy *= -1;
+      });
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = (a.x - b.x) * W, dy = (a.y - b.y) * H;
+          const d = Math.hypot(dx, dy);
+          if (d < 150) {
+            ctx.strokeStyle = 'rgba(199,166,90,' + (0.14 * (1 - d / 150)) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath(); ctx.moveTo(a.x * W, a.y * H); ctx.lineTo(b.x * W, b.y * H); ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x * W, n.y * H, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(216,188,117,.5)';
+        ctx.fill();
+      });
+      t += 0.01;
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return raf;
+  }
+}
+</script>
+</body>
+</html>

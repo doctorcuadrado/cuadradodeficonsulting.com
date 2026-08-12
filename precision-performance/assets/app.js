@@ -8,9 +8,6 @@ class Component extends DCLogic {
     const root = this.el || document;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- language toggle (DOM-only, no re-render) ---------- */
-    /* Some data-en values carry a <br>. Escape everything, then allow that one
-       tag back in, so markup can never be injected through a translation. */
     const toHtml = (s) => String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
@@ -32,8 +29,7 @@ class Component extends DCLogic {
       btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
     });
 
-    /* ---------- scroll reveals ---------- */
-    const reveals = root.querySelectorAll('[data-reveal]');
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]')).filter(el => !el.closest('[hidden]'));
     if (!reduce && 'IntersectionObserver' in window) {
       reveals.forEach(el => {
         el.style.opacity = '0';
@@ -53,7 +49,6 @@ class Component extends DCLogic {
       reveals.forEach(el => io.observe(el));
     }
 
-    /* ---------- header on scroll ---------- */
     const hd = root.querySelector('[data-hd]');
     const onScroll = () => {
       if (!hd) return;
@@ -66,7 +61,6 @@ class Component extends DCLogic {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* ---------- shared transition back to the Cuadrado master brand ---------- */
     const routeOverlay = document.createElement('div');
     routeOverlay.className = 'pp-route-transition';
     routeOverlay.setAttribute('aria-hidden', 'true');
@@ -80,7 +74,38 @@ class Component extends DCLogic {
       });
     });
 
-    /* ---------- FAQ accordion ---------- */
+    const faqDock = root.querySelector('.pp-faq-dock');
+    const faqDockToggle = root.querySelector('[data-faq-dock-toggle]');
+    const faqDockPanel = root.querySelector('[data-faq-dock-panel]');
+    const faqDockClose = root.querySelector('[data-faq-dock-close]');
+    const setFaqDockOpen = (open) => {
+      if (!faqDock || !faqDockToggle || !faqDockPanel) return;
+      faqDock.classList.toggle('is-open', open);
+      faqDockToggle.setAttribute('aria-expanded', String(open));
+      faqDockPanel.setAttribute('aria-hidden', String(!open));
+    };
+    if (faqDock && faqDockToggle && faqDockPanel) {
+      faqDockToggle.addEventListener('click', () => {
+        setFaqDockOpen(faqDockToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      if (faqDockClose) faqDockClose.addEventListener('click', () => {
+        setFaqDockOpen(false);
+        faqDockToggle.focus();
+      });
+      root.querySelectorAll('a[href="#faq"]').forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          setFaqDockOpen(true);
+        });
+      });
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && faqDock.classList.contains('is-open')) {
+          setFaqDockOpen(false);
+          faqDockToggle.focus();
+        }
+      });
+    }
+
     const allFaqItems = root.querySelectorAll('[data-faq-item]');
     allFaqItems.forEach(item => {
       const q = item.querySelector('[data-faq-q]');
@@ -110,7 +135,6 @@ class Component extends DCLogic {
       });
     });
 
-    /* ---------- FAQ "see more" toggle ---------- */
     const moreToggle = root.querySelector('[data-faq-more-toggle]');
     const moreWrap = root.querySelector('[data-faq-more]');
     if (moreToggle && moreWrap) {
@@ -133,28 +157,33 @@ class Component extends DCLogic {
       });
     }
 
-    /* ---------- evaluation request modal ---------- */
+    root.querySelectorAll('.ppm-pathway').forEach(item => {
+      item.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        root.querySelectorAll('.ppm-pathway').forEach(other => other.classList.remove('is-open'));
+        if (willOpen) item.classList.add('is-open');
+      });
+    });
+
     this._initEvalModal(root);
 
-    /* ---------- performance pulse canvas ---------- */
-    const pulse = root.querySelector('[data-pulse]');
+    const pulse = Array.from(root.querySelectorAll('[data-pulse]')).find(el => !el.closest('[hidden]'));
     if (pulse) this._pulse = this._runPulse(pulse, reduce);
 
-    /* ---------- pathway constellation ---------- */
-    const con = root.querySelector('[data-constellation]');
+    const con = Array.from(root.querySelectorAll('[data-constellation]')).find(el => !el.closest('[hidden]'));
     if (con) this._con = this._runConstellation(con, reduce);
 
-    /* ---------- biometric waves ---------- */
-    const waves = root.querySelector('[data-biowaves]');
+    const waves = Array.from(root.querySelectorAll('[data-biowaves]')).find(el => !el.closest('[hidden]'));
     if (waves) this._waves = this._runBioWaves(waves, reduce);
 
-    /* ---------- faint helix (methodology) ---------- */
-    const faintHelix = root.querySelector('[data-biowaves-faint]');
+    const faintHelix = Array.from(root.querySelectorAll('[data-biowaves-faint]')).find(el => !el.closest('[hidden]'));
     if (faintHelix) this._faintHelix = this._runPulse(faintHelix, reduce);
 
-    /* ---------- faint helix (faq) ---------- */
-    const faintHelix2 = root.querySelector('[data-biowaves-faint2]');
+    const faintHelix2 = Array.from(root.querySelectorAll('[data-biowaves-faint2]')).find(el => !el.closest('[hidden]'));
     if (faintHelix2) this._faintHelix2 = this._runPulse(faintHelix2, reduce);
+
+    const autoType = location.hash === '#solicitar-entrenador' ? 'entrenador' : (location.hash === '#solicitar' || location.hash === '#solicitar-cliente') ? 'cliente' : null;
+    if (autoType && this._openEvalModal) this._openEvalModal(autoType);
   }
 
   _runBioWaves(canvas, reduce) {
@@ -204,12 +233,6 @@ class Component extends DCLogic {
     if (this._con) cancelAnimationFrame(this._con);
   }
 
-  /*
-   * Requests are delivered by opening the visitor's own mail client with the
-   * message pre-filled (mailto:). A static page cannot send mail on its own.
-   * When this page moves to real hosting, POST the payload to a server endpoint
-   * instead and keep the mailto anchor only as a fallback.
-   */
   _initEvalModal(root) {
     const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
 
@@ -261,6 +284,7 @@ class Component extends DCLogic {
       overlay.style.display = 'none';
       document.body.style.overflow = '';
     };
+    this._openEvalModal = openModal;
 
     root.querySelectorAll('[data-open-eval]').forEach(el => {
       el.addEventListener('click', (e) => {
@@ -275,11 +299,8 @@ class Component extends DCLogic {
     step1.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Client-side validation is for usability only. If this form later posts
-      // to a backend, validation, rate limiting and bot controls must be
-      // implemented and enforced by that server.
       const clean = (v, max) => String(v == null ? '' : v)
-        .replace(/[<>]/g, '')            // neutraliza inyección de HTML/XSS básico
+        .replace(/[<>]/g, '')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, max);
@@ -304,7 +325,6 @@ class Component extends DCLogic {
         gimnasio: clean(raw.gimnasio, 80),
       };
 
-      // Build the confirmation with text nodes. User input never becomes HTML.
       summary.replaceChildren();
       const summaryName = document.createElement('strong');
       summaryName.style.color = '#f4f0e8';
@@ -320,10 +340,6 @@ class Component extends DCLogic {
       }
       if (formData.gimnasio) addSummaryLine(formData.gimnasio);
 
-      // Do not persist contact, health, genetic or objective information in
-      // localStorage/sessionStorage. This static page only prepares an email.
-
-      /* ---------- hand the request to the visitor's mail client ---------- */
       const esEntrenador = selectedType === 'entrenador';
       const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación — ') + formData.nombre;
       const lines = [
@@ -342,8 +358,6 @@ class Component extends DCLogic {
         '&body=' + encodeURIComponent(this._evalBody);
 
       if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
-      // Try to open it automatically; the button on the confirmation screen is the
-      // fallback for browsers or sandboxes that block this navigation.
       try { window.location.href = mailtoHref; } catch (err) {}
 
       showStep(2);
@@ -358,13 +372,10 @@ class Component extends DCLogic {
           setTimeout(() => { copyBtn.textContent = original; }, 2400);
         };
         const done = () => flash('Copiado ✓');
-        // Never leave the click looking like it worked when it didn't.
         const fail = () => {
           flash('No se pudo copiar');
           window.prompt('Copia estos datos y envíalos a ' + EVAL_INBOX, text);
         };
-        // execCommand works when the async Clipboard API is unavailable or
-        // rejected (unfocused document, insecure context, restricted sandbox).
         const legacyCopy = () => {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -433,7 +444,6 @@ class Component extends DCLogic {
       for (let s = 0; s < 2; s++) {
         ctx.beginPath();
         strandPts[s].forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
-        const distFromMid = Math.abs(midYBand - H / 2) / (bandHalf || 1);
         ctx.strokeStyle = 'rgba(199,166,90,' + (def.baseOpacity * 1.1).toFixed(3) + ')';
         ctx.lineWidth = mobile ? 1 : 1.3;
         ctx.stroke();
@@ -529,7 +539,7 @@ class Component extends DCLogic {
   }
 }
 
-
+/* Standalone bootstrap: mount the Claude Design component and style-hover. */
 (function(){
   function start(){
     /* style-hover="" is a Claude Design attribute — reimplement it directly. */
