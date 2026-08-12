@@ -142,10 +142,13 @@ def main(source=DEFAULT_INPUT):
         "correo": "info@cuadradodeficonsulting.com",
         "términos": 'href="terms.html"',
         "programa": 'id="programa"',
+        "consulta inicial": "Consulta inicial · $150",
     }
     missing = [name for name, token in expected.items() if token not in output_html]
     if missing:
         raise SystemExit("Faltan elementos críticos: " + ", ".join(missing))
+    if "https://formspree.io/f/maqdkldb" not in output_js:
+        raise SystemExit("Falta la configuración de envío directo de la consulta.")
 
     dc_with_current_body = re.sub(
         r'(</helmet>\s*).*?(\s*<script type="text/x-dc")',

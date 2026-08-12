@@ -16,8 +16,8 @@ def required(pattern, text, label):
 def repair_precision_links(body):
     """Convert Claude Design/editor links into production routes."""
     body = body.replace(
-        'href="Precision Performance.dc.html#solicitar-cliente"',
-        'href="/precision-performance/#solicitar-cliente"',
+        'href="Precision Performance.dc.html#consulta-inicial"',
+        'href="/precision-performance/#consulta-inicial"',
     )
 
     def repair_anchor(match):
@@ -104,7 +104,7 @@ def main(source=DEFAULT_INPUT):
 
     expected = {
         "Precision Performance": 'href="/precision-performance/"',
-        "consulta inicial": 'href="/precision-performance/#solicitar-cliente"',
+        "consulta inicial": 'href="/precision-performance/#consulta-inicial"',
         "precio de consulta": "$150",
         "Formspree": "https://formspree.io/f/maqdkldb",
         "correo": "info@cuadradodeficonsulting.com",

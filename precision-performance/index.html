@@ -2,7 +2,7 @@
 <html lang="es">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io/; frame-src 'none'; form-action 'self' https://formspree.io/; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <title>Precision Performance™ | Precision Health Intelligence by Cuadrado</title>
 <meta name="description" content="Plataforma insignia de Precision Health Intelligence de Cuadrado DeFi Consulting LLC para rendimiento y recuperación personalizada con contexto nutrigenómico.">
 <link rel="canonical" href="https://cuadradodeficonsulting.com/precision-performance/">
@@ -27,9 +27,13 @@
 
 
 
+
+
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:300 500;font-display:swap;
   src:url("assets/fonts/newsreader-italic-latin.woff2") format('woff2');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+
 
 
 
@@ -880,6 +884,14 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
       <a href="#" class="pp-primary-action" data-open-eval="cliente" style="font-size:16px;font-weight:600;color:#070b12;background:#f4f0e8;padding:16px 36px;border-radius:100px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 16px 44px rgba(255,255,255,.16)" data-en="Request your evaluation">Solicitar evaluación</a>
       <a href="#" data-open-eval="entrenador" style="font-size:16px;font-weight:600;color:#f4f0e8;border:1px solid rgba(255,255,255,.22);padding:16px 36px;border-radius:100px;text-decoration:none;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)" data-en="Become a trainer partner">Convertirme en entrenador aliado</a>
     </div>
+    <div style="margin:22px auto 0;max-width:560px;padding:20px 22px;border:1px solid rgba(199,166,90,.3);border-radius:16px;background:rgba(199,166,90,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;text-align:left">
+      <div>
+        <p style="margin:0;font-size:15px;font-weight:700;color:#f4f0e8" data-en="Initial consultation · $150">Consulta inicial · $150</p>
+        <p style="margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#9ea7b4" data-en="Send your request directly to our team.">Envía tu solicitud directamente a nuestro equipo.</p>
+        <p style="margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#697483" data-en="Submitting the request does not process payment; the team will coordinate scheduling and payment with you.">Enviar la solicitud no procesa el pago; el equipo coordinará contigo la fecha y el pago.</p>
+      </div>
+      <a href="#" data-open-eval="consulta" style="font-size:14px;font-weight:700;color:#070b12;background:#c7a65a;padding:12px 22px;border-radius:100px;text-decoration:none;white-space:nowrap" style-hover="transform:translateY(-2px);box-shadow:0 12px 30px rgba(199,166,90,.24)" data-en="Request consultation">Solicitar consulta</a>
+    </div>
   </div>
 </section>
 
@@ -934,14 +946,20 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
 
     <!-- ---- STEP 1: personal data ---- -->
     <form data-eval-step="1" style="display:flex;flex-direction:column;gap:16px">
-      <div style="display:flex;gap:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
         <button type="button" data-eval-type="cliente" style="flex:1;padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f4f0e8;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Soy atleta / cliente</button>
         <button type="button" data-eval-type="entrenador" style="flex:1;padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#9ea7b4;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Soy entrenador refiriendo</button>
+        <button type="button" data-eval-type="consulta" style="flex:1 0 100%;padding:12px;border-radius:11px;border:1px solid rgba(199,166,90,.28);background:transparent;color:#c7a65a;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer">Consulta inicial · $150</button>
       </div>
 
       <label style="display:flex;flex-direction:column;gap:6px">
         <span style="font-size:12px;color:#7f8997;font-weight:500">Nombre completo</span>
         <input required="" type="text" name="nombre" maxlength="80" autocomplete="name" placeholder="Tu nombre" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
+      </label>
+
+      <label aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+        <span>Website</span>
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
       </label>
       <div style="display:flex;gap:12px">
         <label style="flex:1;display:flex;flex-direction:column;gap:6px">
@@ -966,7 +984,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
 
       <p style="margin:2px 0 -4px;font-size:11.5px;line-height:1.5;color:#697483" data-en="Please do not share genetic data, diagnoses, lab results, medications or another person's personal information in this form. This channel is for scheduling only.">Por favor no compartas datos genéticos, diagnósticos, resultados de laboratorio, medicamentos ni información personal de otra persona en este formulario. Este canal es solo para agendar.</p>
 
-      <button type="submit" style="margin-top:8px;padding:15px;border-radius:100px;border:0;background:#f4f0e8;color:#070b12;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" data-en="Send request">Enviar solicitud</button>
+      <button type="submit" data-eval-submit="" style="margin-top:8px;padding:15px;border-radius:100px;border:0;background:#f4f0e8;color:#070b12;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" data-en="Send request">Enviar solicitud</button>
       <p style="margin:0;text-align:center;font-size:12px;color:#697483" data-en="Scheduling and initial contact only — do not include sensitive health information">Solo coordinación y contacto inicial — no incluyas información sensible de salud</p>
     </form>
 
@@ -974,11 +992,11 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
     <div data-eval-step="done" style="display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px 0 0">
       <div style="width:52px;height:52px;border-radius:50%;background:#c7a65a;display:flex;align-items:center;justify-content:center;color:#070b12;font-size:24px;font-weight:700">✓</div>
       <h3 style="margin:0;font-size:22px;font-weight:600" data-en="Thank you">Gracias</h3>
-      <p style="margin:0;max-width:400px;font-size:15px;line-height:1.65;color:#c1c1c6" data-en="The team will get in touch with you.">El equipo se pondrá en contacto contigo.</p>
+      <p data-eval-done-message="" style="margin:0;max-width:400px;font-size:15px;line-height:1.65;color:#c1c1c6" data-en="The team will get in touch with you.">El equipo se pondrá en contacto contigo.</p>
 
       <div data-eval-summary="" style="width:100%;margin-top:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.015);font-size:13px;line-height:1.7;color:#9ea7b4;text-align:left"></div>
 
-      <div style="width:100%;padding:18px 20px;border:1px solid rgba(199,166,90,.28);border-radius:12px;background:rgba(199,166,90,.06);text-align:left">
+      <div data-eval-email-fallback="" style="width:100%;padding:18px 20px;border:1px solid rgba(199,166,90,.28);border-radius:12px;background:rgba(199,166,90,.06);text-align:left">
         <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#e8e8ea" data-en="Your email app should have opened with the request ready to send. If it didn't open, use one of the options below.">Se abrió tu aplicación de correo con la solicitud lista para enviar. Si no se abrió, usa una de las opciones de abajo.</p>
         <div style="display:flex;flex-wrap:wrap;gap:9px">
           <a data-eval-mailto="" href="#" style="font-size:13px;font-weight:600;color:#070b12;background:#c7a65a;padding:10px 18px;border-radius:100px;text-decoration:none" data-en="Open my email app">Abrir mi correo</a>

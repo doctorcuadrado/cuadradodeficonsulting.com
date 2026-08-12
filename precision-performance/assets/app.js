@@ -160,7 +160,7 @@ class Component extends DCLogic {
     const faintHelix2 = Array.from(root.querySelectorAll('[data-biowaves-faint2]')).find(el => !el.closest('[hidden]'));
     if (faintHelix2) this._faintHelix2 = this._runPulse(faintHelix2, reduce);
 
-    const autoType = location.hash === '#solicitar-entrenador' ? 'entrenador' : (location.hash === '#solicitar' || location.hash === '#solicitar-cliente') ? 'cliente' : null;
+    const autoType = location.hash === '#consulta-inicial' ? 'consulta' : location.hash === '#solicitar-entrenador' ? 'entrenador' : (location.hash === '#solicitar' || location.hash === '#solicitar-cliente') ? 'cliente' : null;
     if (autoType && this._openEvalModal) this._openEvalModal(autoType);
   }
 
@@ -213,6 +213,7 @@ class Component extends DCLogic {
 
   _initEvalModal(root) {
     const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqdkldb';
 
     const overlay = root.querySelector('[data-eval-overlay]');
     if (!overlay) return;
@@ -221,6 +222,9 @@ class Component extends DCLogic {
     const stepDone = root.querySelector('[data-eval-step="done"]');
     const mailtoLink = root.querySelector('[data-eval-mailto]');
     const copyBtn = root.querySelector('[data-eval-copy]');
+    const submitBtn = root.querySelector('[data-eval-submit]');
+    const doneMessage = root.querySelector('[data-eval-done-message]');
+    const emailFallback = root.querySelector('[data-eval-email-fallback]');
     const stepLabel = root.querySelector('[data-eval-step-label]');
     const title = root.querySelector('[data-eval-title]');
     const summary = root.querySelector('[data-eval-summary]');
@@ -240,7 +244,8 @@ class Component extends DCLogic {
         b.style.opacity = on ? '1' : '.6';
       });
       trainerField.style.display = type === 'entrenador' ? 'flex' : 'none';
-      title.textContent = type === 'entrenador' ? 'Referir a un cliente' : 'Solicitar evaluación';
+      title.textContent = type === 'entrenador' ? 'Referir a un cliente' : type === 'consulta' ? 'Consulta inicial · $150' : 'Solicitar evaluación';
+      if (submitBtn) submitBtn.textContent = type === 'consulta' ? 'Enviar solicitud de consulta' : 'Enviar solicitud';
     };
     typeBtns.forEach(b => b.addEventListener('click', () => applyType(b.getAttribute('data-eval-type'))));
     applyType('cliente');
@@ -254,6 +259,8 @@ class Component extends DCLogic {
 
     const openModal = (type) => {
       applyType(type || 'cliente');
+      if (doneMessage) doneMessage.textContent = 'El equipo se pondrá en contacto contigo.';
+      if (emailFallback) emailFallback.style.display = 'block';
       showStep(1);
       overlay.style.display = 'flex';
       document.body.style.overflow = 'hidden';
@@ -274,7 +281,7 @@ class Component extends DCLogic {
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     root.querySelector('[data-eval-done]').addEventListener('click', closeModal);
 
-    step1.addEventListener('submit', (e) => {
+    step1.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const clean = (v, max) => String(v == null ? '' : v)
@@ -286,6 +293,7 @@ class Component extends DCLogic {
       const phoneRe = /^[+()\d\s.-]{7,24}$/;
 
       const raw = Object.fromEntries(new FormData(step1).entries());
+      if (String(raw.website || '').trim()) return;
       const nombre = clean(raw.nombre, 80);
       const email = clean(raw.email, 120).toLowerCase();
       const telefono = clean(raw.telefono, 24);
@@ -317,6 +325,46 @@ class Component extends DCLogic {
         addSummaryLine('Código de referencia: ' + formData.cliente_referido);
       }
       if (formData.gimnasio) addSummaryLine(formData.gimnasio);
+
+      const esConsulta = selectedType === 'consulta';
+      if (esConsulta) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando…';
+          submitBtn.style.opacity = '.65';
+        }
+        try {
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              '_subject': 'Consulta inicial Precision Performance · $150 — ' + formData.nombre,
+              '_replyto': formData.email,
+              'Tipo': 'Consulta inicial Precision Performance · $150',
+              'Nombre': formData.nombre,
+              'Email': formData.email,
+              'Teléfono / WhatsApp': formData.telefono,
+              'Gimnasio / entrenador': formData.gimnasio || 'No indicado'
+            })
+          });
+          if (!response.ok) throw new Error('Formspree response ' + response.status);
+          if (doneMessage) doneMessage.textContent = 'Tu solicitud fue enviada directamente. El equipo se pondrá en contacto contigo.';
+          if (emailFallback) emailFallback.style.display = 'none';
+          showStep(2);
+        } catch (err) {
+          alert('No se pudo enviar la solicitud. Inténtalo nuevamente o escribe a ' + EVAL_INBOX + '.');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar solicitud de consulta';
+            submitBtn.style.opacity = '1';
+          }
+        }
+        return;
+      }
+
+      if (doneMessage) doneMessage.textContent = 'El equipo se pondrá en contacto contigo.';
+      if (emailFallback) emailFallback.style.display = 'block';
 
       const esEntrenador = selectedType === 'entrenador';
       const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación — ') + formData.nombre;
