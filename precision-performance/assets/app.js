@@ -135,28 +135,6 @@ class Component extends DCLogic {
       });
     });
 
-    const moreToggle = root.querySelector('[data-faq-more-toggle]');
-    const moreWrap = root.querySelector('[data-faq-more]');
-    if (moreToggle && moreWrap) {
-      const closedLabel = moreToggle.querySelector('[data-faq-more-label-closed]');
-      const openLabel = moreToggle.querySelector('[data-faq-more-label-open]');
-      const icon = moreToggle.querySelector('[data-faq-more-icon]');
-      moreToggle.addEventListener('click', () => {
-        const open = moreToggle.getAttribute('aria-expanded') === 'true';
-        moreToggle.setAttribute('aria-expanded', String(!open));
-        if (icon) icon.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
-        if (closedLabel) closedLabel.style.display = open ? '' : 'none';
-        if (openLabel) openLabel.style.display = open ? 'none' : '';
-        if (!open) {
-          moreWrap.style.maxHeight = moreWrap.scrollHeight + 60 + 'px';
-          moreWrap.style.opacity = '1';
-        } else {
-          moreWrap.style.maxHeight = '0px';
-          moreWrap.style.opacity = '0';
-        }
-      });
-    }
-
     root.querySelectorAll('.ppm-pathway').forEach(item => {
       item.addEventListener('click', () => {
         const willOpen = !item.classList.contains('is-open');

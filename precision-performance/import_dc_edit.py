@@ -15,6 +15,55 @@ def required(pattern, text, label):
     return match.group(1)
 
 
+def simplify_faq(body):
+    """Keep only the approved FAQ items and show them in one list."""
+    def balanced_div(text, start):
+        depth = 0
+        for match in re.finditer(r"<div\b[^>]*>|</div>", text[start:], re.I):
+            token = match.group(0).lower()
+            depth += -1 if token.startswith("</") else 1
+            if depth == 0:
+                return start, start + match.end()
+        raise SystemExit("Se encontró un bloque FAQ sin cierre balanceado.")
+
+    def item_bounds(text, faq_id):
+        marker = text.find(f'id="faq-q-{faq_id}"')
+        if marker < 0:
+            raise SystemExit(f"No se encontró FAQ {faq_id}.")
+        start = text.rfind('<div data-faq-item=""', 0, marker)
+        if start < 0:
+            raise SystemExit(f"No se encontró el inicio de FAQ {faq_id}.")
+        return balanced_div(text, start)
+
+    remove_ids = ("03", "04", "06", "09", "10", "11")
+    for faq_id in remove_ids:
+        if f'id="faq-q-{faq_id}"' not in body:
+            continue
+        start, end = item_bounds(body, faq_id)
+        body = body[:start] + body[end:]
+
+    # Move the sole remaining secondary question (13) into the main list, then
+    # remove the now-unnecessary "see more" control and wrapper.
+    q13_start, q13_end = item_bounds(body, "13")
+    q13 = body[q13_start:q13_end]
+    more_marker = body.find('data-faq-more-toggle=""')
+    if more_marker < 0:
+        return body
+    more_start = body.rfind('<div style="margin-top:4px">', 0, more_marker)
+    if more_start < 0:
+        raise SystemExit("No se encontró el inicio del bloque secundario de FAQ.")
+    more_start, more_end = balanced_div(body, more_start)
+    body = body[:more_start] + body[more_end:]
+
+    main_marker = body.find('<div data-faq="" style="display:flex;flex-direction:column;gap:0">')
+    if main_marker < 0:
+        raise SystemExit("No se encontró la lista principal de FAQ.")
+    main_start, main_end = balanced_div(body, main_marker)
+    main_close = body.rfind("</div>", main_start, main_end)
+    body = body[:main_close] + "  " + q13 + "\n    " + body[main_close:]
+    return body
+
+
 def main(source=DEFAULT_INPUT):
     dc = Path(source).read_text(encoding="utf-8")
     current_html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -22,11 +71,25 @@ def main(source=DEFAULT_INPUT):
 
     helmet = required(r"<helmet>(.*?)</helmet>", dc, "<helmet>")
     edited_css = required(r"<style>(.*?)</style>", helmet, "los estilos")
+    edited_css = re.sub(
+        r"^\.pp-faq-panel \[data-faq-more-toggle\]\{[^\n]*\}\s*",
+        "",
+        edited_css,
+        flags=re.M,
+    )
     edited_body = required(r"</helmet>\s*(.*?)\s*<script type=\"text/x-dc\"", dc, "el contenido")
+    edited_body = simplify_faq(edited_body)
     component = required(
         r'<script type="text/x-dc"[^>]*>\s*(class Component extends DCLogic.*)\s*</script>',
         dc,
         "la lógica Component",
+    )
+    component = re.sub(
+        r"\n\s*const moreToggle = root\.querySelector\('\[data-faq-more-toggle\]'\);.*?\n\s*}\n\n",
+        "\n\n",
+        component,
+        count=1,
+        flags=re.S,
     )
 
     # Preserve the production metadata, local font declarations and CSP.
@@ -84,9 +147,31 @@ def main(source=DEFAULT_INPUT):
     if missing:
         raise SystemExit("Faltan elementos críticos: " + ", ".join(missing))
 
+    dc_with_current_body = re.sub(
+        r'(</helmet>\s*).*?(\s*<script type="text/x-dc")',
+        lambda match: match.group(1) + edited_body.strip() + match.group(2),
+        dc,
+        count=1,
+        flags=re.S,
+    )
+    dc_with_current_body = re.sub(
+        r"(<helmet>.*?<style>).*?(</style>)",
+        lambda match: match.group(1) + edited_css + match.group(2),
+        dc_with_current_body,
+        count=1,
+        flags=re.S,
+    )
+    dc_with_current_body = re.sub(
+        r'(<script type="text/x-dc"[^>]*>)\s*class Component extends DCLogic.*?(</script>)',
+        lambda match: match.group(1) + "\n" + component.strip() + "\n" + match.group(2),
+        dc_with_current_body,
+        count=1,
+        flags=re.S,
+    )
+    normalized_dc = "\n".join(line.rstrip() for line in dc_with_current_body.splitlines()) + "\n"
     (ROOT / "index.html").write_text(output_html, encoding="utf-8")
     (ROOT / "assets/app.js").write_text(output_js, encoding="utf-8")
-    (ROOT / "Precision Performance - ACTUAL.dc.html").write_text(dc, encoding="utf-8")
+    (ROOT / "Precision Performance - ACTUAL.dc.html").write_text(normalized_dc, encoding="utf-8")
     print("Integrado:", Path(source).name)
     print("index.html:", len(output_html), "bytes")
     print("assets/app.js:", len(output_js), "bytes")

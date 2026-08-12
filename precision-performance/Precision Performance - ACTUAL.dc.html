@@ -159,7 +159,6 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
 .pp-faq-panel [data-faq-q]{padding:19px 14px!important;font-size:15px!important}
 .pp-faq-panel [data-faq-a]>div{padding:2px 14px 24px!important}
 .pp-faq-panel [data-faq-a] p,.pp-faq-panel [data-faq-a] li{font-size:13.5px!important}
-.pp-faq-panel [data-faq-more-toggle]{margin-top:22px!important;padding:13px 0!important}
 .pp-faq-dock-close{position:absolute;top:19px;right:19px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.03);color:var(--brand-muted);font:500 15px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:color var(--brand-motion-fast) ease,border-color var(--brand-motion-fast) ease,background var(--brand-motion-fast) ease}
 .pp-faq-dock-close:hover{color:var(--brand-ivory);border-color:rgba(199,166,90,.48);background:rgba(199,166,90,.07)}
 
@@ -699,7 +698,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
   <div class="pp-split" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:0.85fr 1.15fr;gap:72px;align-items:center">
     <div data-reveal="" style="position:relative">
       <div style="aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.08)">
-        <image-slot id="founder-portrait" shape="rect" placeholder="Foto del fundador"></image-slot>
+        <div data-founder-portrait-placeholder="" role="img" aria-label="Foto del fundador pendiente" style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(165deg,#111722,#10131a 55%,#100d0b);"><span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.05em;color:#697483">[ retrato del fundador ]</span></div>
       </div>
       <div style="position:absolute;bottom:18px;left:18px;right:18px;padding:14px 16px;border-radius:10px;background:rgba(8,8,10,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)">
         <p style="margin:0;font-size:13px;font-weight:600;color:#f4f0e8;line-height:1.4" data-en="Kevin M. Rivera Cuadrado, PharmD">Kevin M. Rivera Cuadrado, PharmD</p>
@@ -793,42 +792,9 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
         </div>
       </div>
 
-      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-03" id="faq-q-03" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-          <span data-en="What do I actually receive?">¿Qué recibo exactamente?</span>
-          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-        </button>
-        <div data-faq-a="" id="faq-a-03" role="region" aria-labelledby="faq-q-03" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-          <div style="max-width:800px;padding:6px 26px 34px 26px">
-            <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="You receive a personalized Precision Performance Blueprint™ that may include considerations related to:">Recibes un Precision Performance Blueprint™ personalizado que puede incluir consideraciones relacionadas con:</p>
-            <ul style="margin:0 0 16px;padding:0 0 0 20px;list-style:none">
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="training &amp; adaptation">entrenamiento y adaptación</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="nutrition &amp; nutrient response">nutrición y respuesta a nutrientes</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="recovery &amp; sleep">recuperación y sueño</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="caffeine">cafeína</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="evidence-based supplementation">suplementación basada en evidencia</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:9px;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="connective tissue &amp; relevant predispositions">tejido conectivo y predisposiciones relevantes</span></li>
-              <li style="position:relative;padding-left:16px;margin-bottom:0;font-size:15px;line-height:1.6;color:#c1c1c6"><span style="position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7a65a"></span><span data-en="habits &amp; lifestyle">hábitos y estilo de vida</span></li>
-            </ul>
-            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="It also includes a private 30-minute consultation with Kevin M. Rivera Cuadrado, PharmD, to review the results and answer your questions.">También incluye una consulta privada de 30 minutos con Kevin M. Rivera Cuadrado, PharmD, para revisar los resultados y aclarar preguntas.</p>
-            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="You're never handed a raw gene list. Every finding is interpreted, contextualized and explained to you personally.">Nunca recibes una lista de genes en crudo. Cada hallazgo se interpreta, se contextualiza y se te explica personalmente.</p>
-          </div>
-        </div>
-      </div>
 
-      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-04" id="faq-q-04" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-          <span data-en="Does the test diagnose diseases?">¿La prueba diagnostica enfermedades?</span>
-          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-        </button>
-        <div data-faq-a="" id="faq-a-04" role="region" aria-labelledby="faq-q-04" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-          <div style="max-width:800px;padding:6px 26px 34px 26px">
-            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Your results are interpreted within your individual context — not delivered as a diagnosis.">Tus resultados se interpretan dentro de tu contexto individual; no se entregan como un diagnóstico.</p>
-            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="They do not diagnose disease, do not determine your current health status, and do not replace a medical evaluation, diagnosis or treatment.">No diagnostican enfermedades, no determinan el estado actual de salud y no sustituyen una evaluación, diagnóstico o tratamiento médico.</p>
-            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The variants analyzed reflect associations and predispositions that should be interpreted alongside other personal factors.">Las variantes analizadas reflejan asociaciones y predisposiciones que deben interpretarse junto con otros factores personales.</p>
-          </div>
-        </div>
-      </div>
+
+
 
       <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
         <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-05" id="faq-q-05" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
@@ -842,19 +808,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
         </div>
       </div>
 
-      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-        <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-06" id="faq-q-06" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-          <span data-en="How is my information protected?">¿Cómo se protege mi información?</span>
-          <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-        </button>
-        <div data-faq-a="" id="faq-a-06" role="region" aria-labelledby="faq-q-06" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-          <div style="max-width:800px;padding:6px 26px 34px 26px">
-            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Information is managed with access controls and protection measures designed for sensitive data.">La información se gestiona mediante controles de acceso y medidas de protección diseñadas para datos sensibles.</p>
-            <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Genetic analysis is performed by a specialized third-party provider. Precision Human Institute™ uses the results to develop your Blueprint™ and provide the professional consultation.">El análisis genético es realizado por un proveedor externo especializado. Precision Human Institute™ utiliza los resultados para desarrollar el Blueprint™ y ofrecer la consulta profesional.</p>
-            <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Any additional storage, transfer or use of information follows the participant's consent, applicable privacy policies and corresponding agreements.">Cualquier almacenamiento adicional, transferencia o uso de la información debe realizarse según el consentimiento del participante, las políticas de privacidad aplicables y los acuerdos correspondientes.</p>
-          </div>
-        </div>
-      </div>
+
 
       <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
         <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-07" id="faq-q-07" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
@@ -879,58 +833,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
         </div>
       </div>
 
-    </div>
-
-    <div style="margin-top:4px">
-      <button data-faq-more-toggle="" aria-expanded="false" aria-controls="faq-more-panel" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:none;border:1px solid rgba(199,166,90,.28);border-radius:100px;color:#c7a65a;font-family:inherit;padding:16px 0;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.1em;margin-top:36px;transition:border-color .25s ease,background .25s ease" style-hover="border-color:rgba(199,166,90,.55);background:rgba(199,166,90,.06)">
-        <span data-faq-more-label-closed="" data-en="SEE MORE QUESTIONS">VER MÁS PREGUNTAS</span>
-        <span data-faq-more-label-open="" data-en="SEE FEWER QUESTIONS" style="display:none">VER MENOS PREGUNTAS</span>
-        <span data-faq-more-icon="" style="font-size:15px;transition:transform .3s ease">↓</span>
-      </button>
-      <div data-faq-more="" id="faq-more-panel" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease">
-        <div data-faq="" style="display:flex;flex-direction:column;gap:0;margin-top:8px">
-          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-09" id="faq-q-09" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-              <span data-en="Does it replace my trainer, physician or nutritionist?">¿Reemplaza a mi entrenador, médico o nutricionista?</span>
-              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-            </button>
-            <div data-faq-a="" id="faq-a-09" role="region" aria-labelledby="faq-q-09" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-              <div style="max-width:800px;padding:6px 26px 34px 26px">
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="No. Precision Performance™ is designed to complement the work of trainers and healthcare professionals.">No. Precision Performance™ está diseñado para complementar el trabajo de entrenadores y profesionales de la salud.</p>
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Your trainer continues to lead your training programming and execution. The Blueprint™ provides additional information that can be used within their own professional judgment.">Tu entrenador continúa liderando la programación y ejecución del entrenamiento. El Blueprint™ aporta información adicional que puede utilizarse dentro de su propio criterio profesional.</p>
-                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Medical, diagnostic or therapeutic decisions should be handled by the corresponding professional.">Las decisiones médicas, diagnósticas o terapéuticas deben ser atendidas por el profesional correspondiente.</p>
-              </div>
-            </div>
-          </div>
-
-          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-10" id="faq-q-10" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-              <span data-en="How does the trainer partnership work?">¿Cómo funciona la alianza con entrenadores?</span>
-              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-            </button>
-            <div data-faq-a="" id="faq-a-10" role="region" aria-labelledby="faq-q-10" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-              <div style="max-width:800px;padding:6px 26px 34px 26px">
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="The trainer refers the client and keeps the training relationship.">El entrenador refiere al cliente y mantiene la relación de entrenamiento.</p>
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="Precision Human Institute™ manages the assessment, sample collection, interpretation and Blueprint™ development.">Precision Human Institute™ administra la evaluación, la toma de muestra, la interpretación y el desarrollo del Blueprint™.</p>
-                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="After the results consultation, the trainer can use that information to help personalize their programming, always considering physical condition, goals and the client's real response.">Después de la consulta de resultados, el entrenador puede utilizar esa información como apoyo para personalizar su programación, siempre considerando la condición física, los objetivos y la respuesta real del cliente.</p>
-              </div>
-            </div>
-          </div>
-
-          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
-            <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-11" id="faq-q-11" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
-              <span data-en="What happens if the sample can't be processed?">¿Qué ocurre si la muestra no puede procesarse?</span>
-              <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
-            </button>
-            <div data-faq-a="" id="faq-a-11" role="region" aria-labelledby="faq-q-11" style="max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .32s ease">
-              <div style="max-width:800px;padding:6px 26px 34px 26px">
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="In some infrequent cases, a sample may be insufficient or not meet the criteria required for analysis.">En algunos casos poco frecuentes, una muestra puede resultar insuficiente o no cumplir con los criterios necesarios para el análisis.</p>
-                <p style="margin:0;font-size:15px;line-height:1.75;color:#c1c1c6" data-en="If this happens, the participant will be contacted to coordinate a new sample collection and to explain the corresponding next steps.">Si esto ocurre, se contactará al participante para coordinar una nueva toma de muestra y explicar los próximos pasos correspondientes.</p>
-              </div>
-            </div>
-          </div>
-
-          <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
+      <div data-faq-item="" style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease">
             <button data-faq-q="" aria-expanded="false" aria-controls="faq-a-13" id="faq-q-13" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;color:#f4f0e8;font-family:inherit;text-align:left;padding:28px 26px;cursor:pointer;font-size:17.5px;font-weight:600">
               <span data-en="Can I do the program if I'm not a professional athlete?">¿Puedo realizar el programa si no soy atleta profesional?</span>
               <span data-faq-icon="" style="flex:none;width:22px;text-align:center;font-size:22px;font-weight:300;color:#c7a65a">+</span>
@@ -942,10 +845,9 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
               </div>
             </div>
           </div>
-
-        </div>
-      </div>
     </div>
+
+
   </div>
 </section>
 
@@ -1215,28 +1117,6 @@ class Component extends DCLogic {
         }
       });
     });
-
-    const moreToggle = root.querySelector('[data-faq-more-toggle]');
-    const moreWrap = root.querySelector('[data-faq-more]');
-    if (moreToggle && moreWrap) {
-      const closedLabel = moreToggle.querySelector('[data-faq-more-label-closed]');
-      const openLabel = moreToggle.querySelector('[data-faq-more-label-open]');
-      const icon = moreToggle.querySelector('[data-faq-more-icon]');
-      moreToggle.addEventListener('click', () => {
-        const open = moreToggle.getAttribute('aria-expanded') === 'true';
-        moreToggle.setAttribute('aria-expanded', String(!open));
-        if (icon) icon.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
-        if (closedLabel) closedLabel.style.display = open ? '' : 'none';
-        if (openLabel) openLabel.style.display = open ? 'none' : '';
-        if (!open) {
-          moreWrap.style.maxHeight = moreWrap.scrollHeight + 60 + 'px';
-          moreWrap.style.opacity = '1';
-        } else {
-          moreWrap.style.maxHeight = '0px';
-          moreWrap.style.opacity = '0';
-        }
-      });
-    }
 
     root.querySelectorAll('.ppm-pathway').forEach(item => {
       item.addEventListener('click', () => {
