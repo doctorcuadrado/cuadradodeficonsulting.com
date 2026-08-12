@@ -27,6 +27,12 @@ jobs:
           python-version: "3.12"
       - name: Validate static site
         run: python3 scripts/validate_site.py
+      - name: Check JavaScript syntax
+        run: |
+          node --check precision-wellness/data/platform-data.js
+          node --check precision-wellness/assets/ecosystem.js
+          node --check precision-performance/assets/app.js
+          node --check precision-performance/assets/app-terms.js
 
   deploy:
     needs: validate

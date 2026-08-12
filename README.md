@@ -8,6 +8,9 @@ Sitio web estático oficial, listo para GitHub Pages.
 - `/precision-performance/` — Precision Performance.
 - `/precision-performance/terms.html` — términos y condiciones.
 - `/precision-wellness/` — plataforma Precision Wellness Intelligence y sus programas especializados.
+- `/precision-wellness/program/?id=woman` — plantilla reutilizable para los programas especializados.
+- `/precision-wellness/pharmaceutical-services/` — servicios y consulta farmacéutica profesional.
+- `/precision-wellness/science/` — explorador educativo de los 77 marcadores autorizados.
 
 ## Probar localmente
 
@@ -23,6 +26,12 @@ Antes de publicar, ejecuta:
 
 ```bash
 python3 scripts/validate_site.py
+```
+
+La arquitectura científica se controla desde `precision-wellness/data/platform-data.js`. Después de modificar el registro o los programas, regenera la documentación:
+
+```bash
+python3 scripts/generate_science_docs.py
 ```
 
 ## Publicar en GitHub Pages

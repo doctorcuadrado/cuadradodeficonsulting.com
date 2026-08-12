@@ -214,6 +214,12 @@ class Component extends DCLogic {
   _initEvalModal(root) {
     const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqdkldb';
+    const PROGRAM_LABELS = {
+      performance: 'Precision Performance™', woman: 'Precision Woman™', longevity: 'Precision Longevity™',
+      metabolic: 'Precision Metabolic™', nutrients: 'Precision Nutrients™', 'sleep-recovery': 'Precision Sleep & Recovery™',
+      cardiometabolic: 'Precision Cardiometabolic™', digestive: 'Precision Digestive™'
+    };
+    const requestedProgram = PROGRAM_LABELS[new URLSearchParams(window.location.search).get('program')] || 'Precision Performance™';
 
     const overlay = root.querySelector('[data-eval-overlay]');
     if (!overlay) return;
@@ -244,7 +250,7 @@ class Component extends DCLogic {
         b.style.opacity = on ? '1' : '.6';
       });
       trainerField.style.display = type === 'entrenador' ? 'flex' : 'none';
-      title.textContent = type === 'entrenador' ? 'Referir a un cliente' : type === 'consulta' ? 'Consulta inicial · $150' : 'Solicitar evaluación';
+      title.textContent = type === 'entrenador' ? 'Referir a un cliente' : type === 'consulta' ? 'Consulta inicial · $150' : 'Solicitar evaluación · ' + requestedProgram;
       if (submitBtn) submitBtn.textContent = type === 'consulta' ? 'Enviar solicitud de consulta' : 'Enviar solicitud';
     };
     typeBtns.forEach(b => b.addEventListener('click', () => applyType(b.getAttribute('data-eval-type'))));
@@ -307,6 +313,7 @@ class Component extends DCLogic {
         nombre,
         email,
         telefono,
+        programa: requestedProgram,
         cliente_referido: clean(raw.cliente_referido, 40),
         gimnasio: clean(raw.gimnasio, 80),
       };
@@ -321,6 +328,7 @@ class Component extends DCLogic {
         summary.appendChild(document.createTextNode(value));
       };
       addSummaryLine((formData.email || '') + ' · ' + (formData.telefono || ''));
+      if (selectedType === 'cliente') addSummaryLine('Programa de interés: ' + formData.programa);
       if (selectedType === 'entrenador' && formData.cliente_referido) {
         addSummaryLine('Código de referencia: ' + formData.cliente_referido);
       }
@@ -367,13 +375,14 @@ class Component extends DCLogic {
       if (emailFallback) emailFallback.style.display = 'block';
 
       const esEntrenador = selectedType === 'entrenador';
-      const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación — ') + formData.nombre;
+      const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
       const lines = [
         esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
         'Nombre: ' + formData.nombre,
         'Email: ' + formData.email,
         'Teléfono / WhatsApp: ' + formData.telefono,
       ];
+      if (!esEntrenador) lines.push('Programa de interés: ' + formData.programa);
       if (esEntrenador && formData.cliente_referido) lines.push('Código de referencia: ' + formData.cliente_referido);
       if (formData.gimnasio) lines.push('Gimnasio / entrenador: ' + formData.gimnasio);
       lines.push('', 'Enviado desde la página de Precision Performance™', new Date().toLocaleString('es-PR'));

@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Precision Wellness Intelligence: programas que integran genética, consulta farmacéutica, nutrición, estilo de vida, biomarcadores y objetivos individuales.">
+  <meta name="description" content="Precision Wellness Intelligence en Puerto Rico: programas de nutrigenómica, consulta farmacéutica, nutrición, estilo de vida y estrategia personalizada.">
+  <meta name="keywords" content="Nutrigenomics Puerto Rico, Precision Wellness Puerto Rico, Sports Nutrigenomics, Personalized Nutrition, Pharmaceutical Consultation Puerto Rico, Fitness Genetics">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Cuadrado DeFi Consulting LLC"><meta property="og:title" content="Precision Wellness Intelligence"><meta property="og:description" content="One genetic baseline. Multiple ways to understand your biology."><meta property="og:url" content="https://cuadradodeficonsulting.com/precision-wellness/">
   <link rel="icon" href="../precision-performance/assets/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Hanken;src:url('../../precision-performance/assets/fonts/hanken-grotesk-latin.woff2') format('woff2');font-display:swap}
@@ -15,113 +18,451 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.program{transition:none}}
 .genome-lead{margin:35px auto 0}.scope-note{color:var(--dim);font-size:12px;line-height:1.6;margin:22px 0 0}.actions.center{justify-content:center}
 
+/* Precision Wellness scalable platform */
+button,input,select{font:inherit}.header{background:rgba(7,11,18,.36)}.links{gap:20px}.links>div>button{border:0;background:none;color:var(--muted);font:500 13px Hanken;cursor:pointer;padding:12px 0}.links>div>button:hover,.links>div>button:focus-visible{color:var(--paper)}.nav-cta{border:1px solid rgba(199,166,90,.45);border-radius:999px;padding:9px 14px!important;color:var(--gold)!important}.program-menu{position:relative}.mega{position:absolute;right:-340px;top:48px;width:min(760px,90vw);padding:26px;background:rgba(11,16,24,.98);border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 80px rgba(0,0,0,.55);display:none;grid-template-columns:210px 1fr;gap:26px}.program-menu.open .mega{display:grid}.mega>p{margin:0;padding-right:22px;border-right:1px solid var(--line)}.mega>p small{display:block;color:var(--gold);font-size:9px;letter-spacing:.14em}.mega>p strong{display:block;margin-top:18px;font:italic 25px/1.15 Newsreader;color:var(--paper)}.mega>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.mega a{display:flex;justify-content:space-between;gap:12px;padding:9px;border-radius:8px;font-size:12px!important}.mega a:hover,.mega a:focus{background:rgba(255,255,255,.04)}.mega a small{font-size:8px;color:var(--blue);letter-spacing:.1em}.platform-hero{background:linear-gradient(rgba(110,154,180,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(110,154,180,.025) 1px,transparent 1px);background-size:58px 58px}.platform-hero h1{font-size:clamp(50px,7.8vw,102px);line-height:.94}.value-chain{display:grid;grid-template-columns:1fr 45px 1fr 45px 1fr 45px 1fr;align-items:center;border:1px solid var(--line);border-radius:16px;padding:28px}.value-chain span{text-align:center;font-weight:700;font-size:13px}.value-chain i{height:1px;background:linear-gradient(90deg,var(--gold),var(--blue))}.featured-programs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}.program.featured{min-height:480px}.compact-programs{grid-template-columns:repeat(3,1fr)}.compact-programs .program{min-height:340px}.program-meta{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:flex-end}.program-meta>span{font-size:10px;color:var(--dim)}.program-meta .program-link{margin:0}.baseline h2{font-size:clamp(45px,7vw,88px)}.baseline h2 span,.baseline h2 em{display:block}.baseline .lead{margin:30px 0;max-width:860px}.baseline-map{display:grid;grid-template-columns:260px 1fr;gap:42px;align-items:center;margin-top:52px}.baseline-core{aspect-ratio:1;border:1px solid rgba(199,166,90,.45);border-radius:50%;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;box-shadow:0 0 0 24px rgba(199,166,90,.025),0 0 70px rgba(110,154,180,.09)}.baseline-core small{color:var(--gold);font-size:9px;letter-spacing:.17em}.baseline-core strong{font-size:25px;line-height:1;margin:14px 0}.baseline-core span{font-size:10px;color:var(--dim)}.baseline-programs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.baseline-programs a{background:var(--panel2);padding:18px;text-decoration:none;display:flex;gap:15px;align-items:center}.baseline-programs a:hover{background:#151e2c}.baseline-programs small{color:var(--gold)}.baseline-programs span{font-size:13px}.microcopy{font-size:12px;line-height:1.65;color:var(--dim);margin-top:28px}.journey.six{grid-template-columns:repeat(6,1fr)}.journey.six .step{padding:24px 16px}.science-callout{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:60px}.science-callout .actions{justify-content:flex-end}.footer{background:#05080d}.footer-brand{color:var(--paper);font-weight:700;letter-spacing:.12em}.footer-grid p{color:var(--gold);letter-spacing:.15em;font-size:10px}.footer-legal{border-top:1px solid var(--line);margin-top:35px;padding-top:20px}
+
+/* Shared program page */
+.program-hero{padding:165px 0 105px;min-height:82vh;display:flex;align-items:center;background:linear-gradient(rgba(110,154,180,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(110,154,180,.025) 1px,transparent 1px);background-size:58px 58px;position:relative;overflow:hidden}.program-hero:after{content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(199,166,90,.13);border-radius:50%;right:-250px;top:70px;box-shadow:0 0 0 85px rgba(199,166,90,.025),0 0 0 180px rgba(110,154,180,.018)}.program-hero .wrap{position:relative;z-index:1}.back-link{display:inline-block;color:var(--muted);text-decoration:none;font-size:12px;margin-bottom:55px}.program-hero h1{font-size:clamp(55px,9vw,112px);line-height:.9;letter-spacing:-.055em;max-width:1000px;margin:22px 0}.program-positioning{font:italic clamp(21px,3vw,34px) Newsreader;color:var(--gold);margin:0 0 26px}.coming-pill{display:inline-flex;border:1px solid rgba(110,154,180,.4);color:#9fc0d2;padding:10px 14px;border-radius:999px;font-size:10px;letter-spacing:.12em;margin-top:32px}.program-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:80px}.program-intro h2{font-size:clamp(34px,5vw,60px);line-height:1.05}.program-intro h3{font-size:13px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase}.domain-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}.domain-grid article{min-height:170px;padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.domain-grid article:nth-child(4n){border-right:0}.domain-grid small{color:var(--gold)}.domain-grid h3{font-size:17px;margin:55px 0 0}.marker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.marker-card{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.018);min-width:0}.marker-card>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center}.marker-gene{font-weight:700;color:var(--paper)}.marker-card code{font-size:10px;color:var(--gold)}.marker-card>p{color:var(--muted);font-size:13px;line-height:1.55;min-height:42px}.marker-card>small{color:var(--dim);font-size:9px;line-height:1.4}.marker-card details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.marker-card summary{font-size:10px;color:var(--blue);cursor:pointer}.marker-card details p{font-size:11px;color:var(--muted);line-height:1.5}.marker-programs{display:flex;flex-wrap:wrap!important;justify-content:flex-start!important;gap:5px!important;margin-top:12px}.marker-programs span{font-size:8px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:4px 6px}.center-action{text-align:center;margin-top:38px}.center-action button{background:transparent;color:var(--paper);cursor:pointer}.program-pharm{grid-column:1;padding:38px}.program-pharm h3{font-size:28px}.program-pharm>p:not(.eyebrow,.scope-note){color:var(--muted);line-height:1.65}.deliverables{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}.deliverables article{padding:25px;border-right:1px solid var(--line);min-height:170px}.deliverables article:last-child{border:0}.deliverables small{color:var(--gold)}.deliverables p{font-size:14px;line-height:1.55;margin-top:45px}.marker-modal[hidden]{display:none}.marker-modal{position:fixed;inset:0;z-index:80}.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px)}.modal-panel{position:absolute;right:0;top:0;bottom:0;width:min(930px,94vw);overflow:auto;background:var(--panel);padding:42px;border-left:1px solid var(--line)}.modal-panel>header{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.modal-panel h2{font-size:38px;margin:8px 0}.modal-panel>header button{border:1px solid var(--line);background:transparent;color:var(--paper);width:42px;height:42px;border-radius:50%;font-size:24px;cursor:pointer}.modal-grid{grid-template-columns:repeat(2,1fr);margin-top:32px}.modal-open{overflow:hidden}
+
+/* Science and pharmaceutical service */
+.subpage-hero{padding:165px 0 90px;border-bottom:1px solid var(--line)}.subpage-hero h1{font-size:clamp(52px,8vw,100px);line-height:.92;letter-spacing:-.05em;max-width:1000px;margin:24px 0}.subpage-hero h1 em{font-family:Newsreader;color:var(--gold);font-weight:400}.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:20px}.filters label{display:grid;gap:8px;color:var(--dim);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.filters input,.filters select{width:100%;background:var(--panel2);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px}.explorer-meta{display:flex;justify-content:space-between;gap:20px;color:var(--dim);font-size:12px;margin:18px 0 28px}.explorer-grid{grid-template-columns:repeat(3,1fr)}.empty{color:var(--muted)}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service-grid article{border:1px solid var(--line);border-radius:14px;padding:25px;min-height:220px}.service-grid small{color:var(--gold)}.service-grid h3{margin:45px 0 14px}.service-grid p{color:var(--muted);font-size:13px;line-height:1.6}.architecture-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}.architecture-flow span{border:1px solid var(--line);border-radius:999px;padding:13px 17px;font-size:12px}.architecture-flow b{color:var(--gold)}.evidence-note{margin-top:16px}.section-lead{margin-top:28px}.advanced-module{padding:42px;border:1px solid rgba(110,154,180,.35);border-radius:18px;background:radial-gradient(circle at 100% 0,rgba(110,154,180,.1),transparent 42%)}.advanced-module h2{margin:14px 0 18px}.advanced-module>p:not(.eyebrow,.lead){max-width:760px;color:var(--muted);line-height:1.7}
+
+@media(max-width:1050px){.links{gap:13px}.links>a,.links>div>button{font-size:11px}.featured-programs,.compact-programs{grid-template-columns:repeat(2,1fr)}.journey.six{grid-template-columns:repeat(3,1fr)}.domain-grid,.marker-grid{grid-template-columns:repeat(2,1fr)}.domain-grid article:nth-child(4n){border-right:1px solid var(--line)}.domain-grid article:nth-child(2n){border-right:0}.deliverables{grid-template-columns:repeat(2,1fr)}.deliverables article{border-bottom:1px solid var(--line)}.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.links{z-index:3}.links>div>button{padding:0}.program-menu{width:100%}.mega{position:static;width:100%;margin-top:15px;padding:18px;grid-template-columns:1fr;box-shadow:none}.mega>p{display:none}.mega>div{grid-template-columns:1fr}.value-chain{grid-template-columns:1fr;gap:15px}.value-chain i{width:1px;height:22px;margin:auto}.featured-programs,.compact-programs{grid-template-columns:1fr}.baseline-map,.science-callout,.program-intro{grid-template-columns:1fr}.baseline-core{width:240px;margin:auto}.journey.six{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr 1fr}.footer nav{display:grid}.science-callout .actions{justify-content:flex-start}.modal-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.explorer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.links{max-height:calc(100vh - 75px);overflow:auto}.mega{padding:10px}.featured-programs .program{min-height:400px}.baseline-programs{grid-template-columns:1fr}.domain-grid,.marker-grid,.explorer-grid,.service-grid{grid-template-columns:1fr}.domain-grid article{border-right:0!important}.deliverables{grid-template-columns:1fr}.deliverables article{border-right:0}.modal-panel{width:100%;padding:24px}.program-hero h1,.subpage-hero h1{font-size:48px}.program-hero{padding-top:125px}.program-meta{align-items:flex-start;flex-direction:column}.footer-grid nav{display:grid}}
+
 </style>
-  <title>Precision Wellness Intelligence | Cuadrado DeFi Consulting LLC</title>
+  <title>Precision Wellness Intelligence | Puerto Rico</title>
 </head>
-<body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<header class="header">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Cuadrado DeFi Consulting LLC"><i class="brand-mark" aria-hidden="true"></i><span><strong>CUADRADO</strong><span>DEFI CONSULTING LLC</span></span></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="platform-nav">Menú</button>
-    <nav class="links" id="platform-nav" aria-label="Navegación principal">
-      <a href="#programas" data-en="Programs">Programas</a><a href="#farmaceutica" data-en="Pharmaceutical services">Servicios farmacéuticos</a><a href="#proceso" data-en="Process">Proceso</a><a href="../precision-performance/">Precision Performance™</a>
-    </nav>
-    <div class="lang" aria-label="Idioma"><button class="active" type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
-  </div>
-</header>
+<body data-page="home">
+<a class="skip" href="#main">Saltar al contenido</a><div id="site-header"></div>
 <main id="main">
-  <section class="hero">
+  <section class="hero platform-hero">
     <div class="wrap">
-      <p class="eyebrow" data-en="A precision health platform by Cuadrado DeFi Consulting LLC">Una plataforma de salud de precisión por Cuadrado DeFi Consulting LLC</p>
-      <h1>Precision Wellness <em>Intelligence.</em></h1>
-      <p class="hero-copy" data-en="Professional programs that interpret genetic information alongside medications, supplements, nutrition, lifestyle, biomarkers, individual goals and available health information to build a more personalized wellness strategy.">Programas profesionales que interpretan información genética junto con medicamentos, suplementos, nutrición, estilo de vida, biomarcadores, objetivos individuales e información de salud disponible para construir una estrategia de bienestar más personalizada.</p>
-      <div class="equation" aria-label="Marco de la plataforma"><span data-en="Genetic data">Datos genéticos</span><b>+</b><span data-en="Pharmaceutical consultation">Consulta farmacéutica</span><b>+</b><span data-en="Nutrition">Nutrición</span><b>+</b><span data-en="Lifestyle">Estilo de vida</span><b>+</b><span data-en="Biomarkers">Biomarcadores</span><b>+</b><span data-en="Goals">Objetivos</span></div>
-      <div class="actions"><a class="btn primary" href="#programas" data-en="Explore the ecosystem">Explorar el ecosistema</a><a class="btn" href="../precision-performance/#consulta-inicial" data-en="Initial consultation · $150">Consulta inicial · $150</a></div>
+      <p class="eyebrow reveal">Precision Wellness Intelligence · Puerto Rico</p>
+      <h1 class="reveal">Your biology is personal.<br><em>Your strategy should be too.</em></h1>
+      <p class="hero-copy reveal">Programas de bienestar de precisión que integran hallazgos genéticos, consulta farmacéutica, nutrición, estilo de vida, biomarcadores disponibles y objetivos individuales.</p>
+      <div class="equation reveal" aria-label="Marco de la plataforma"><span>Genetic insights</span><b>+</b><span>Pharmaceutical consultation</span><b>+</b><span>Nutrition</span><b>+</b><span>Lifestyle</span><b>+</b><span>Available biomarkers</span><b>→</b><span>Personalized strategy</span></div>
+      <div class="actions reveal"><a class="btn primary" href="#programas">Explore programs</a><a class="btn" href="../precision-performance/#solicitar">Request an evaluation</a></div>
     </div>
   </section>
 
-  <section class="section alt" id="plataforma">
+  <section class="section alt value-section" aria-labelledby="value-title">
     <div class="wrap">
-      <div class="section-head reveal"><p class="eyebrow" data-en="The platform">La plataforma</p><div><h2 data-en="Genetics is one layer. <em>Context creates strategy.</em>">La genética es una capa. <em>El contexto crea la estrategia.</em></h2><p class="lead" data-en="We do not simply deliver a DNA test. We organize relevant information, interpret it through an evidence-based lens and translate it into clear considerations for wellness, performance and long-term habits.">No entregamos simplemente una prueba de ADN. Organizamos la información relevante, la interpretamos bajo un lente basado en evidencia y la traducimos en consideraciones claras para el bienestar, el rendimiento y los hábitos a largo plazo.</p></div></div>
-      <div class="platform-grid reveal"><article><small>01 · DATA</small><h3 data-en="Relevant information">Información relevante</h3><p data-en="Genetic traits, goals, history, lifestyle, nutrition, medications, supplements and available biomarkers.">Rasgos genéticos, objetivos, historial, estilo de vida, nutrición, medicamentos, suplementos y biomarcadores disponibles.</p></article><article><small>02 · INTERPRETATION</small><h3 data-en="Professional context">Contexto profesional</h3><p data-en="Findings are interpreted in context, not as isolated predictions or deterministic conclusions.">Los hallazgos se interpretan en contexto, no como predicciones aisladas ni conclusiones deterministas.</p></article><article><small>03 · STRATEGY</small><h3 data-en="Personalized direction">Dirección personalizada</h3><p data-en="The output is a practical strategy with priorities, questions worth evaluating and appropriate referrals when needed.">El resultado es una estrategia práctica con prioridades, áreas que vale la pena evaluar y referidos apropiados cuando sean necesarios.</p></article></div>
+      <div class="section-head reveal"><p class="eyebrow">The professional value</p><div><h2 id="value-title">Genetic testing is infrastructure.<br><em>Interpretation is the product.</em></h2><p class="lead">No vendemos una prueba aislada ni un PDF genético. Transformamos información compleja en inteligencia personalizada mediante análisis, consulta profesional y una estrategia aplicable.</p></div></div>
+      <div class="value-chain reveal" aria-label="Propuesta de valor"><span>Interpretation</span><i></i><span>Professional consultation</span><i></i><span>Pharmaceutical insight</span><i></i><span>Personalized strategy</span></div>
     </div>
   </section>
 
-  <section class="section" id="programas">
-    <div class="wrap">
-      <div class="section-head reveal"><p class="eyebrow" data-en="Specialized programs">Programas especializados</p><div><h2 data-en="One platform. <em>Eight focused pathways.</em>">Una plataforma. <em>Ocho rutas especializadas.</em></h2><p class="lead" data-en="Each program applies an appropriate evidence-based lens to the client's goals. Program eligibility and the information evaluated depend on the individual, the available panel and the professional scope of the service.">Cada programa aplica un lente basado en evidencia apropiado a los objetivos del cliente. La elegibilidad y la información evaluada dependen del individuo, del panel disponible y del alcance profesional del servicio.</p></div></div>
-      <div class="programs">
-        <article class="program flagship reveal"><small>PROGRAM 01 · FLAGSHIP</small><h3>Precision Performance™</h3><p class="tagline" data-en="Train according to your biology.">Entrena según tu biología.</p><p data-en="Performance, recovery, muscle characteristics, endurance-related traits, injury-related traits, caffeine, sleep, stress, nutrient response and body composition.">Rendimiento, recuperación, características musculares, resistencia, rasgos relacionados con lesiones, cafeína, sueño, estrés, respuesta nutricional y composición corporal.</p><div class="traits"><span>Performance</span><span>Recovery</span><span>VO₂</span><span>Sleep</span><span>Caffeine</span><span>Nutrition</span></div><div class="genes">Marcadores documentados: ACTN3 · ACE · GSTP1 · NFE2L2 · FTO · COMT · CYP1A2 · ADORA2A · MTHFR · FADS1</div><a class="program-link" href="../precision-performance/" data-en="Explore the active program →">Explorar programa activo →</a></article>
-        <article class="program reveal"><small>PROGRAM 02</small><h3>Precision Woman™</h3><p class="tagline" data-en="Personalized wellness through every stage of life.">Bienestar personalizado en cada etapa de la vida.</p><p data-en="Women’s nutrition, micronutrient response, body composition, metabolic wellness, sleep, stress, healthy aging and antioxidant capacity—without diagnosing or treating gynecologic disease.">Nutrición femenina, respuesta a micronutrientes, composición corporal, bienestar metabólico, sueño, estrés, envejecimiento saludable y capacidad antioxidante, sin diagnosticar ni tratar enfermedades ginecológicas.</p><div class="traits"><span>Folate</span><span>Omega-3</span><span>Body composition</span><span>Healthy aging</span></div><div class="genes">Marcadores reutilizables documentados: MTHFR · FADS1 · FTO · CYP1A2 · ADORA2A · COMT · GSTP1</div></article>
-        <article class="program reveal"><small>PROGRAM 03</small><h3>Precision Longevity™</h3><p class="tagline" data-en="Optimize the years you live well.">Optimiza los años que vives bien.</p><p data-en="Healthy aging, healthspan, cardiometabolic wellness, lifestyle optimization, muscle preservation, exercise response, recovery, sleep and long-term strategy.">Envejecimiento saludable, healthspan, bienestar cardiometabólico, optimización del estilo de vida, preservación muscular, ejercicio, recuperación, sueño y estrategia a largo plazo.</p><div class="traits"><span>Genetics</span><span>Lifestyle</span><span>Biomarkers</span><span>Long-term strategy</span></div><div class="genes">Marcadores reutilizables documentados: FTO · FADS1 · ACE · CYP1A2 · MTHFR · GSTP1 · NFE2L2 · ACTN3 · ADORA2A · COMT. ApoE no se ofrece dentro del análisis rutinario.</div></article>
-        <article class="program reveal"><small>PROGRAM 04</small><h3>Precision Metabolic™</h3><p class="tagline" data-en="Understand how your biology may influence your response to nutrition, exercise and lifestyle.">Comprende cómo tu biología puede influir en tu respuesta a la nutrición, el ejercicio y el estilo de vida.</p><p data-en="Weight-management strategy, body composition, macronutrient response, exercise, lifestyle, caffeine, sleep and nutrient considerations.">Estrategia de manejo de peso, composición corporal, respuesta a macronutrientes, ejercicio, estilo de vida, cafeína, sueño y consideraciones nutricionales.</p><div class="traits"><span>Body composition</span><span>Nutrition</span><span>Exercise</span><span>Sleep</span></div><div class="genes">Marcadores reutilizables documentados: FTO · FADS1 · ACE · ACTN3 · CYP1A2 · ADORA2A</div></article>
-        <article class="program reveal"><small>PROGRAM 05</small><h3>Precision Nutrients™</h3><p class="tagline" data-en="Personalized nutrition through evidence and context.">Nutrición personalizada mediante evidencia y contexto.</p><p data-en="A focused view of genetically influenced nutritional response and areas that may warrant further evaluation—not a genetic diagnosis of deficiency.">Una mirada enfocada en la respuesta nutricional influida genéticamente y en áreas que podrían ameritar evaluación adicional; no es un diagnóstico genético de deficiencia.</p><div class="traits"><span>Folate</span><span>Omega-3</span><span>Antioxidant response</span><span>Micronutrients</span></div><div class="genes">Marcadores reutilizables documentados: MTHFR · FADS1 · GSTP1 · NFE2L2</div></article>
-        <article class="program reveal"><small>PROGRAM 06</small><h3>Precision Resilience™</h3><p class="tagline" data-en="Build a clearer recovery strategy.">Construye una estrategia de recuperación más clara.</p><p data-en="Sleep, stress response, caffeine, stimulants, recovery, exercise, supportive nutrition and lifestyle behaviors. This is not a psychiatric diagnostic or treatment service.">Sueño, respuesta al estrés, cafeína, estimulantes, recuperación, ejercicio, nutrición de apoyo y hábitos. No es un servicio de diagnóstico ni tratamiento psiquiátrico.</p><div class="traits"><span>Sleep</span><span>Stress</span><span>Caffeine</span><span>Recovery</span></div><div class="genes">Marcadores reutilizables documentados: ADORA2A · CYP1A2 · COMT · ACTN3 · GSTP1</div></article>
-        <article class="program reveal"><small>PROGRAM 07</small><h3>Precision Cardiometabolic™</h3><p class="tagline" data-en="Connect nutrition, movement and long-term wellness.">Conecta nutrición, movimiento y bienestar a largo plazo.</p><p data-en="Lipid-related nutrition, omega-3 response, blood-pressure-related dietary response, body composition, exercise and healthy aging.">Nutrición relacionada con lípidos, respuesta a omega-3, respuesta dietaria relacionada con presión arterial, composición corporal, ejercicio y envejecimiento saludable.</p><div class="traits"><span>Omega-3</span><span>Sodium response</span><span>Body composition</span><span>Exercise</span></div><div class="genes">Marcadores reutilizables documentados: FADS1 · FTO · ACE · CYP1A2. ApoE requiere manejo y consentimiento separados.</div></article>
-        <article class="program soon reveal"><span class="status">COMING SOON</span><small>PROGRAM 08 · PROFESSIONAL EXPANSION</small><h3>Precision Pharmacogenomics™</h3><p class="tagline" data-en="Medication insights require a validated clinical pathway.">La información sobre medicamentos requiere una vía clínica validada.</p><p data-en="A future service designed around genotype, medication history, evidence-based pharmacogenomic guidance and pharmaceutical consultation. It is intentionally separate from the current nutrigenomic panel.">Servicio futuro diseñado alrededor de genotipo, historial de medicamentos, orientación farmacogenómica basada en evidencia y consulta farmacéutica. Se mantiene separado intencionalmente del panel nutrigenómico actual.</p><div class="traits"><span>Validated assay</span><span>Medication history</span><span>PGx guidance</span><span>Consultation</span></div><div class="genes">No se afirma que genes farmacogenómicos estén incluidos actualmente. La oferta permanecerá “próximamente” hasta integrar una prueba validada y los alelos pertinentes.</div></article>
-      </div>
-    </div>
+  <section class="section" id="programas" aria-labelledby="programs-title">
+    <div class="wrap"><div class="section-head reveal"><p class="eyebrow">Specialized programs</p><div><h2 id="programs-title">Different questions.<br><em>Different professional lenses.</em></h2><p class="lead">Cada programa utiliza la combinación de marcadores más lógica para sus objetivos. No todos los programas requieren una prueba nueva ni utilizan necesariamente los 77 marcadores.</p></div></div><div id="featured-programs" class="featured-programs"></div><div id="program-grid" class="programs compact-programs"></div></div>
   </section>
 
-  <section class="section alt one-genome" id="genoma">
-    <div class="wrap reveal"><p class="eyebrow" data-en="A scalable wellness architecture">Una arquitectura de bienestar escalable</p><h2><span>ONE GENOME.</span><span>MULTIPLE QUESTIONS.</span><em>MULTIPLE STRATEGIES.</em></h2><p class="lead genome-lead" data-en="A genetic baseline can potentially provide insights across multiple wellness domains. When appropriate information is available, it can be interpreted through different evidence-based lenses according to the client's goals. Not every client qualifies for every analysis.">Una base genética puede ofrecer información potencial en múltiples áreas de bienestar. Cuando existe información apropiada, puede interpretarse bajo distintos lentes basados en evidencia según los objetivos del cliente. No todos los clientes cualifican para todos los análisis.</p><div class="domain-row"><span>Performance</span><span>Women’s Wellness</span><span>Longevity</span><span>Metabolic Health</span><span>Nutrition</span><span>Recovery</span><span>Cardiometabolic Wellness</span></div></div>
+  <section class="section alt baseline" id="baseline" aria-labelledby="baseline-title">
+    <div class="wrap"><p class="eyebrow reveal">One baseline · Multiple applications</p><h2 id="baseline-title" class="reveal"><span>ONE GENETIC BASELINE.</span><em>MULTIPLE PRECISION PROGRAMS.</em></h2><p class="lead reveal">Tu biología no existe en categorías separadas. Una misma variación puede influir en distintos aspectos de nutrición, rendimiento, metabolismo y bienestar. Cada programa interpreta las piezas relevantes mediante un lente profesional distinto según tus objetivos.</p><div class="baseline-map reveal"><div class="baseline-core"><small>FOUNDATION</small><strong>GENETIC<br>BASELINE</strong><span>77 authorized markers</span></div><div id="baseline-programs" class="baseline-programs"></div></div><p class="microcopy reveal">Una base genética puede apoyar programas adicionales cuando sea apropiado. Esto no significa que toda persona cualifique para cada análisis.</p></div>
   </section>
 
   <section class="section" id="farmaceutica">
-    <div class="wrap pharm">
-      <div class="reveal"><p class="eyebrow" data-en="Professional differentiator">Diferenciador profesional</p><h2>Pharmaceutical <em>Consultation.</em></h2><p class="lead" data-en="Genetic insights are interpreted alongside medications, supplements, lifestyle, goals and available health information. The scope varies by program and client.">Los hallazgos genéticos se interpretan junto con medicamentos, suplementos, estilo de vida, objetivos e información de salud disponible. El alcance varía según el programa y el cliente.</p></div>
-      <div class="pharm-card reveal"><small class="eyebrow" data-en="Potential review areas">Áreas potenciales de revisión</small><div class="review-grid"><span data-en="Prescription medications">Medicamentos recetados</span><span data-en="OTC products">Productos OTC</span><span data-en="Vitamins & supplements">Vitaminas y suplementos</span><span data-en="Caffeine & stimulants">Cafeína y estimulantes</span><span data-en="Medication–supplement considerations">Consideraciones medicamento–suplemento</span><span data-en="Drug–nutrient considerations">Consideraciones fármaco–nutriente</span><span data-en="Potential duplications">Duplicaciones potenciales</span><span data-en="Adherence review">Revisión de adherencia</span><span data-en="Medication education">Educación sobre medicamentos</span><span data-en="Appropriate professional referral">Referido profesional apropiado</span></div><p class="scope-note" data-en="The consultation does not replace diagnosis, prescribing or care from the client's physician or other treating professional.">La consulta no sustituye el diagnóstico, la prescripción ni el cuidado del médico u otro profesional tratante del cliente.</p></div>
-    </div>
+    <div class="wrap pharm"><div class="reveal"><p class="eyebrow">Core professional differentiator</p><h2>Genetics is only<br><em>one part of the picture.</em></h2><p class="lead">Medicamentos, productos OTC, suplementos y estimulantes pueden afectar el contexto general de una estrategia. La consulta farmacéutica es parte del valor profesional del programa, no un bono gratuito.</p><div class="actions"><a class="btn gold" href="pharmaceutical-services/">Explore pharmaceutical services</a></div></div><div class="pharm-card reveal"><small class="eyebrow">Potential review areas</small><div class="review-grid"><span>Prescription medications</span><span>OTC products</span><span>Vitamins & supplements</span><span>Caffeine & stimulants</span><span>Drug–nutrient considerations</span><span>Potential duplications</span><span>Adherence & education</span><span>Referral when appropriate</span></div><p class="scope-note">Medication review does not constitute prescribing. Nutrigenomic genes are not automatically pharmacogenomic genes.</p></div></div>
   </section>
 
-  <section class="section alt" id="proceso">
-    <div class="wrap"><div class="section-head reveal"><p class="eyebrow" data-en="Customer journey">Recorrido del cliente</p><div><h2 data-en="From information to <em>clear direction.</em>">De información a <em>dirección clara.</em></h2></div></div><div class="journey reveal"><article class="step"><b>01</b><h3>ASSESS</h3><p data-en="Goals + history + lifestyle + medications + supplements">Objetivos + historial + estilo de vida + medicamentos + suplementos</p></article><article class="step"><b>02</b><h3>ANALYZE</h3><p data-en="Relevant genetic traits + available health information">Rasgos genéticos relevantes + información de salud disponible</p></article><article class="step"><b>03</b><h3>INTERPRET</h3><p data-en="Professional interpretation within the appropriate scope">Interpretación profesional dentro del alcance apropiado</p></article><article class="step"><b>04</b><h3>CONSULT</h3><p data-en="Pharmaceutical consultation when included and appropriate">Consulta farmacéutica cuando esté incluida y sea apropiada</p></article><article class="step"><b>05</b><h3>STRATEGIZE</h3><p data-en="Personalized wellness strategy and next steps">Estrategia personalizada de bienestar y próximos pasos</p></article></div></div>
-  </section>
+  <section class="section alt" id="proceso" aria-labelledby="process-title"><div class="wrap"><div class="section-head reveal"><p class="eyebrow">How it works</p><div><h2 id="process-title">From complex information<br><em>to clear direction.</em></h2></div></div><div class="journey six reveal"><article class="step"><b>01</b><h3>ASSESS</h3><p>Objetivos, historial, nutrición, estilo de vida, medicamentos, OTC y suplementos.</p></article><article class="step"><b>02</b><h3>ANALYZE</h3><p>Marcadores relevantes, información de salud disponible y contexto.</p></article><article class="step"><b>03</b><h3>INTERPRET</h3><p>Interpretación profesional basada en evidencia y dentro del alcance apropiado.</p></article><article class="step"><b>04</b><h3>CONSULT</h3><p>Contexto farmacéutico de medicamentos, suplementos y seguridad.</p></article><article class="step"><b>05</b><h3>STRATEGIZE</h3><p>Estrategia personalizada de bienestar y próximos pasos.</p></article><article class="step"><b>06</b><h3>EVOLVE</h3><p>La misma base puede apoyar nuevas metas y programas cuando sea apropiado.</p></article></div></div></section>
 
-  <section class="section" id="evidencia">
-    <div class="wrap"><div class="section-head reveal"><p class="eyebrow" data-en="Responsible interpretation">Interpretación responsable</p><div><h2 data-en="Evidence first. <em>No genetic determinism.</em>">Evidencia primero. <em>Sin determinismo genético.</em></h2></div></div><div class="evidence"><article class="notice reveal"><h3 data-en="What the platform can do">Lo que puede hacer la plataforma</h3><ul><li data-en="Identify genetic predispositions and genetically influenced responses.">Identificar predisposiciones y respuestas influenciadas genéticamente.</li><li data-en="Help surface areas worth evaluating with appropriate professionals or biomarkers.">Ayudar a identificar áreas que vale la pena evaluar con profesionales o biomarcadores apropiados.</li><li data-en="Organize information into a personalized wellness discussion.">Organizar información para una conversación personalizada de bienestar.</li></ul></article><article class="notice reveal"><h3 data-en="What it does not do">Lo que no hace</h3><ul><li data-en="It does not diagnose, treat, cure or prevent disease.">No diagnostica, trata, cura ni previene enfermedades.</li><li data-en="It does not establish that a person is nutrient deficient solely because of genetics.">No establece que una persona tiene una deficiencia nutricional únicamente por su genética.</li><li data-en="It does not guarantee outcomes or replace medical care.">No garantiza resultados ni sustituye atención médica.</li></ul></article></div></div>
-  </section>
+  <section class="section" id="ciencia"><div class="wrap science-callout reveal"><div><p class="eyebrow">Explore the science</p><h2>Transparent marker registry.<br><em>Conservative interpretation.</em></h2><p class="lead">Explora qué puede evaluarse por dominio, programa, gen y SNP. El registro público describe posibilidades educativas; nunca muestra genotipos ni resultados personales.</p></div><div class="actions"><a class="btn primary" href="science/">Open Gene Explorer</a><a class="btn" href="program/?id=performance">View program template</a></div></div></section>
 
-  <section class="cta alt"><div class="wrap reveal"><p class="eyebrow" data-en="Start with the active flagship program">Comienza con el programa insignia activo</p><h2 data-en="Your biology is not generic. <em>Your strategy should not be either.</em>">Tu biología no es genérica. <em>Tu estrategia tampoco debería serlo.</em></h2><div class="actions center"><a class="btn gold" href="../precision-performance/" data-en="Explore Precision Performance™">Explorar Precision Performance™</a><a class="btn" href="../precision-performance/#consulta-inicial" data-en="Request initial consultation · $150">Solicitar consulta inicial · $150</a></div></div></section>
+  <section class="section alt limitations" id="limitaciones"><div class="wrap"><div class="section-head reveal"><p class="eyebrow">Scientific & professional limitations</p><div><h2>One marker identifies<br><em>an area to interpret.</em></h2></div></div><div class="evidence"><article class="notice reveal"><h3>Important distinctions</h3><ul><li>Nutrigenomics is not pharmacogenomics.</li><li>Genetic association is not diagnosis.</li><li>Genetic predisposition is not current biomarker status or destiny.</li><li>Medication review is not medication prescribing.</li><li>Supplement review is not an automatic recommendation to supplement.</li></ul></article><article class="notice reveal"><h3>How information is used</h3><p>Genetic information is interpreted alongside relevant goals, health information, medications, supplements, nutrition, lifestyle and available biomarkers. It does not independently establish a diagnosis, current nutrient level or hormone concentration.</p><a class="program-link" href="science/">Review the complete scientific context →</a></article></div></div></section>
+
+  <section class="cta"><div class="wrap reveal"><p class="eyebrow">Start with the active flagship program</p><h2>Professional interpretation.<br><em>Personalized intelligence.</em></h2><div class="actions center"><a class="btn gold" href="../precision-performance/">Explore Precision Performance™</a><a class="btn" href="../precision-performance/#consulta-inicial">Initial consultation · $150</a></div></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-grid"><div>© 2026 Cuadrado DeFi Consulting LLC<br><span data-en="Precision Wellness Intelligence · Professional wellness services">Precision Wellness Intelligence · Servicios profesionales de bienestar</span></div><nav aria-label="Legal"><a href="../precision-performance/terms.html" data-en="Terms & Conditions">Términos y Condiciones</a><a href="mailto:info@cuadradodeficonsulting.com">info@cuadradodeficonsulting.com</a><a href="/" data-en="Corporate website">Página corporativa</a></nav></div></footer>
+<div id="site-footer"></div>
 <script>
-(() => {
-  const root = document.documentElement;
-  const header = document.querySelector('.header');
-  const menu = document.querySelector('.menu');
-  const links = document.querySelector('.links');
-  const langButtons = document.querySelectorAll('[data-lang]');
-  const translatable = document.querySelectorAll('[data-en]');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const setLanguage = (lang) => {
-    translatable.forEach((element) => {
-      if (!element.dataset.es) element.dataset.es = element.innerHTML;
-      element.innerHTML = lang === 'en' ? element.dataset.en : element.dataset.es;
-    });
-    langButtons.forEach((button) => button.classList.toggle('active', button.dataset.lang === lang));
-    root.lang = lang;
-  };
-  langButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-  menu?.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
+(function () {
+  const marker = (gene, canonicalGene, displayGene, snp, category, trait, evidenceType, isAdditionalInsight, limitations) => ({
+    id: (canonicalGene || 'intergenic').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + snp,
+    gene,
+    canonicalGene,
+    displayGene,
+    snp,
+    category,
+    traits: Array.isArray(trait) ? trait : [trait],
+    programs: [],
+    evidenceType,
+    recommendationType: evidenceType === 'A' ? 'Actionable nutrigenetic context' : evidenceType === 'B' ? 'Fitness and exercise context' : evidenceType === 'C' ? 'Health and wellness association' : 'Additional insight only',
+    sourceSection: category,
+    isAdditionalInsight,
+    limitations
   });
-  links?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    links.classList.remove('open');
-    menu?.setAttribute('aria-expanded', 'false');
-  }));
-  const scroll = () => header?.classList.toggle('scrolled', scrollY > 24);
-  addEventListener('scroll', scroll, {passive:true}); scroll();
 
-  if (!reduce && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-    }), {threshold:.12});
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-  } else document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+  const statusLimit = 'A genetic predisposition does not establish current nutrient or biomarker status.';
+  const associationLimit = 'An association identifies an area to interpret; it is not a diagnosis or a deterministic prediction.';
+  const hormoneLimit = 'Additional pathway insight only. It does not measure hormone levels or diagnose hormonal abnormalities.';
+  const methylationLimit = 'Additional methylation insight only. It does not establish current folate or homocysteine status.';
+
+  const geneticMarkersData = [
+    marker('BCMO1','BCMO1','BCMO1','rs11645428','Nutrient Metabolism','Vitamin A / beta-carotene conversion','A',false,statusLimit),
+    marker('FUT2','FUT2','FUT2','rs601338','Nutrient Metabolism','Vitamin B12-related status','A',false,statusLimit),
+    marker('GSTT1','GSTT1','GSTT1','rs2266633','Nutrient Metabolism',['Vitamin C utilization','Estrogen clearance-related insight'],'A/D',true,statusLimit + ' Hormone-related use is an additional insight.'),
+    marker('CYP2R1','CYP2R1','CYP2R1','rs10741657','Nutrient Metabolism','Vitamin D-related status','A',false,statusLimit),
+    marker('GC','GC','GC','rs2282679','Nutrient Metabolism','Vitamin D-related status','A',false,statusLimit),
+    marker('COMT','COMT','COMT','rs4680','Nutrient Metabolism',['Vitamin E supplementation-related response','Pain tolerance','Catecholamine/hormone metabolism-related insight'],'A/B/D',true,associationLimit + ' Hormone-related use is an additional insight.'),
+    marker('MTHFR','MTHFR','MTHFR','rs1801133','Nutrient Metabolism',['Folate metabolism','C677T methylation context'],'A/D',true,statusLimit),
+    marker('MTHFD1','MTHFD1','MTHFD1','rs2236225','Nutrient Metabolism','Choline / folate-linked metabolism','A',false,statusLimit),
+    marker('PEMT','PEMT','PEMT','rs12325817','Nutrient Metabolism','Choline requirement','A',false,statusLimit),
+    marker('GC','GC','GC','rs7041','Nutrient Metabolism','Calcium/bone-related nutritional response','A',false,statusLimit),
+    marker('GC','GC','GC','rs4588','Nutrient Metabolism','Calcium/bone-related nutritional response','A',false,statusLimit),
+    marker('SLC17A1','SLC17A1','SLC17A1','rs17342717','Nutrient Metabolism','Iron overload-related risk','A',false,statusLimit),
+    marker('HFE','HFE','HFE','rs1800562','Nutrient Metabolism','Iron overload-related risk','A',false,statusLimit),
+    marker('HFE','HFE','HFE','rs1799945','Nutrient Metabolism','Iron overload-related risk','A',false,statusLimit),
+    marker('TMPRSS6','TMPRSS6','TMPRSS6','rs4820268','Nutrient Metabolism','Low iron status','A',false,statusLimit),
+    marker('TFR2','TFR2','TFR2','rs7385804','Nutrient Metabolism','Low iron status','A',false,statusLimit),
+    marker('TF','TF','TF','rs3811647','Nutrient Metabolism','Low iron status','A',false,statusLimit),
+    marker('MCM6','MCM6','MCM6','rs4988235','Food Tolerance / Caffeine','Lactose intolerance-related risk','A',false,'Susceptibility does not establish a clinical diagnosis.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs2395182','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs7775228','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs2187668','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs4639334','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs7454108','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('HLA','HLA multi-marker algorithm','HLA algorithm','rs4713586','Food Tolerance / Caffeine','Gluten/celiac susceptibility algorithm','A',false,'One component of a six-marker HLA susceptibility algorithm; not diagnostic and not a basis to eliminate gluten by itself.'),
+    marker('ADORA2A','ADORA2A','ADORA2A','rs5751876','Food Tolerance / Caffeine','Caffeine sensitivity / anxiety-related response','A',false,associationLimit),
+    marker('CYP1A2','CYP1A2','CYP1A2','rs2472300','Food Tolerance / Caffeine','Caffeine metabolism / cardiometabolic response','A',false,'Nutrigenetic use only; this marker is not presented as a pharmacogenomic medication-response predictor.'),
+    marker('TCF7L2','TCF7L2','TCF7L2','rs12255372','Cardiometabolic Nutrigenetics','Whole-grain-related response','A',false,associationLimit),
+    marker('ACE','ACE','ACE','rs4343','Cardiometabolic Nutrigenetics','Sodium / blood-pressure-related response','A',false,associationLimit),
+    marker('FADS1','FADS1','FADS1','rs174547','Cardiometabolic Nutrigenetics','Omega-6 / omega-3-related response','A',false,statusLimit),
+    marker('LIPC','LIPC','LIPC','rs1800588','Cardiometabolic Nutrigenetics','HDL response to physical activity','A',false,associationLimit),
+    marker('FTO','FTO','FTO','rs9939609','Weight Management / Body Composition','Physical activity, protein and fat-related weight response','A',false,'Does not guarantee weight gain or loss.'),
+    marker('ADRB2','ADRB2','ADRB2','rs1042713','Weight Management / Body Composition','Fat-loss response to physical activity','A',false,'Does not guarantee weight-loss response.'),
+    marker('UCP1','UCP1','UCP1','rs1800592','Weight Management / Body Composition','Resting metabolic rate / energy balance','A',false,associationLimit),
+    marker('TCF7L2','TCF7L2','TCF7L2','rs7903146','Weight Management / Body Composition','Total-fat-related body composition response','A',false,associationLimit),
+    marker('APOA2','APOA2','APOA2','rs5082','Weight Management / Body Composition','Saturated-fat-related response','A',false,associationLimit),
+    marker('PPARγ2 / PPARG','PPARG','PPARγ2','rs1801282','Weight Management / Body Composition','Monounsaturated-fat-related body composition response','A',false,associationLimit),
+    marker('CD36','CD36','CD36','rs1761667','Eating Behavior','Fat taste perception','A',false,associationLimit),
+    marker('GLUT2 / SLC2A2','SLC2A2','GLUT2','rs5400','Eating Behavior','Sugar preference','A',false,associationLimit),
+    marker('MC4R','MC4R','MC4R','rs17782313','Eating Behavior','Eating between meals','A',false,associationLimit),
+    marker('BDNF','BDNF','BDNF','rs6265','Exercise Physiology','Exercise motivation','B',false,associationLimit),
+    marker('CYP19A1','CYP19A1','CYP19A1','rs2470158','Exercise Physiology','Exercise behavior','B',false,'Exercise association only; not a hormone-level or medication-response predictor.'),
+    marker('LEPR','LEPR','LEPR','rs12405556','Exercise Physiology','Exercise behavior / energy regulation','B',false,associationLimit),
+    marker('ACTN3','ACTN3','ACTN3','rs1815739','Exercise Physiology','Power/strength and muscle-damage response','B',false,associationLimit),
+    marker('NFIA-AS2','NFIA-AS2','NFIA-AS2','rs1572312','Exercise Physiology','Endurance','B',false,associationLimit),
+    marker('ADRB3','ADRB3','ADRB3','rs4994','Exercise Physiology','Endurance','B',false,associationLimit),
+    marker('NRF2 / NFE2L2','NFE2L2','NRF2','rs12594956','Exercise Physiology','Endurance / mitochondrial adaptation','B',false,associationLimit),
+    marker('GSTP1','GSTP1','GSTP1','rs1695','Exercise Physiology',['Endurance / VO2 response','Estrogen clearance-related insight'],'B/D',true,associationLimit + ' Hormone-related use is an additional insight.'),
+    marker('PGC1α / PPARGC1A','PPARGC1A','PGC1α','rs8192678','Exercise Physiology','Aerobic adaptation','B',false,associationLimit),
+    marker('WNT16','WNT16','WNT16','rs2707466','Exercise Physiology','Bone mass','B',false,associationLimit),
+    marker('COL5A1','COL5A1','COL5A1','rs12722','Exercise Physiology','Achilles tendon injury','B',false,'Association does not predict that an injury will occur.'),
+    marker('ADIPOQ','ADIPOQ','ADIPOQ','rs17300539','Additional Health & Wellness Insights','Long-term weight-loss maintenance','C',false,'Does not guarantee long-term weight loss or maintenance.'),
+    marker('CLOCK','CLOCK','CLOCK','rs1801260','Additional Health & Wellness Insights','Short sleep duration','C',false,'Does not diagnose insomnia or another sleep disorder.'),
+    marker('ALDH2','ALDH2','ALDH2','rs671','Additional Health & Wellness Insights','Alcohol sensitivity','C',false,associationLimit),
+    marker('APOA5','APOA5','APOA5','rs662799','Additional Health & Wellness Insights','Total cholesterol','C',false,'Genetic association does not establish a current lipid value.'),
+    marker('ABCG8','ABCG8','ABCG8','rs6544713','Additional Health & Wellness Insights','LDL cholesterol','C',false,'Genetic association does not establish a current lipid value.'),
+    marker('ABCA1','ABCA1','ABCA1','rs1883025','Additional Health & Wellness Insights','HDL cholesterol','C',false,'Genetic association does not establish a current lipid value.'),
+    marker('ANGPTL3','ANGPTL3','ANGPTL3','rs10889353','Additional Health & Wellness Insights','Triglycerides','C',false,'Genetic association does not establish a current lipid value.'),
+    marker('ADCY5','ADCY5','ADCY5','rs11708067','Additional Health & Wellness Insights','Fasting glucose','C',false,'Genetic association does not establish a current glucose value.'),
+    marker('IRS1','IRS1','IRS1','rs2943641','Additional Health & Wellness Insights','Insulin','C',false,'Genetic association does not establish a current insulin value.'),
+    marker('MMP1','MMP1','MMP1','rs1799750','Additional Health & Wellness Insights','Rotator cuff injury','C',false,'Association does not predict that an injury will occur.'),
+    marker('MMP3','MMP3','MMP3','rs3025058','Additional Health & Wellness Insights','Rotator cuff injury','C',false,'Association does not predict that an injury will occur.'),
+    marker('TRPM6','TRPM6','TRPM6','rs11144134','Additional Health & Wellness Insights','Magnesium','C',false,statusLimit),
+    marker('SLC30A3','SLC30A3','SLC30A3','rs11126936','Additional Health & Wellness Insights','Zinc','C',false,statusLimit),
+    marker('AMY1','AMY1','AMY1','rs4244372','Additional Health & Wellness Insights','Starch metabolism','C',false,associationLimit),
+    marker('Intergenic marker','', 'Intergenic marker','rs12272004','Additional Health & Wellness Insights','Vitamin E-related status','C',false,'This marker is intergenic; no gene is assigned. Predisposition does not establish current vitamin E status.'),
+    marker('ADIPOQ','ADIPOQ','ADIPOQ','rs17366568','Additional Health & Wellness Insights','Adiponectin / inflammatory context','C',false,'Does not establish current inflammation or adiponectin status.'),
+    marker('IL6','IL6','IL6','rs1800795','Additional Health & Wellness Insights','IL-6 / inflammatory context','C',false,'Does not establish current inflammation or IL-6 status.'),
+    marker('SOD2','SOD2','SOD2','rs4880','Additional Health & Wellness Insights',['Antioxidant capacity','Oxidative damage-related insight'],'C/D',true,associationLimit + ' Hormone-related use is an additional insight.'),
+    marker('NOS3','NOS3','NOS3','rs1799983','Additional Health & Wellness Insights','Nitric oxide-related trait','C',false,associationLimit),
+    marker('NMB','NMB','NMB','rs1051168','Additional Health & Wellness Insights','Hunger susceptibility','C',false,associationLimit),
+    marker('CYP17A1','CYP17A1','CYP17A1','rs743572','Hormone Metabolism','Estrogen-related hormone metabolism insight','D',true,hormoneLimit),
+    marker('CYP19A1','CYP19A1','CYP19A1','rs10046','Hormone Metabolism','Aromatase / estrogen-androgen ratio insight','D',true,hormoneLimit),
+    marker('CYP1B1','CYP1B1','CYP1B1','rs1056836','Hormone Metabolism','Estrogen by-product metabolism insight','D',true,hormoneLimit),
+    marker('UGT2B15','UGT2B15','UGT2B15','rs1902023','Hormone Metabolism','DHT metabolism insight','D',true,hormoneLimit),
+    marker('MTR','MTR','MTR','rs1805087','Methylation','Homocysteine / circulating folate-related insight','D',true,methylationLimit),
+    marker('MTRR','MTRR','MTRR','rs1801394','Methylation','Homocysteine / circulating folate-related insight','D',true,methylationLimit),
+    marker('MTHFR','MTHFR','MTHFR','rs1801131','Methylation','A1298C','D',true,methylationLimit)
+  ];
+
+  const ids = (...snps) => snps.map((snp) => geneticMarkersData.find((item) => item.snp === snp).id);
+  const iron = ids('rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647');
+  const programsData = [
+    {
+      id:'performance', number:'01', name:'Precision Performance™', status:'active', featured:true,
+      positioning:'Genetic intelligence for performance, recovery and physical potential.',
+      audience:'Athletes, active adults, coaches and clients seeking a more individualized approach to training, recovery and performance nutrition.',
+      promise:'Translate relevant genetic insights, goals and professional context into a clearer performance strategy.',
+      domains:['Performance & Exercise','Recovery / Injury','Body Composition','Caffeine / Sleep','Performance Nutrition','Iron Context'],
+      markerIds:[...ids('rs1815739','rs1572312','rs4994','rs12594956','rs1695','rs8192678','rs6265','rs2470158','rs12405556','rs4680','rs2707466','rs12722','rs1799750','rs3025058','rs4880','rs1800795','rs1799983','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs17300539','rs2472300','rs5751876','rs1801260','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs1801133','rs2236225','rs12325817','rs174547','rs11144134','rs11126936'),...iron],
+      examples:ids('rs1815739','rs12594956','rs1695','rs8192678','rs9939609','rs2472300','rs1801260','rs174547'),
+      deliverables:['Contextual intake and goals assessment','Relevant marker interpretation','Precision Performance Blueprint™','Private 1-hour professional consultation','Personalized next-step strategy'],
+      limitations:'Performance associations do not guarantee athletic outcomes or predict that an injury will occur.',
+      href:'../precision-performance/'
+    },
+    {
+      id:'woman', number:'02', name:'Precision Woman™', status:'planned', featured:true,
+      positioning:'Personalized wellness through every stage of adult life.',
+      audience:'Adult women seeking a contextual view of nutrition, body composition, healthy aging, lifestyle and pathways involved in hormone metabolism.',
+      promise:'Interpret wellness-related genetic insights alongside symptoms, medications, lifestyle and appropriate clinical evaluation.',
+      domains:['Hormonal Context','Methylation','Micronutrients','Iron','Bone','Metabolism','Cardiometabolic Wellness','Sleep & Lifestyle'],
+      markerIds:ids('rs743572','rs10046','rs1056836','rs1902023','rs1695','rs2266633','rs4880','rs4680','rs1805087','rs1801394','rs1801131','rs1801133','rs2236225','rs12325817','rs11645428','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs11144134','rs11126936','rs12272004','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs2707466','rs1815739','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs17300539','rs11708067','rs2943641','rs662799','rs6544713','rs1883025','rs10889353','rs4343','rs174547','rs1800588','rs1799983','rs1800795','rs1801260','rs2472300','rs5751876'),
+      examples:ids('rs743572','rs10046','rs1801133','rs12325817','rs2282679','rs4820268','rs2707466','rs9939609'),
+      deliverables:['Adult wellness intake','Domain-specific genetic interpretation','Medication and supplement context','Personalized nutrition and lifestyle priorities','Professional consultation and appropriate referrals'],
+      limitations:'Not marketed for pregnancy or nursing. It does not diagnose hormonal imbalance, PCOS, infertility or determine hormone therapy needs.'
+    },
+    {
+      id:'longevity', number:'03', name:'Precision Longevity™', status:'planned', featured:true,
+      positioning:'Optimize the years you live well.',
+      audience:'Adults focused on healthspan, preserving function, metabolic resilience and long-term wellness.',
+      promise:'Connect cardiometabolic, muscle, bone, nutrient, sleep and oxidative-context insights into a long-term wellness strategy.',
+      domains:['Healthspan','Cardiometabolic Resilience','Muscle & Bone','Metabolic Health','Nutrient Status','Sleep','Inflammatory / Oxidative Context'],
+      markerIds:[...ids('rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs12255372','rs7903146','rs4343','rs174547','rs1800588','rs1799983','rs17366568','rs1800795','rs4880','rs1695','rs2266633','rs12594956','rs9939609','rs1042713','rs1800592','rs5082','rs1801282','rs17300539','rs1815739','rs2707466','rs8192678','rs11645428','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs1801133','rs2236225','rs12325817','rs11144134','rs11126936','rs1805087','rs1801394','rs1801131','rs1801260','rs2472300','rs5751876','rs671'),...iron],
+      examples:ids('rs662799','rs11708067','rs4343','rs4880','rs1815739','rs2707466','rs2282679','rs1801260'),
+      deliverables:['Healthspan-focused assessment','Relevant genetic and available biomarker context','Lifestyle and nutrition priorities','Medication and supplement review where appropriate','Long-term wellness roadmap'],
+      limitations:'This is not an anti-aging, biological-age or life-expectancy test and does not promise a longer life.'
+    },
+    {
+      id:'metabolic', number:'04', name:'Precision Metabolic™', status:'planned', featured:false,
+      positioning:'Understand how your biology may influence your response to nutrition, activity and energy balance.',
+      audience:'Adults seeking a more individualized framework for body composition, nutrition, eating behavior, metabolic wellness and activity.',
+      promise:'Organize relevant biology and behavior into a practical strategy without promising genetically guaranteed weight loss.',
+      domains:['Energy Balance','Body Composition','Macronutrient Response','Eating Behavior','Glucose & Insulin','Lipids','Exercise','Sleep'],
+      markerIds:ids('rs9939609','rs1042713','rs1800592','rs7903146','rs12255372','rs5082','rs1801282','rs17300539','rs17366568','rs12405556','rs17782313','rs1051168','rs1761667','rs5400','rs4244372','rs174547','rs1800588','rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs1800795','rs1799983','rs1801260','rs4343'),
+      examples:ids('rs9939609','rs1042713','rs1800592','rs7903146','rs17782313','rs5400','rs11708067','rs1801260'),
+      deliverables:['Metabolic goals assessment','Relevant marker interpretation','Nutrition and activity considerations','Medication and supplement context','Personalized strategy and evaluation priorities'],
+      limitations:'Genetic information does not guarantee weight loss or establish current glucose, insulin or lipid values.'
+    },
+    {
+      id:'nutrients', number:'05', name:'Precision Nutrients™', status:'planned', featured:false,
+      positioning:'Personalized nutrition starts with understanding where individual differences may matter.',
+      audience:'Adults seeking a focused view of nutrient-related genetic insights and areas worth evaluating.',
+      promise:'Identify nutrient-related predispositions and questions that may merit dietary, laboratory or professional evaluation.',
+      domains:['Vitamin A','Vitamin B12','Vitamin C','Vitamin D','Vitamin E','Folate','Choline','Calcium','Iron','Fatty Acids','Magnesium','Zinc','Methylation Context'],
+      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs12272004','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs174547','rs11144134','rs11126936','rs1805087','rs1801394','rs1801131'),
+      examples:ids('rs11645428','rs601338','rs10741657','rs1801133','rs12325817','rs1800562','rs4820268','rs174547'),
+      deliverables:['Nutrition-focused intake','Nutrient-related genetic interpretation','Areas worth evaluating','Medication, OTC and supplement review','Personalized food and lifestyle considerations'],
+      limitations:'Genetic predisposition does not prove a nutrient deficiency or automatically justify supplementation.'
+    },
+    {
+      id:'sleep-recovery', number:'06', name:'Precision Sleep & Recovery™', status:'planned', featured:false,
+      positioning:'A personalized lens on sleep, caffeine, recovery and physical resilience.',
+      audience:'Active adults and athletes seeking clearer context around sleep habits, stimulant use, recovery and injury-related traits.',
+      promise:'Integrate sleep, caffeine, exercise and recovery-related insights into practical lifestyle considerations.',
+      domains:['Sleep','Caffeine','Exercise Recovery','Muscle Damage','Pain','Oxidative Stress','Inflammatory Context','Connective Tissue / Injury'],
+      markerIds:ids('rs1801260','rs2472300','rs5751876','rs1815739','rs4680','rs6265','rs1695','rs12594956','rs8192678','rs4880','rs1800795','rs1799983','rs1799750','rs3025058','rs12722','rs11144134'),
+      examples:ids('rs1801260','rs2472300','rs5751876','rs1815739','rs4680','rs4880','rs12722','rs11144134'),
+      deliverables:['Sleep and recovery intake','Relevant genetic interpretation','Caffeine and stimulant review','Recovery nutrition and lifestyle considerations','Personalized recovery strategy'],
+      limitations:'It does not diagnose or treat insomnia, anxiety, depression, ADHD or psychiatric disease.'
+    },
+    {
+      id:'cardiometabolic', number:'07', name:'Precision Cardiometabolic™', status:'planned', featured:false,
+      positioning:'Nutrition, activity and metabolic context for long-term cardiometabolic wellness.',
+      audience:'Adults seeking a personalized wellness discussion around lipids, glucose, insulin, blood-pressure-related nutrition and activity.',
+      promise:'Interpret relevant predispositions alongside available biomarkers and professional context.',
+      domains:['Lipids','Glucose','Insulin','Blood-pressure-related Nutrition','Fat Response','Physical Activity','Inflammatory Context','Oxidative Capacity','Methylation Context'],
+      markerIds:ids('rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs12255372','rs7903146','rs4343','rs174547','rs1800588','rs2472300','rs9939609','rs5082','rs1801282','rs17366568','rs1800795','rs4880','rs1799983','rs1801133','rs1801131','rs1805087','rs1801394','rs10741657','rs2282679','rs11144134'),
+      examples:ids('rs662799','rs6544713','rs11708067','rs4343','rs174547','rs17366568','rs4880','rs1801133'),
+      deliverables:['Cardiometabolic goals and history','Relevant genetic interpretation','Available biomarker integration','Medication and supplement context','Nutrition, activity and referral priorities'],
+      limitations:'This program does not diagnose cardiovascular disease or establish current biomarker values.'
+    },
+    {
+      id:'digestive', number:'08', name:'Precision Digestive™', status:'planned', featured:false,
+      positioning:'Food tolerance and digestive nutrition through a personalized lens.',
+      audience:'Adults seeking context around lactose-related tolerance, gluten/celiac susceptibility, starch metabolism and B12-related nutrition.',
+      promise:'Use a limited, evidence-conscious genetic lens to identify digestive-nutrition questions worth evaluating.',
+      domains:['Lactose-related Tolerance','HLA Susceptibility Context','Starch Metabolism','Vitamin B12-related Nutrition'],
+      markerIds:ids('rs4988235','rs2395182','rs7775228','rs2187668','rs4639334','rs7454108','rs4713586','rs601338','rs4244372'),
+      examples:ids('rs4988235','rs2395182','rs7775228','rs2187668','rs601338','rs4244372'),
+      deliverables:['Digestive-nutrition intake','Multi-marker HLA context where applicable','Food tolerance and nutrient-related interpretation','Medication, OTC and supplement context','Appropriate evaluation and referral questions'],
+      limitations:'HLA susceptibility is not a celiac diagnosis and should not be used alone to eliminate gluten. The panel does not evaluate the microbiome, IBD, Crohn’s disease, ulcerative colitis, leaky gut or SIBO.'
+    },
+    {
+      id:'pharmacogenomics', number:'09', name:'Precision Pharmacogenomics™', status:'coming-soon', featured:false,
+      positioning:'Validated medication insight requires a separate pharmacogenomic framework.',
+      audience:'A future professional service for clients whose medication questions are appropriate for a validated PGx assay and evidence framework.',
+      promise:'Genotype + medication profile + validated PGx evidence + pharmaceutical consultation + actionable medication insight.',
+      domains:['Validated PGx Genotype','Medication Profile','Evidence Framework','Pharmaceutical Consultation','Actionable Insight'],
+      markerIds:[], examples:[],
+      deliverables:['Independent validated PGx panel','Medication history assessment','Evidence-based PGx interpretation','Pharmaceutical consultation','Actionable medication discussion and referral where appropriate'],
+      limitations:'Coming soon. The current 77-marker nutrigenomic panel is not used as a pharmacogenomic panel.'
+    }
+  ];
+
+  programsData.forEach((program) => program.markerIds.forEach((id) => {
+    const item = geneticMarkersData.find((candidate) => candidate.id === id);
+    if (item && !item.programs.includes(program.id)) item.programs.push(program.id);
+  }));
+
+  window.PWI_DATA = {
+    geneticMarkersData,
+    programsData,
+    traitsData: [...new Set(geneticMarkersData.flatMap((item) => item.traits))],
+    evidenceHierarchy: {
+      A:'Nutrigenetic interaction with actionable report recommendation',
+      B:'Fitness/exercise response marker with report recommendation',
+      C:'Additional health/wellness association',
+      D:'Hormone/methylation additional insight without direct personalized recommendation'
+    },
+    advancedModules:[{
+      id:'hormone-methylation',
+      name:'Hormone & Methylation Insights™',
+      type:'Advanced interpretation module',
+      programs:['woman','longevity'],
+      markerIds:ids('rs743572','rs10046','rs1056836','rs1902023','rs4880','rs4680','rs1695','rs2266633','rs1805087','rs1801394','rs1801131','rs1801133'),
+      limitation:'Not a hormone optimization test. These additional insights do not measure hormone levels or diagnose hormonal abnormalities.'
+    }]
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const data = window.PWI_DATA;
+  if (!data) return;
+  const rootPath = '/precision-wellness/';
+  const qs = (selector, parent = document) => parent.querySelector(selector);
+  const qsa = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
+  const programUrl = (program) => program.id === 'performance' ? '/precision-performance/' : rootPath + 'program/?id=' + encodeURIComponent(program.id);
+  const evaluationUrl = (program) => '/precision-performance/?program=' + encodeURIComponent(program.id) + '#solicitar';
+  const markerById = (id) => data.geneticMarkersData.find((marker) => marker.id === id);
+
+  function headerMarkup() {
+    const programLinks = data.programsData.map((program) => `<a href="${programUrl(program)}"><span>${escapeHtml(program.name)}</span>${program.status === 'coming-soon' ? '<small>COMING SOON</small>' : ''}</a>`).join('');
+    return `<header class="header"><div class="wrap nav"><a class="brand" href="/" aria-label="Cuadrado DeFi Consulting LLC"><i class="brand-mark" aria-hidden="true"></i><span><strong>CUADRADO</strong><span>DEFI CONSULTING LLC</span></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button><nav class="links" id="primary-nav" aria-label="Navegación principal"><a href="${rootPath}">Home</a><div class="program-menu"><button type="button" aria-expanded="false" aria-controls="program-mega">Programs <span aria-hidden="true">⌄</span></button><div class="mega" id="program-mega"><p><small>PRECISION WELLNESS INTELLIGENCE</small><strong>One baseline.<br>Multiple programs.</strong></p><div>${programLinks}</div></div></div><a href="${rootPath}pharmaceutical-services/">Pharmaceutical Services</a><a href="${rootPath}#proceso">How It Works</a><a href="${rootPath}science/">Science</a><a href="/#about">About</a><a class="nav-cta" href="/precision-performance/#solicitar">Request Evaluation</a></nav></div></header>`;
+  }
+
+  function footerMarkup() {
+    return `<footer class="footer"><div class="wrap footer-grid"><div><a class="footer-brand" href="/">CUADRADO DEFI CONSULTING LLC</a><p>DATA. INTELLIGENCE. STRATEGY.</p><span>Precision Wellness Intelligence · Puerto Rico</span></div><nav aria-label="Footer"><a href="${rootPath}">Programs</a><a href="${rootPath}pharmaceutical-services/">Pharmaceutical Services</a><a href="${rootPath}science/">Science</a><a href="/precision-performance/terms.html">Terms & Conditions</a><a href="mailto:info@cuadradodeficonsulting.com">Contact</a></nav></div><div class="wrap footer-legal">© 2026 Cuadrado DeFi Consulting LLC. Educational and professional wellness services; not diagnosis or treatment.</div></footer>`;
+  }
+
+  function initShell() {
+    const header = qs('#site-header');
+    const footer = qs('#site-footer');
+    if (header) header.innerHTML = headerMarkup();
+    if (footer) footer.innerHTML = footerMarkup();
+    const siteHeader = qs('.header');
+    const menu = qs('.menu');
+    const links = qs('.links');
+    const programButton = qs('.program-menu > button');
+    const programMenu = qs('.program-menu');
+    const closeMenus = () => {
+      links?.classList.remove('open');
+      menu?.setAttribute('aria-expanded', 'false');
+      programMenu?.classList.remove('open');
+      programButton?.setAttribute('aria-expanded', 'false');
+    };
+    menu?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+    });
+    programButton?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = programMenu.classList.toggle('open');
+      programButton.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (event) => { if (!programMenu?.contains(event.target)) closeMenus(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeMenus(); programButton?.focus(); } });
+    qsa('.links a').forEach((link) => link.addEventListener('click', closeMenus));
+    const onScroll = () => siteHeader?.classList.toggle('scrolled', scrollY > 24);
+    addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  }
+
+  function programCard(program, featured = false) {
+    const active = program.status === 'active';
+    const coming = program.status === 'coming-soon';
+    return `<article class="program ${featured ? 'featured' : ''} ${active ? 'flagship' : ''} ${coming ? 'soon' : ''} reveal"><small>PROGRAM ${escapeHtml(program.number)}${active ? ' · FLAGSHIP' : ''}</small>${coming ? '<span class="status">COMING SOON</span>' : ''}<h3>${escapeHtml(program.name)}</h3><p class="tagline">${escapeHtml(program.positioning)}</p><p>${escapeHtml(program.promise)}</p><div class="traits">${program.domains.slice(0, featured ? 6 : 4).map((domain) => `<span>${escapeHtml(domain)}</span>`).join('')}</div><div class="program-meta"><span>${program.markerIds.length ? program.markerIds.length + ' relevant markers' : 'Separate validated panel required'}</span><a class="program-link" href="${programUrl(program)}">${active ? 'Explore flagship' : coming ? 'View future service' : 'Explore program'} →</a></div></article>`;
+  }
+
+  function renderHome() {
+    const featured = qs('#featured-programs');
+    const grid = qs('#program-grid');
+    const baseline = qs('#baseline-programs');
+    if (featured) featured.innerHTML = data.programsData.filter((program) => program.featured).map((program) => programCard(program, true)).join('');
+    if (grid) grid.innerHTML = data.programsData.filter((program) => !program.featured).map((program) => programCard(program)).join('');
+    if (baseline) baseline.innerHTML = data.programsData.filter((program) => program.id !== 'pharmacogenomics').map((program) => `<a href="${programUrl(program)}"><small>${escapeHtml(program.number)}</small><span>${escapeHtml(program.name.replace('Precision ', ''))}</span></a>`).join('');
+  }
+
+  function markerCard(marker, showPrograms) {
+    const programs = marker.programs.map((id) => data.programsData.find((program) => program.id === id)?.name.replace('Precision ', '')).filter(Boolean);
+    return `<article class="marker-card" data-category="${escapeHtml(marker.category)}" data-search="${escapeHtml([marker.gene,marker.canonicalGene,marker.displayGene,marker.snp,...marker.traits,...programs].join(' ').toLowerCase())}"><div><span class="marker-gene">${escapeHtml(marker.displayGene)}</span><code>${escapeHtml(marker.snp)}</code></div><p>${escapeHtml(marker.traits.join(' · '))}</p><small>${escapeHtml(marker.category)}${marker.isAdditionalInsight ? ' · Additional insight' : ''}</small>${showPrograms ? `<div class="marker-programs">${programs.map((program) => `<span>${escapeHtml(program)}</span>`).join('')}</div>` : ''}<details><summary>Interpretation limitation</summary><p>${escapeHtml(marker.limitations)}</p></details></article>`;
+  }
+
+  function pharmaceuticalComponent() {
+    return `<div class="pharm-card program-pharm"><p class="eyebrow">PHARMACEUTICAL CONSULTATION</p><h3>Medication and supplement context matters.</h3><p>Cuando corresponde, los hallazgos genéticos se interpretan junto con medicamentos, OTC, vitaminas, suplementos, cafeína, estimulantes, estilo de vida, objetivos e información de salud disponible.</p><div class="review-grid"><span>Medication review</span><span>OTC review</span><span>Supplement review</span><span>Drug–nutrient considerations</span><span>Potential duplications</span><span>Adherence & education</span><span>Safety considerations</span><span>Referral when appropriate</span></div><p class="scope-note">La revisión no constituye prescripción. Los genes nutrigenómicos actuales no se utilizan automáticamente para predecir respuesta a medicamentos.</p><a class="program-link" href="${rootPath}pharmaceutical-services/">Explore the professional service →</a></div>`;
+  }
+
+  function renderProgramPage() {
+    const mount = qs('#program-page');
+    if (!mount) return;
+    const id = new URLSearchParams(location.search).get('id') || 'performance';
+    const program = data.programsData.find((item) => item.id === id) || data.programsData[0];
+    document.title = `${program.name} | Precision Wellness Intelligence`;
+    const description = qs('meta[name="description"]');
+    if (description) description.content = program.positioning + ' Professional interpretation and pharmaceutical consultation in Puerto Rico.';
+    let canonical = qs('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = 'https://cuadradodeficonsulting.com' + rootPath + 'program/?id=' + encodeURIComponent(program.id);
+    [['og:title',document.title],['og:description',description?.content || program.positioning],['og:url',canonical.href]].forEach(([property,content]) => {
+      let meta = qs(`meta[property="${property}"]`);
+      if (!meta) { meta = document.createElement('meta'); meta.setAttribute('property',property); document.head.appendChild(meta); }
+      meta.content = content;
+    });
+    const markers = program.markerIds.map(markerById).filter(Boolean);
+    const examples = program.examples.map(markerById).filter(Boolean);
+    const coming = program.status === 'coming-soon';
+    const modules = data.advancedModules.filter((module) => module.programs.includes(program.id));
+    const advancedSection = modules.length ? `<section class="section"><div class="wrap">${modules.map((module) => `<div class="advanced-module"><p class="eyebrow">ADVANCED INTERPRETATION MODULE</p><h2>${escapeHtml(module.name)}</h2><p class="lead">${escapeHtml(module.type)} · ${module.markerIds.length} contextual markers</p><p>${escapeHtml(module.limitation)}</p><a class="program-link" href="${rootPath}science/?program=${encodeURIComponent(program.id)}">Explore applicable markers →</a></div>`).join('')}</div></section>` : '';
+    mount.innerHTML = `<section class="program-hero"><div class="wrap"><a class="back-link" href="${rootPath}#programas">← All programs</a><p class="eyebrow">PROGRAM ${escapeHtml(program.number)}${program.status === 'active' ? ' · FLAGSHIP' : ''}</p><h1>${escapeHtml(program.name)}</h1><p class="program-positioning">${escapeHtml(program.positioning)}</p><p class="hero-copy">${escapeHtml(program.promise)}</p>${coming ? '<span class="coming-pill">COMING SOON · PROFESSIONAL SERVICE EXPANSION</span>' : `<div class="actions"><a class="btn primary" href="${evaluationUrl(program)}">Request an evaluation</a><a class="btn" href="#markers">View genetic examples</a></div>`}</div></section>
+    <section class="section alt"><div class="wrap program-intro"><div><p class="eyebrow">Program promise</p><h2>${escapeHtml(program.promise)}</h2></div><div><h3>Who it’s for</h3><p class="lead">${escapeHtml(program.audience)}</p></div></div></section>
+    <section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">What we evaluate</p><div><h2>Key biological<br><em>domains.</em></h2><p class="lead">Los dominios se interpretan juntos, no como conclusiones aisladas.</p></div></div><div class="domain-grid">${program.domains.map((domain,index) => `<article><small>${String(index+1).padStart(2,'0')}</small><h3>${escapeHtml(domain)}</h3></article>`).join('')}</div></div></section>
+    <section class="section alt" id="markers"><div class="wrap"><div class="section-head"><p class="eyebrow">Selected genetic examples</p><div><h2>How genetics<br><em>fits the strategy.</em></h2><p class="lead">Estos ejemplos describen lo que podemos evaluar; nunca representan el genotipo, nivel de riesgo ni resultado personal de un cliente.</p></div></div>${coming ? '<div class="notice"><h3>Independent validated PGx panel required</h3><p>This future service will not be populated with the current nutrigenomic markers.</p></div>' : `<div class="marker-grid">${examples.map((item) => markerCard(item,false)).join('')}</div><div class="center-action"><button class="btn" type="button" data-open-markers>View all ${markers.length} markers</button></div>`}</div></section>
+    ${advancedSection}
+    <section class="section"><div class="wrap pharm">${pharmaceuticalComponent()}<div><p class="eyebrow">Nutrition & lifestyle integration</p><h2>Biology becomes useful<br><em>when context is added.</em></h2><p class="lead">Los hallazgos relevantes se consideran junto con alimentación, actividad, sueño, recuperación, hábitos, objetivos e información disponible. Los biomarcadores pueden incorporarse cuando existan y sean apropiados; la predisposición genética no sustituye su medición.</p></div></div></section>
+    <section class="section alt"><div class="wrap"><div class="section-head"><p class="eyebrow">How it works</p><div><h2>One professional process.<br><em>Adapted to your goals.</em></h2></div></div><div class="journey six"><article class="step"><b>01</b><h3>ASSESS</h3><p>Goals, history, lifestyle, nutrition, medications and supplements.</p></article><article class="step"><b>02</b><h3>ANALYZE</h3><p>Relevant markers, available health data and context.</p></article><article class="step"><b>03</b><h3>INTERPRET</h3><p>Professional evidence-based interpretation.</p></article><article class="step"><b>04</b><h3>CONSULT</h3><p>Medication and supplement context.</p></article><article class="step"><b>05</b><h3>STRATEGIZE</h3><p>Personalized wellness strategy.</p></article><article class="step"><b>06</b><h3>EVOLVE</h3><p>Additional goals and programs when appropriate.</p></article></div></div></section>
+    <section class="section alt"><div class="wrap"><div class="section-head"><p class="eyebrow">What you receive</p><div><h2>Professional interpretation.<br><em>Clear next steps.</em></h2></div></div><div class="deliverables">${program.deliverables.map((item,index) => `<article><small>${String(index+1).padStart(2,'0')}</small><p>${escapeHtml(item)}</p></article>`).join('')}</div></div></section>
+    <section class="section"><div class="wrap evidence"><article class="notice"><h3>Scientific context</h3><p>${escapeHtml(program.limitations)}</p><p>Genetic association does not equal diagnosis. Genetic predisposition does not establish current biomarker status or destiny.</p></article><article class="notice"><h3>Professional context</h3><p>Interpretation occurs within the program’s scope and may identify issues that warrant evaluation or referral to another healthcare professional.</p><a class="program-link" href="${rootPath}science/">Explore the marker registry →</a></article></div></section>
+    <section class="cta alt"><div class="wrap"><p class="eyebrow">Next step</p><h2>${coming ? 'A separate validated PGx pathway is in development.' : 'Begin with a professional evaluation.'}</h2>${coming ? `<a class="btn" href="mailto:info@cuadradodeficonsulting.com?subject=${encodeURIComponent('Precision Pharmacogenomics waitlist')}">Register interest</a>` : `<a class="btn gold" href="${evaluationUrl(program)}">Request evaluation</a>`}</div></section>`;
+    if (!coming) createMarkerModal(program, markers);
+  }
+
+  function createMarkerModal(program, markers) {
+    const modal = document.createElement('div');
+    modal.className = 'marker-modal';
+    modal.hidden = true;
+    modal.innerHTML = `<div class="modal-backdrop" data-close-markers></div><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="marker-modal-title"><header><div><p class="eyebrow">Complete marker set</p><h2 id="marker-modal-title">${escapeHtml(program.name)}</h2></div><button type="button" data-close-markers aria-label="Close marker list">×</button></header><p class="microcopy">Markers are shown for scientific transparency. No personal genotype, risk category or recommendation is displayed.</p><div class="marker-grid modal-grid">${markers.map((item) => markerCard(item,false)).join('')}</div></section>`;
+    document.body.appendChild(modal);
+    const opener = qs('[data-open-markers]');
+    const close = () => { modal.hidden = true; document.body.classList.remove('modal-open'); opener?.focus(); };
+    opener?.addEventListener('click', () => { modal.hidden = false; document.body.classList.add('modal-open'); qs('[data-close-markers]',modal)?.focus(); });
+    qsa('[data-close-markers]',modal).forEach((button) => button.addEventListener('click', close));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.hidden) close(); });
+  }
+
+  function renderScience() {
+    const explorer = qs('#gene-explorer');
+    if (!explorer) return;
+    const category = qs('#category-filter');
+    const program = qs('#program-filter');
+    const search = qs('#marker-search');
+    [...new Set(data.geneticMarkersData.map((item) => item.category))].forEach((name) => category.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`));
+    data.programsData.filter((item) => item.markerIds.length).forEach((item) => program.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`));
+    const requestedProgram = new URLSearchParams(location.search).get('program');
+    if (requestedProgram && data.programsData.some((item) => item.id === requestedProgram)) program.value = requestedProgram;
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const filtered = data.geneticMarkersData.filter((item) => (!category.value || item.category === category.value) && (!program.value || item.programs.includes(program.value)) && (!query || [item.gene,item.canonicalGene,item.displayGene,item.snp,...item.traits].join(' ').toLowerCase().includes(query)));
+      qs('#marker-count').textContent = `${filtered.length} of ${data.geneticMarkersData.length} authorized markers`;
+      explorer.innerHTML = filtered.map((item) => markerCard(item,true)).join('') || '<p class="empty">No markers match these filters.</p>';
+    };
+    [category,program].forEach((field) => field.addEventListener('change',render)); search.addEventListener('input',render); render();
+  }
+
+  function initReveal() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }),{threshold:.08});
+      qsa('.reveal').forEach((element) => observer.observe(element));
+    } else qsa('.reveal').forEach((element) => element.classList.add('visible'));
+  }
+
+  initShell(); renderHome(); renderProgramPage(); renderScience(); initReveal();
 })();
 
 </script>

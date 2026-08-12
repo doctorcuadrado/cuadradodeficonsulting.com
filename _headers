@@ -17,3 +17,6 @@
 
 /precision-wellness/assets/*
   Cache-Control: public, max-age=86400
+
+/precision-wellness/data/*
+  Cache-Control: public, max-age=86400

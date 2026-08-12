@@ -6,6 +6,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import sys
 
 
@@ -92,13 +93,57 @@ def main() -> int:
                         f"Ancla inexistente desde {page.relative_to(ROOT)}: {relative_target}#{fragment}"
                     )
 
+    data_path = ROOT / "precision-wellness" / "data" / "platform-data.js"
+    data_source = data_path.read_text(encoding="utf-8") if data_path.is_file() else ""
+    marker_lines = [line for line in data_source.splitlines() if line.lstrip().startswith("marker(")]
+    registry_snps = [re.findall(r"rs\d+", line)[0] for line in marker_lines if re.findall(r"rs\d+", line)]
+    if len(registry_snps) != 77 or len(set(registry_snps)) != 77:
+        errors.append(
+            f"El registro genético debe contener 77 SNP únicos; encontrados {len(registry_snps)} registros y {len(set(registry_snps))} SNP únicos."
+        )
+    referenced_snps = set(re.findall(r"rs\d+", data_source))
+    unknown_snps = sorted(referenced_snps - set(registry_snps))
+    if unknown_snps:
+        errors.append("SNP fuera del registro autorizado: " + ", ".join(unknown_snps))
+    if sum("marker('HLA'" in line for line in marker_lines) != 6:
+        errors.append("El algoritmo HLA debe conservar exactamente seis marcadores.")
+    if not any("Intergenic marker" in line and "rs12272004" in line and "marker('Intergenic marker',''" in line for line in marker_lines):
+        errors.append("rs12272004 debe permanecer intergénico y sin gen canónico asignado.")
+    if "markerIds:[]" not in data_source:
+        errors.append("Precision Pharmacogenomics debe permanecer sin marcadores del panel nutrigenómico actual.")
+
+    wellness_pages = [page for page in PAGES if "precision-wellness" in page.parts]
+    for page in wellness_pages:
+        source = page.read_text(encoding="utf-8")
+        if re.search(r"\sstyle=", source, re.I):
+            errors.append(f"Estilo inline incompatible con la CSP de Precision Wellness: {page.relative_to(ROOT)}")
+        if re.search(r"sample[ _-]?id|sample number|número de muestra", source, re.I):
+            errors.append(f"Posible identificador personal en página pública: {page.relative_to(ROOT)}")
+
+    deployed_sources = "\n".join(page.read_text(encoding="utf-8") for page in PAGES)
+    if re.search(r"\bCOL1A1\b", deployed_sources):
+        errors.append("COL1A1 no pertenece al registro autorizado y no debe mostrarse públicamente.")
+
+    required_docs = (
+        "GENETIC_MARKERS.md",
+        "PROGRAM_GENETIC_MAPPING.md",
+        "SCIENTIFIC_COPY_RULES.md",
+        "CHANGELOG_PRECISION_WELLNESS.md",
+    )
+    for filename in required_docs:
+        if not (ROOT / filename).is_file():
+            errors.append(f"Falta el documento científico requerido: {filename}")
+
     if errors:
         print("Validación fallida:")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Sitio válido: {len(PAGES)} páginas, enlaces locales, recursos e IDs verificados.")
+    print(
+        f"Sitio válido: {len(PAGES)} páginas y {len(registry_snps)} marcadores autorizados; "
+        "enlaces, recursos, IDs y controles científicos verificados."
+    )
     return 0
 
 
