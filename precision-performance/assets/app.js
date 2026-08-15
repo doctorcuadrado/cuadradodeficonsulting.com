@@ -213,7 +213,6 @@ class Component extends DCLogic {
 
   _initEvalModal(root) {
     const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqdkldb';
     const PROGRAM_LABELS = {
       performance: 'Precision Performance™', woman: 'Precision Woman™', longevity: 'Precision Longevity™',
       metabolic: 'Precision Metabolic™', nutrients: 'Precision Nutrients™', 'sleep-recovery': 'Precision Sleep & Recovery™',
@@ -287,7 +286,7 @@ class Component extends DCLogic {
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     root.querySelector('[data-eval-done]').addEventListener('click', closeModal);
 
-    step1.addEventListener('submit', async (e) => {
+    step1.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const clean = (v, max) => String(v == null ? '' : v)
@@ -335,57 +334,30 @@ class Component extends DCLogic {
       if (formData.gimnasio) addSummaryLine(formData.gimnasio);
 
       const esConsulta = selectedType === 'consulta';
-      if (esConsulta) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Enviando…';
-          submitBtn.style.opacity = '.65';
-        }
-        try {
-          const response = await fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              '_subject': 'Consulta inicial Precision Performance · $150 — ' + formData.nombre,
-              '_replyto': formData.email,
-              'Tipo': 'Consulta inicial Precision Performance · $150',
-              'Nombre': formData.nombre,
-              'Email': formData.email,
-              'Teléfono / WhatsApp': formData.telefono,
-              'Gimnasio / entrenador': formData.gimnasio || 'No indicado'
-            })
-          });
-          if (!response.ok) throw new Error('Formspree response ' + response.status);
-          if (doneMessage) doneMessage.textContent = 'Tu solicitud fue enviada directamente. El equipo se pondrá en contacto contigo.';
-          if (emailFallback) emailFallback.style.display = 'none';
-          showStep(2);
-        } catch (err) {
-          alert('No se pudo enviar la solicitud. Inténtalo nuevamente o escribe a ' + EVAL_INBOX + '.');
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar solicitud de consulta';
-            submitBtn.style.opacity = '1';
-          }
-        }
-        return;
-      }
-
-      if (doneMessage) doneMessage.textContent = 'El equipo se pondrá en contacto contigo.';
+      if (doneMessage) doneMessage.textContent = 'Tu aplicación de correo se abrirá con una solicitud de coordinación. Envíala y el equipo se pondrá en contacto contigo.';
       if (emailFallback) emailFallback.style.display = 'block';
 
       const esEntrenador = selectedType === 'entrenador';
-      const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
+      const subject = (esConsulta
+        ? 'Solicitud de consulta inicial · $150 — '
+        : esEntrenador
+          ? 'Referido de entrenador — '
+          : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
       const lines = [
-        esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
+        esConsulta ? 'Tipo: consulta inicial · $150' : esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
         'Nombre: ' + formData.nombre,
         'Email: ' + formData.email,
         'Teléfono / WhatsApp: ' + formData.telefono,
       ];
-      if (!esEntrenador) lines.push('Programa de interés: ' + formData.programa);
+      if (!esEntrenador && !esConsulta) lines.push('Programa de interés: ' + formData.programa);
       if (esEntrenador && formData.cliente_referido) lines.push('Código de referencia: ' + formData.cliente_referido);
       if (formData.gimnasio) lines.push('Gimnasio / entrenador: ' + formData.gimnasio);
-      lines.push('', 'Enviado desde la página de Precision Performance™', new Date().toLocaleString('es-PR'));
+      lines.push(
+        '',
+        'Este mensaje es únicamente para coordinación. No contiene información genética, diagnósticos, laboratorios ni medicamentos.',
+        'Enviado desde la página de Precision Performance™',
+        new Date().toLocaleString('es-PR')
+      );
 
       this._evalBody = lines.join('\n');
       const mailtoHref = 'mailto:' + EVAL_INBOX +

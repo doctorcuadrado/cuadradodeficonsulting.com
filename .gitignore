@@ -6,3 +6,24 @@
 *.bak
 *~
 node_modules/
+
+# Secrets, credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.*
+
+# PHI/ePHI and client records are prohibited in this repository
+ephi/
+phi/
+patient-data/
+client-records/
+secure-data/
+incident-evidence/
+vendor-contracts/
+*.dcm
+*.dicom

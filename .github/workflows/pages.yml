@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: Validate static site
         run: python3 scripts/validate_site.py
+      - name: Enforce HIPAA public boundary
+        run: python3 scripts/security_audit.py
       - name: Check JavaScript syntax
         run: |
           node --check precision-wellness/data/platform-data.js

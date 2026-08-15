@@ -26,6 +26,7 @@ Antes de publicar, ejecuta:
 
 ```bash
 python3 scripts/validate_site.py
+python3 scripts/security_audit.py
 ```
 
 La arquitectura científica se controla desde `precision-wellness/data/platform-data.js`. Después de modificar el registro o los programas, regenera la documentación:
@@ -44,6 +45,23 @@ python3 scripts/generate_science_docs.py
 6. En **Settings → Pages → Custom domain**, confirma `cuadradodeficonsulting.com` y activa **Enforce HTTPS** cuando esté disponible.
 
 El archivo `CNAME` conserva el dominio personalizado. `_headers` documenta las cabeceras de seguridad para plataformas que lo soportan; GitHub Pages no aplica ese archivo.
+
+## Seguridad y frontera HIPAA
+
+El sitio público y este repositorio no son un portal de pacientes y no pueden contener PHI/ePHI, resultados genéticos, laboratorios, medicamentos, identificadores clínicos, secretos ni archivos de clientes. El contacto público es únicamente para coordinación; el intake sensible requiere un sistema separado, autenticado y aprobado.
+
+La carpeta `security/` contiene la arquitectura, matriz de controles, análisis inicial de riesgo, procedimientos operacionales, respuesta a incidentes, registro de BAAs y checklist de go-live. Estos documentos y pruebas crean una base alineada con HIPAA, pero no certifican cumplimiento sin la determinación legal de aplicabilidad, los controles operacionales, la configuración real y los contratos BAA.
+
+GitHub Actions ejecuta:
+
+- validación estructural y científica del sitio;
+- auditoría automática de la frontera pública sin ePHI;
+- TruffleHog para credenciales verificadas;
+- CodeQL para JavaScript;
+- revisión de dependencias en pull requests;
+- Dependabot semanal para GitHub Actions.
+
+Antes de activar ePHI, completa todos los elementos **GATE** en `security/IMPLEMENTATION_CHECKLIST.md`.
 
 ## Archivos editables
 

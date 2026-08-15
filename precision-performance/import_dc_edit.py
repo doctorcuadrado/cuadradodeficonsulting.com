@@ -147,8 +147,12 @@ def main(source=DEFAULT_INPUT):
     missing = [name for name, token in expected.items() if token not in output_html]
     if missing:
         raise SystemExit("Faltan elementos críticos: " + ", ".join(missing))
-    if "https://formspree.io/f/maqdkldb" not in output_js:
-        raise SystemExit("Falta la configuración de envío directo de la consulta.")
+    if "formspree.io" in output_js or re.search(r"fetch\s*\(\s*['\"]https?://", output_js):
+        raise SystemExit("La edición intenta reintroducir un endpoint externo prohibido para bienestar.")
+    if "'mailto:' + EVAL_INBOX" not in output_js:
+        raise SystemExit("Falta el flujo de coordinación por correo sin intake clínico.")
+    if "No compartas datos genéticos" not in output_html:
+        raise SystemExit("Falta el aviso público que prohíbe enviar ePHI.")
 
     dc_with_current_body = re.sub(
         r'(</helmet>\s*).*?(\s*<script type="text/x-dc")',

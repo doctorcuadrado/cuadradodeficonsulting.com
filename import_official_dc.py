@@ -106,16 +106,18 @@ def main(source=DEFAULT_INPUT):
         "Precision Performance": 'href="/precision-performance/"',
         "consulta inicial": 'href="/precision-performance/#consulta-inicial"',
         "precio de consulta": "$150",
-        "Formspree": "https://formspree.io/f/maqdkldb",
         "correo": "info@cuadradodeficonsulting.com",
         "CSP": "Content-Security-Policy",
         "aviso sanitario": "Does not diagnose, treat, cure, or prevent disease",
+        "frontera pública": "No PHI/ePHI",
     }
     missing = [name for name, token in expected.items() if token not in output]
     if missing:
         raise SystemExit("Faltan elementos críticos: " + ", ".join(missing))
     if "Precision Performance.dc.html" in output:
         raise SystemExit("Quedó un enlace a un archivo de editor.")
+    if "formspree.io" in output or re.search(r"fetch\s*\(\s*['\"]https?://", output):
+        raise SystemExit("La edición intenta reintroducir un endpoint externo prohibido.")
 
     normalized_dc = "\n".join(line.rstrip() for line in dc.splitlines()) + "\n"
     (ROOT / "index.html").write_text(output, encoding="utf-8")

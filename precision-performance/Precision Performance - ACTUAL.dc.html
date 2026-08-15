@@ -918,8 +918,8 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
       <p style="margin:0;font-size:12px;color:#49515d">© By Cuadrado DeFi Consulting LLC. 2026 Precision Human Institute™. Precision Performance™. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
       <nav style="display:flex;flex-wrap:wrap;gap:8px 22px">
         <a href="terms.html" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Terms &amp; Conditions">Términos y Condiciones</a>
-        <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Privacy Policy">Política de Privacidad</a>
-        <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Disclaimer">Aviso Legal</a>
+        <a href="terms.html#c10" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Privacy Policy">Política de Privacidad</a>
+        <a href="terms.html#c5" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Disclaimer">Aviso Legal</a>
         <a href="#" data-pending-page="1" style="font-size:12px;color:#7f8997;text-decoration:none" style-hover="color:#f4f0e8" data-en="Informed Consent">Consentimiento Informado</a>
       </nav>
     </div>
@@ -976,7 +976,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
         <input type="text" name="gimnasio" maxlength="80" placeholder="Nombre del gimnasio o entrenador" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
       </label>
 
-      <p style="margin:2px 0 -4px;font-size:11.5px;line-height:1.5;color:#697483" data-en="Please do not share genetic data, diagnoses, lab results, medications or another person's personal information in this form. This channel is for scheduling only.">Por favor no compartas datos genéticos, diagnósticos, resultados de laboratorio, medicamentos ni información personal de otra persona en este formulario. Este canal es solo para agendar.</p>
+      <p style="margin:2px 0 -4px;font-size:11.5px;line-height:1.5;color:#697483" data-en="Public scheduling channel only. Do not share genetic data, diagnoses, symptoms, lab results, medications, medical-record numbers or another person's information. Sensitive intake will occur later through a separately authorized secure channel.">Canal público solo para coordinación. No compartas datos genéticos, diagnósticos, síntomas, resultados de laboratorio, medicamentos, números de expediente ni información de otra persona. El intake sensible se realizará luego mediante un canal seguro autorizado por separado.</p>
 
       <button type="submit" data-eval-submit="" style="margin-top:8px;padding:15px;border-radius:100px;border:0;background:#f4f0e8;color:#070b12;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" data-en="Send request">Enviar solicitud</button>
       <p style="margin:0;text-align:center;font-size:12px;color:#697483" data-en="Scheduling and initial contact only — do not include sensitive health information">Solo coordinación y contacto inicial — no incluyas información sensible de salud</p>
@@ -991,7 +991,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
       <div data-eval-summary="" style="width:100%;margin-top:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.015);font-size:13px;line-height:1.7;color:#9ea7b4;text-align:left"></div>
 
       <div data-eval-email-fallback="" style="width:100%;padding:18px 20px;border:1px solid rgba(199,166,90,.28);border-radius:12px;background:rgba(199,166,90,.06);text-align:left">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#e8e8ea" data-en="Your email app should have opened with the request ready to send. If it didn't open, use one of the options below.">Se abrió tu aplicación de correo con la solicitud lista para enviar. Si no se abrió, usa una de las opciones de abajo.</p>
+        <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#e8e8ea" data-en="Your email app should have opened with a scheduling-only request ready to send. Do not add health or genetic information. If it didn't open, use one of the options below.">Se abrió tu aplicación de correo con una solicitud únicamente de coordinación. No añadas información de salud ni genética. Si no se abrió, usa una de las opciones de abajo.</p>
         <div style="display:flex;flex-wrap:wrap;gap:9px">
           <a data-eval-mailto="" href="#" style="font-size:13px;font-weight:600;color:#070b12;background:#c7a65a;padding:10px 18px;border-radius:100px;text-decoration:none" data-en="Open my email app">Abrir mi correo</a>
           <button type="button" data-eval-copy="" style="font-size:13px;font-weight:600;color:#f4f0e8;background:transparent;border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:100px;font-family:inherit;cursor:pointer" data-en="Copy my details">Copiar mis datos</button>
@@ -1220,7 +1220,6 @@ class Component extends DCLogic {
 
   _initEvalModal(root) {
     const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqdkldb';
     const PROGRAM_LABELS = {
       performance: 'Precision Performance™', woman: 'Precision Woman™', longevity: 'Precision Longevity™',
       metabolic: 'Precision Metabolic™', nutrients: 'Precision Nutrients™', 'sleep-recovery': 'Precision Sleep & Recovery™',
@@ -1294,7 +1293,7 @@ class Component extends DCLogic {
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     root.querySelector('[data-eval-done]').addEventListener('click', closeModal);
 
-    step1.addEventListener('submit', async (e) => {
+    step1.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const clean = (v, max) => String(v == null ? '' : v)
@@ -1342,57 +1341,30 @@ class Component extends DCLogic {
       if (formData.gimnasio) addSummaryLine(formData.gimnasio);
 
       const esConsulta = selectedType === 'consulta';
-      if (esConsulta) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Enviando…';
-          submitBtn.style.opacity = '.65';
-        }
-        try {
-          const response = await fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              '_subject': 'Consulta inicial Precision Performance · $150 — ' + formData.nombre,
-              '_replyto': formData.email,
-              'Tipo': 'Consulta inicial Precision Performance · $150',
-              'Nombre': formData.nombre,
-              'Email': formData.email,
-              'Teléfono / WhatsApp': formData.telefono,
-              'Gimnasio / entrenador': formData.gimnasio || 'No indicado'
-            })
-          });
-          if (!response.ok) throw new Error('Formspree response ' + response.status);
-          if (doneMessage) doneMessage.textContent = 'Tu solicitud fue enviada directamente. El equipo se pondrá en contacto contigo.';
-          if (emailFallback) emailFallback.style.display = 'none';
-          showStep(2);
-        } catch (err) {
-          alert('No se pudo enviar la solicitud. Inténtalo nuevamente o escribe a ' + EVAL_INBOX + '.');
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar solicitud de consulta';
-            submitBtn.style.opacity = '1';
-          }
-        }
-        return;
-      }
-
-      if (doneMessage) doneMessage.textContent = 'El equipo se pondrá en contacto contigo.';
+      if (doneMessage) doneMessage.textContent = 'Tu aplicación de correo se abrirá con una solicitud de coordinación. Envíala y el equipo se pondrá en contacto contigo.';
       if (emailFallback) emailFallback.style.display = 'block';
 
       const esEntrenador = selectedType === 'entrenador';
-      const subject = (esEntrenador ? 'Referido de entrenador — ' : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
+      const subject = (esConsulta
+        ? 'Solicitud de consulta inicial · $150 — '
+        : esEntrenador
+          ? 'Referido de entrenador — '
+          : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
       const lines = [
-        esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
+        esConsulta ? 'Tipo: consulta inicial · $150' : esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
         'Nombre: ' + formData.nombre,
         'Email: ' + formData.email,
         'Teléfono / WhatsApp: ' + formData.telefono,
       ];
-      if (!esEntrenador) lines.push('Programa de interés: ' + formData.programa);
+      if (!esEntrenador && !esConsulta) lines.push('Programa de interés: ' + formData.programa);
       if (esEntrenador && formData.cliente_referido) lines.push('Código de referencia: ' + formData.cliente_referido);
       if (formData.gimnasio) lines.push('Gimnasio / entrenador: ' + formData.gimnasio);
-      lines.push('', 'Enviado desde la página de Precision Performance™', new Date().toLocaleString('es-PR'));
+      lines.push(
+        '',
+        'Este mensaje es únicamente para coordinación. No contiene información genética, diagnósticos, laboratorios ni medicamentos.',
+        'Enviado desde la página de Precision Performance™',
+        new Date().toLocaleString('es-PR')
+      );
 
       this._evalBody = lines.join('\n');
       const mailtoHref = 'mailto:' + EVAL_INBOX +
