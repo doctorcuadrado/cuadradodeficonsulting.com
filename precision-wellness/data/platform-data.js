@@ -1,19 +1,51 @@
 (function () {
-  const marker = (gene, canonicalGene, displayGene, snp, category, trait, evidenceType, isAdditionalInsight, limitations) => ({
-    id: (canonicalGene || 'intergenic').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + snp,
-    gene,
-    canonicalGene,
-    displayGene,
-    snp,
-    category,
-    traits: Array.isArray(trait) ? trait : [trait],
-    programs: [],
-    evidenceType,
-    recommendationType: evidenceType === 'A' ? 'Actionable nutrigenetic context' : evidenceType === 'B' ? 'Fitness and exercise context' : evidenceType === 'C' ? 'Health and wellness association' : 'Additional insight only',
-    sourceSection: category,
-    isAdditionalInsight,
-    limitations
-  });
+  const markerContexts = (category, traits) => {
+    const text = `${category} ${traits.join(' ')}`.toLowerCase();
+    const contexts = new Set(['contextual']);
+    if (/nutrient|vitamin|mineral|folate|choline|calcium|iron|magnesium|zinc|omega|starch|food|lactose|gluten/.test(text)) contexts.add('nutrition');
+    if (/iron/.test(text)) contexts.add('iron');
+    if (/caffeine/.test(text)) contexts.add('caffeine');
+    if (/weight|body composition|energy balance|glucose|insulin|hunger|eating|sugar|fat taste|adiponectin/.test(text)) contexts.add('metabolic');
+    if (/cardiometabolic|cholesterol|lipid|hdl|ldl|triglyceride|blood-pressure|sodium|nitric oxide|homocysteine/.test(text)) contexts.add('cardiometabolic');
+    if (/exercise|fitness|power|strength|endurance|aerobic|motivation|physical activity/.test(text)) contexts.add('performance');
+    if (/recovery|muscle.damage|pain|injury|tendon|rotator cuff|oxidative|inflamm|sleep|circadian/.test(text)) contexts.add('recovery');
+    if (/sleep|circadian/.test(text)) contexts.add('sleep');
+    if (/hormone|estrogen|androgen|aromatase|dht/.test(text)) contexts.add('hormone');
+    if (/methylation|mthfr|mtrr|homocysteine/.test(text)) contexts.add('methylation');
+    return [...contexts];
+  };
+
+  const evidenceClass = (gene, category, evidenceType) => {
+    if (category === 'Hormone Metabolism') return 'HORMONE CONTEXT';
+    if (category === 'Methylation') return 'METHYLATION CONTEXT';
+    if (gene === 'HLA') return 'CLINICAL CONTEXT';
+    if (evidenceType.includes('/')) return 'MULTI-CONTEXT';
+    if (evidenceType === 'A' || evidenceType === 'B') return 'RESPONSE MARKER';
+    return 'CONTEXTUAL INSIGHT';
+  };
+
+  const marker = (gene, canonicalGene, displayGene, snp, category, trait, evidenceType, isAdditionalInsight, limitations) => {
+    const traits = Array.isArray(trait) ? trait : [trait];
+    return {
+      id: (canonicalGene || 'intergenic').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + snp,
+      gene,
+      canonicalGene,
+      displayGene,
+      snp,
+      insight: traits[0],
+      category,
+      sourceCategory: category,
+      traits,
+      contexts: markerContexts(category, traits),
+      programs: [],
+      evidenceType,
+      evidenceClass: evidenceClass(gene, category, evidenceType),
+      recommendationType: evidenceType === 'A' ? 'Actionable nutrigenetic context' : evidenceType === 'B' ? 'Fitness and exercise context' : evidenceType === 'C' ? 'Health and wellness association' : 'Additional insight only',
+      sourceSection: category,
+      isAdditionalInsight,
+      limitations
+    };
+  };
 
   const statusLimit = 'A genetic predisposition does not establish current nutrient or biomarker status.';
   const associationLimit = 'An association identifies an area to interpret; it is not a diagnosis or a deterministic prediction.';
@@ -100,107 +132,110 @@
     marker('MTHFR','MTHFR','MTHFR','rs1801131','Methylation','A1298C','D',true,methylationLimit)
   ];
 
-  const ids = (...snps) => snps.map((snp) => geneticMarkersData.find((item) => item.snp === snp).id);
-  const iron = ids('rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647');
+  const ids = (...snps) => snps.map((snp) => {
+    const item = geneticMarkersData.find((candidate) => candidate.snp === snp);
+    if (!item) throw new Error(`Unknown marker in program configuration: ${snp}`);
+    return item.id;
+  });
   const programsData = [
     {
-      id:'performance', number:'01', name:'Precision Performance™', status:'active', featured:true,
+      id:'performance', number:'01', name:'Precision Performance™', status:'active', featured:true, expectedCount:44,
       positioning:'Genetic intelligence for performance, recovery and physical potential.',
       audience:'Athletes, active adults, coaches and clients seeking a more individualized approach to training, recovery and performance nutrition.',
       promise:'Translate relevant genetic insights, goals and professional context into a clearer performance strategy.',
-      domains:['Performance & Exercise','Recovery / Injury','Body Composition','Caffeine / Sleep','Performance Nutrition','Iron Context'],
-      markerIds:[...ids('rs1815739','rs1572312','rs4994','rs12594956','rs1695','rs8192678','rs6265','rs2470158','rs12405556','rs4680','rs2707466','rs12722','rs1799750','rs3025058','rs4880','rs1800795','rs1799983','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs17300539','rs2472300','rs5751876','rs1801260','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs1801133','rs2236225','rs12325817','rs174547','rs11144134','rs11126936'),...iron],
+      domains:['Performance & Exercise','Strength / Power','Endurance','Recovery & Muscle Damage','Injury / Connective Tissue','Body Composition','Performance Nutrition','Caffeine Response','Micronutrient Context','Iron Context'],
+      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs5751876','rs2472300','rs12255372','rs4343','rs174547','rs1800588','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs1761667','rs5400','rs17782313','rs6265','rs2470158','rs12405556','rs1815739','rs1572312','rs4994','rs12594956','rs1695','rs8192678','rs2707466','rs12722','rs11144134'),
       examples:ids('rs1815739','rs12594956','rs1695','rs8192678','rs9939609','rs2472300','rs1801260','rs174547'),
       deliverables:['Contextual intake and goals assessment','Relevant marker interpretation','Precision Performance Blueprint™','Private 1-hour professional consultation','Personalized next-step strategy'],
-      limitations:'Performance associations do not guarantee athletic outcomes or predict that an injury will occur.',
+      limitations:'Performance findings are prioritized through training history, recovery context, individual goals and professional interpretation.',
       href:'../precision-performance/'
     },
     {
-      id:'woman', number:'02', name:'Precision Woman™', status:'planned', featured:true,
+      id:'woman', number:'02', name:'Precision Woman™', status:'planned', featured:true, expectedCount:52,
       positioning:'Personalized wellness through every stage of adult life.',
       audience:'Adult women seeking a contextual view of nutrition, body composition, healthy aging, lifestyle and pathways involved in hormone metabolism.',
       promise:'Interpret wellness-related genetic insights alongside symptoms, medications, lifestyle and appropriate clinical evaluation.',
-      domains:['Hormonal Context','Methylation','Micronutrients','Iron','Bone','Metabolism','Cardiometabolic Wellness','Sleep & Lifestyle'],
-      markerIds:ids('rs743572','rs10046','rs1056836','rs1902023','rs1695','rs2266633','rs4880','rs4680','rs1805087','rs1801394','rs1801131','rs1801133','rs2236225','rs12325817','rs11645428','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs11144134','rs11126936','rs12272004','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs2707466','rs1815739','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs17300539','rs11708067','rs2943641','rs662799','rs6544713','rs1883025','rs10889353','rs4343','rs174547','rs1800588','rs1799983','rs1800795','rs1801260','rs2472300','rs5751876'),
+      domains:['Hormonal Context','Hormone Metabolism','Methylation','Folate / Choline','Micronutrients','Iron Context','Bone Health Context','Cardiometabolic Health','Metabolic Health','Sleep','Inflammation / Antioxidant Context'],
+      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs2472300','rs12255372','rs4343','rs174547','rs1800588','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs1761667','rs5400','rs17782313','rs1695','rs2707466','rs17300539','rs1801260','rs11708067','rs2943641','rs11144134','rs11126936','rs12272004','rs17366568','rs1800795','rs4880','rs1799983','rs1051168','rs743572','rs10046','rs1056836','rs1902023','rs1805087','rs1801394','rs1801131'),
       examples:ids('rs743572','rs10046','rs1801133','rs12325817','rs2282679','rs4820268','rs2707466','rs9939609'),
       deliverables:['Adult wellness intake','Domain-specific genetic interpretation','Medication and supplement context','Personalized nutrition and lifestyle priorities','Professional consultation and appropriate referrals'],
-      limitations:'Not marketed for pregnancy or nursing. It does not diagnose hormonal imbalance, PCOS, infertility or determine hormone therapy needs.'
+      limitations:'Women’s health findings are integrated with life stage, symptoms, relevant biomarkers and appropriate professional coordination.'
     },
     {
-      id:'longevity', number:'03', name:'Precision Longevity™', status:'planned', featured:true,
+      id:'longevity', number:'03', name:'Precision Longevity™', status:'planned', featured:true, expectedCount:51,
       positioning:'Optimize the years you live well.',
       audience:'Adults focused on healthspan, preserving function, metabolic resilience and long-term wellness.',
       promise:'Connect cardiometabolic, muscle, bone, nutrient, sleep and oxidative-context insights into a long-term wellness strategy.',
-      domains:['Healthspan','Cardiometabolic Resilience','Muscle & Bone','Metabolic Health','Nutrient Status','Sleep','Inflammatory / Oxidative Context'],
-      markerIds:[...ids('rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs12255372','rs7903146','rs4343','rs174547','rs1800588','rs1799983','rs17366568','rs1800795','rs4880','rs1695','rs2266633','rs12594956','rs9939609','rs1042713','rs1800592','rs5082','rs1801282','rs17300539','rs1815739','rs2707466','rs8192678','rs11645428','rs601338','rs10741657','rs2282679','rs7041','rs4588','rs1801133','rs2236225','rs12325817','rs11144134','rs11126936','rs1805087','rs1801394','rs1801131','rs1801260','rs2472300','rs5751876','rs671'),...iron],
+      domains:['Healthspan','Cardiometabolic Resilience','Metabolic Health','Muscle & Aerobic Capacity','Bone','Inflammation','Antioxidant Capacity','Nutrient Status','Sleep','Lifestyle'],
+      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs2472300','rs12255372','rs4343','rs174547','rs1800588','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs1572312','rs1695','rs8192678','rs2707466','rs17300539','rs1801260','rs671','rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs11144134','rs11126936','rs4244372','rs12272004','rs17366568','rs1800795','rs4880','rs1799983','rs1051168','rs1801131'),
       examples:ids('rs662799','rs11708067','rs4343','rs4880','rs1815739','rs2707466','rs2282679','rs1801260'),
       deliverables:['Healthspan-focused assessment','Relevant genetic and available biomarker context','Lifestyle and nutrition priorities','Medication and supplement review where appropriate','Long-term wellness roadmap'],
-      limitations:'This is not an anti-aging, biological-age or life-expectancy test and does not promise a longer life.'
+      limitations:'Longevity findings support a healthspan strategy centered on function, resilience, modifiable factors and longitudinal follow-through.'
     },
     {
-      id:'metabolic', number:'04', name:'Precision Metabolic™', status:'planned', featured:false,
+      id:'metabolic', number:'04', name:'Precision Metabolic™', status:'planned', featured:false, expectedCount:27,
       positioning:'Understand how your biology may influence your response to nutrition, activity and energy balance.',
       audience:'Adults seeking a more individualized framework for body composition, nutrition, eating behavior, metabolic wellness and activity.',
       promise:'Organize relevant biology and behavior into a practical strategy without promising genetically guaranteed weight loss.',
-      domains:['Energy Balance','Body Composition','Macronutrient Response','Eating Behavior','Glucose & Insulin','Lipids','Exercise','Sleep'],
-      markerIds:ids('rs9939609','rs1042713','rs1800592','rs7903146','rs12255372','rs5082','rs1801282','rs17300539','rs17366568','rs12405556','rs17782313','rs1051168','rs1761667','rs5400','rs4244372','rs174547','rs1800588','rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs1800795','rs1799983','rs1801260','rs4343'),
+      domains:['Energy Balance','Body Composition','Macronutrient Response','Fat Response','Eating Behavior','Hunger / Appetite','Glucose Context','Insulin Context','Lipid Context','Physical Activity','Weight Maintenance'],
+      markerIds:ids('rs2472300','rs12255372','rs4343','rs174547','rs1800588','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs1761667','rs5400','rs17782313','rs17300539','rs1801260','rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs11144134','rs4244372','rs17366568','rs1800795','rs1051168'),
       examples:ids('rs9939609','rs1042713','rs1800592','rs7903146','rs17782313','rs5400','rs11708067','rs1801260'),
       deliverables:['Metabolic goals assessment','Relevant marker interpretation','Nutrition and activity considerations','Medication and supplement context','Personalized strategy and evaluation priorities'],
-      limitations:'Genetic information does not guarantee weight loss or establish current glucose, insulin or lipid values.'
+      limitations:'Metabolic findings are integrated with available measurements, nutrition, activity, medications and individualized clinical priorities.'
     },
     {
-      id:'nutrients', number:'05', name:'Precision Nutrients™', status:'planned', featured:false,
+      id:'nutrients', number:'05', name:'Precision Nutrients™', status:'planned', featured:false, expectedCount:24,
       positioning:'Personalized nutrition starts with understanding where individual differences may matter.',
       audience:'Adults seeking a focused view of nutrient-related genetic insights and areas worth evaluating.',
       promise:'Identify nutrient-related predispositions and questions that may merit dietary, laboratory or professional evaluation.',
-      domains:['Vitamin A','Vitamin B12','Vitamin C','Vitamin D','Vitamin E','Folate','Choline','Calcium','Iron','Fatty Acids','Magnesium','Zinc','Methylation Context'],
-      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs12272004','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs174547','rs11144134','rs11126936','rs1805087','rs1801394','rs1801131'),
+      domains:['Vitamin A','Vitamin B12','Vitamin C','Vitamin D','Vitamin E Context','Folate','Choline','Calcium','Iron','Magnesium','Zinc','Omega Fatty Acids','Starch Response','Food / Nutrient Context'],
+      markerIds:ids('rs11645428','rs601338','rs2266633','rs10741657','rs2282679','rs4680','rs1801133','rs2236225','rs12325817','rs7041','rs4588','rs17342717','rs1800562','rs1799945','rs4820268','rs7385804','rs3811647','rs4988235','rs12255372','rs174547','rs11144134','rs11126936','rs4244372','rs12272004'),
       examples:ids('rs11645428','rs601338','rs10741657','rs1801133','rs12325817','rs1800562','rs4820268','rs174547'),
       deliverables:['Nutrition-focused intake','Nutrient-related genetic interpretation','Areas worth evaluating','Medication, OTC and supplement review','Personalized food and lifestyle considerations'],
-      limitations:'Genetic predisposition does not prove a nutrient deficiency or automatically justify supplementation.'
+      limitations:'Nutrient findings are interpreted with dietary history, supplement use, medications and available biomarkers to guide personalized priorities.'
     },
     {
-      id:'sleep-recovery', number:'06', name:'Precision Sleep & Recovery™', status:'planned', featured:false,
+      id:'sleep-recovery', number:'06', name:'Precision Sleep & Recovery™', status:'planned', featured:false, expectedCount:16,
       positioning:'A personalized lens on sleep, caffeine, recovery and physical resilience.',
       audience:'Active adults and athletes seeking clearer context around sleep habits, stimulant use, recovery and injury-related traits.',
       promise:'Integrate sleep, caffeine, exercise and recovery-related insights into practical lifestyle considerations.',
-      domains:['Sleep','Caffeine','Exercise Recovery','Muscle Damage','Pain','Oxidative Stress','Inflammatory Context','Connective Tissue / Injury'],
-      markerIds:ids('rs1801260','rs2472300','rs5751876','rs1815739','rs4680','rs6265','rs1695','rs12594956','rs8192678','rs4880','rs1800795','rs1799983','rs1799750','rs3025058','rs12722','rs11144134'),
+      domains:['Sleep Duration','Circadian Context','Caffeine Sensitivity','Caffeine Metabolism','Stress / Pain Perception','Muscle Damage','Oxidative Stress','Inflammation','Exercise Recovery','Connective Tissue','Recovery Nutrition'],
+      markerIds:ids('rs4680','rs5751876','rs2472300','rs174547','rs6265','rs1815739','rs12594956','rs1695','rs8192678','rs2707466','rs12722','rs1801260','rs1799750','rs3025058','rs1800795','rs4880'),
       examples:ids('rs1801260','rs2472300','rs5751876','rs1815739','rs4680','rs4880','rs12722','rs11144134'),
       deliverables:['Sleep and recovery intake','Relevant genetic interpretation','Caffeine and stimulant review','Recovery nutrition and lifestyle considerations','Personalized recovery strategy'],
-      limitations:'It does not diagnose or treat insomnia, anxiety, depression, ADHD or psychiatric disease.'
+      limitations:'Sleep and recovery findings are integrated with routines, training load, caffeine, stress and the appropriate clinical pathway.'
     },
     {
-      id:'cardiometabolic', number:'07', name:'Precision Cardiometabolic™', status:'planned', featured:false,
+      id:'cardiometabolic', number:'07', name:'Precision Cardiometabolic™', status:'planned', featured:false, expectedCount:26,
       positioning:'Nutrition, activity and metabolic context for long-term cardiometabolic wellness.',
       audience:'Adults seeking a personalized wellness discussion around lipids, glucose, insulin, blood-pressure-related nutrition and activity.',
       promise:'Interpret relevant predispositions alongside available biomarkers and professional context.',
-      domains:['Lipids','Glucose','Insulin','Blood-pressure-related Nutrition','Fat Response','Physical Activity','Inflammatory Context','Oxidative Capacity','Methylation Context'],
-      markerIds:ids('rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs12255372','rs7903146','rs4343','rs174547','rs1800588','rs2472300','rs9939609','rs5082','rs1801282','rs17366568','rs1800795','rs4880','rs1799983','rs1801133','rs1801131','rs1805087','rs1801394','rs10741657','rs2282679','rs11144134'),
+      domains:['Lipids','LDL Context','HDL Context','Triglycerides','Glucose','Insulin','Sodium Response','Blood-Pressure-Related Nutrition','Omega Fatty Acids','Physical Activity Response','Inflammation','Nitric Oxide','Homocysteine / Methylation Context','Sleep / Metabolic Context'],
+      markerIds:ids('rs1801133','rs2472300','rs12255372','rs4343','rs174547','rs1800588','rs9939609','rs1042713','rs1800592','rs7903146','rs5082','rs1801282','rs17300539','rs1801260','rs662799','rs6544713','rs1883025','rs10889353','rs11708067','rs2943641','rs17366568','rs1800795','rs4880','rs1799983','rs1805087','rs1801394'),
       examples:ids('rs662799','rs6544713','rs11708067','rs4343','rs174547','rs17366568','rs4880','rs1801133'),
       deliverables:['Cardiometabolic goals and history','Relevant genetic interpretation','Available biomarker integration','Medication and supplement context','Nutrition, activity and referral priorities'],
-      limitations:'This program does not diagnose cardiovascular disease or establish current biomarker values.'
+      limitations:'Cardiometabolic findings are integrated with current measurements, medication context, lifestyle and professional coordination.'
     },
     {
-      id:'digestive', number:'08', name:'Precision Digestive™', status:'planned', featured:false,
+      id:'digestive', number:'08', name:'Precision Digestive™', status:'planned', featured:false, expectedCount:9,
       positioning:'Food tolerance and digestive nutrition through a personalized lens.',
       audience:'Adults seeking context around lactose-related tolerance, gluten/celiac susceptibility, starch metabolism and B12-related nutrition.',
       promise:'Use a limited, evidence-conscious genetic lens to identify digestive-nutrition questions worth evaluating.',
-      domains:['Lactose-related Tolerance','HLA Susceptibility Context','Starch Metabolism','Vitamin B12-related Nutrition'],
-      markerIds:ids('rs4988235','rs2395182','rs7775228','rs2187668','rs4639334','rs7454108','rs4713586','rs601338','rs4244372'),
+      domains:['Lactose-Related Tolerance','HLA / Gluten Susceptibility Context','Starch Metabolism','Vitamin B12-Related Nutrition','Secretor / Nutritional Context'],
+      markerIds:ids('rs601338','rs4988235','rs2395182','rs7775228','rs2187668','rs4639334','rs7454108','rs4713586','rs4244372'),
       examples:ids('rs4988235','rs2395182','rs7775228','rs2187668','rs601338','rs4244372'),
       deliverables:['Digestive-nutrition intake','Multi-marker HLA context where applicable','Food tolerance and nutrient-related interpretation','Medication, OTC and supplement context','Appropriate evaluation and referral questions'],
-      limitations:'HLA susceptibility is not a celiac diagnosis and should not be used alone to eliminate gluten. The panel does not evaluate the microbiome, IBD, Crohn’s disease, ulcerative colitis, leaky gut or SIBO.'
+      limitations:'Digestive findings are interpreted with food patterns, symptoms, tolerance history and the appropriate clinical evaluation.'
     },
     {
-      id:'pharmacogenomics', number:'09', name:'Precision Pharmacogenomics™', status:'coming-soon', featured:false,
-      positioning:'Validated medication insight requires a separate pharmacogenomic framework.',
+      id:'pharmacogenomics', number:'09', name:'Precision Pharmacogenomics™', status:'coming-soon', featured:false, expectedCount:0, requiresSeparatePanel:true,
+      positioning:'Medication-specific insight through a validated PGx framework and PharmD interpretation.',
       audience:'A future professional service for clients whose medication questions are appropriate for a validated PGx assay and evidence framework.',
       promise:'Genotype + medication profile + validated PGx evidence + pharmaceutical consultation + actionable medication insight.',
       domains:['Validated PGx Genotype','Medication Profile','Evidence Framework','Pharmaceutical Consultation','Actionable Insight'],
       markerIds:[], examples:[],
-      deliverables:['Independent validated PGx panel','Medication history assessment','Evidence-based PGx interpretation','Pharmaceutical consultation','Actionable medication discussion and referral where appropriate'],
-      limitations:'Coming soon. The current 77-marker nutrigenomic panel is not used as a pharmacogenomic panel.'
+      deliverables:['Validated medication-specific PGx panel','Medication history assessment','Evidence-based PGx interpretation','PharmD consultation','Actionable medication discussion and professional coordination'],
+      limitations:'Coming soon. The medication-specific PGx pathway combines validated evidence, the current medication profile and PharmD clinical judgment.'
     }
   ];
 
@@ -217,7 +252,7 @@
       A:'Nutrigenetic interaction with actionable report recommendation',
       B:'Fitness/exercise response marker with report recommendation',
       C:'Additional health/wellness association',
-      D:'Hormone/methylation additional insight without direct personalized recommendation'
+      D:'Hormone/methylation contextual insight for professional integration'
     },
     advancedModules:[{
       id:'hormone-methylation',
@@ -225,7 +260,7 @@
       type:'Advanced interpretation module',
       programs:['woman','longevity'],
       markerIds:ids('rs743572','rs10046','rs1056836','rs1902023','rs4880','rs4680','rs1695','rs2266633','rs1805087','rs1801394','rs1801131','rs1801133'),
-      limitation:'Not a hormone optimization test. These additional insights do not measure hormone levels or diagnose hormonal abnormalities.'
+      limitation:'These pathway insights are integrated with life stage, symptoms, relevant biomarkers and PharmD clinical interpretation.'
     }]
   };
 })();

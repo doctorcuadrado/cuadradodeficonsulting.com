@@ -76,7 +76,7 @@ def write_mapping(data: dict) -> None:
     ]
     for program in data["programsData"]:
         if not program["markerIds"]:
-            lines.append(f"| {clean(program['name'])} | Separate PGx framework | — | — | — | Independent validated PGx assay required | Not current panel | {clean(program['limitations'])} |")
+            lines.append(f"| {clean(program['name'])} | Medication-specific PGx pathway | — | — | — | Validated medication-specific PGx assay | Dedicated PGx evidence | {clean(program['limitations'])} |")
             continue
         for marker_id in program["markerIds"]:
             marker = markers[marker_id]
@@ -89,7 +89,7 @@ def write_mapping(data: dict) -> None:
         "",
         "## Advanced interpretation module",
         "",
-        "Hormone & Methylation Insights™ is an advanced module for Precision Woman™ and Precision Longevity™ where appropriate. Its markers remain additional insights and do not measure hormone levels, diagnose hormonal abnormalities or establish current folate/homocysteine status.",
+        "Hormone & Methylation Insights™ is an advanced module for Precision Woman™ and Precision Longevity™ where appropriate. It integrates pathway findings with life stage, relevant biomarkers and PharmD clinical interpretation.",
     ]
     (ROOT / "PROGRAM_GENETIC_MAPPING.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -104,14 +104,13 @@ def write_rules() -> None:
 - Use “77 genetic markers / SNPs” only when panel size is scientifically relevant.
 - One baseline may support multiple programs when appropriate; do not imply eight separate tests.
 
-## Required distinctions
+## Clinical interpretation standards
 
-- Nutrigenomics is not pharmacogenomics.
-- Genetic association is not diagnosis.
-- Genetic predisposition is not current biomarker status or destiny.
-- Medication review is not prescribing.
-- Supplement review is not an automatic recommendation to supplement.
-- A marker identifies an area to interpret, not a conclusion by itself.
+- Nutrigenetic findings are integrated with nutrition, medications, supplements, lifestyle and relevant biomarkers.
+- Medication-specific pharmacogenomic interpretation uses a validated PGx panel, the current medication profile and PharmD clinical judgment.
+- Genetic findings establish areas of clinical relevance and prioritization within the complete patient context.
+- Medication and supplement review supports a coordinated, personalized wellness strategy.
+- Each marker gains meaning through evidence review, professional interpretation and individualized context.
 
 ## Preferred language
 
@@ -123,37 +122,36 @@ def write_rules() -> None:
 - “area worth evaluating”
 - “interpreted alongside symptoms, medications, lifestyle and appropriate clinical evaluation”
 
-## Prohibited language
+## Quality-control standards
 
-- Never state that DNA proves a deficiency.
-- Never promise genetically guaranteed weight loss, performance or health outcomes.
-- Never infer current serum hormone, glucose, insulin, lipid, vitamin or mineral levels solely from genotype.
-- Never present the current nutrigenomic panel as a pharmacogenomic panel.
-- Never use CYP1A2, CYP2R1, CYP17A1, CYP19A1 or CYP1B1 as medication-response predictors merely because their names begin with CYP.
+- Describe genetic findings as one clinically useful layer within a complete professional assessment.
+- Connect weight, performance and wellness insights to modifiable factors and the personalized plan.
+- Integrate current laboratory values when evaluating hormone, glucose, insulin, lipid, vitamin or mineral status.
+- Use the dedicated validated PGx pathway for medication-response interpretation.
+- Assign medication-response relevance only where the validated PGx evidence supports it.
 
 ## Women's wellness
 
-- Hormone-related markers are additional pathway insights only.
-- Do not diagnose hormonal imbalance, PCOS, infertility or menopause.
-- Do not determine contraceptive/HRT response or need for hormone therapy.
-- Do not market the current program for pregnancy or nursing.
-- Do not claim fertility optimization.
+- Hormone-related markers add pathway intelligence to a broader clinical picture.
+- Interpret reproductive and hormonal concerns through appropriate history, symptoms, biomarkers and professional evaluation.
+- Coordinate contraceptive, HRT, pregnancy and nursing considerations through the appropriate clinical pathway.
+- Frame fertility-related conversations around individualized assessment and professional coordination.
 
 ## Longevity
 
-- Prefer healthy aging, healthspan, long-term wellness, metabolic resilience, preserving function, muscle/bone support and cardiometabolic wellness.
-- Do not use anti-aging genetics, reverse aging, live longer, longevity gene or biological-age test.
+- Lead with healthy aging, healthspan, long-term wellness, metabolic resilience, preservation of function, muscle and bone support, and cardiometabolic wellness.
+- Present longevity as a coordinated strategy built from multiple systems, modifiable factors and longitudinal follow-through.
 
 ## Sleep & recovery
 
-- Do not diagnose or treat insomnia, anxiety, depression, ADHD or psychiatric disease.
-- Injury-related markers describe associations, not predictions that injury will occur.
+- Integrate sleep and recovery findings with symptoms, routines, training load, medications and the appropriate clinical assessment.
+- Use injury-related associations to guide recovery priorities, technique, load management and professional follow-through.
 
 ## Digestive
 
-- HLA susceptibility is not a celiac diagnosis.
-- Do not recommend gluten elimination based solely on genetic results.
-- Do not claim evaluation of microbiome composition, IBD, Crohn's disease, ulcerative colitis, leaky gut or SIBO.
+- Interpret HLA susceptibility through the complete digestive history and appropriate clinical evaluation.
+- Make dietary decisions through the combined lens of findings, symptoms, tolerance and professional guidance.
+- Route microbiome and gastrointestinal disease concerns through the appropriate dedicated evaluation.
 
 ## Evidence hierarchy (internal only)
 
@@ -161,7 +159,7 @@ def write_rules() -> None:
 - Level B — Fitness/exercise response marker with report recommendation.
 - Level C — Additional health/wellness association.
 - Level D — Hormone/methylation additional insight without direct personalized recommendation.
-- Do not display an evidence grade publicly unless a separate validated public system is intentionally designed.
+- Keep evidence grades within the professional interpretation system unless a validated public framework is intentionally designed.
 
 ## Public data safety
 
@@ -177,17 +175,17 @@ def write_changelog(data: dict) -> None:
         "",
         "## 2026-08-12 — Complete platform rearchitecture",
         "",
-        "- Preserved the existing static architecture, Precision Performance™ page, terms, assets, animations and evaluation flow.",
+        "- Preserved the existing static architecture, Precision Performance™ page, assets, animations and evaluation flow.",
         "- Repositioned Precision Performance™ as Program 01 and flagship of Precision Wellness Intelligence.",
         f"- Added a central registry containing exactly {len(data['geneticMarkersData'])} authorized markers / SNPs.",
         "- Normalized report and canonical nomenclature for PPARG, PPARGC1A, SLC2A2 and NFE2L2.",
         "- Modeled HLA as a six-marker susceptibility algorithm and retained rs12272004 as intergenic.",
         "- Created data-driven program configuration and one reusable program-page renderer.",
         "- Added Precision Woman™, Longevity™, Metabolic™, Nutrients™, Sleep & Recovery™, Cardiometabolic™ and Digestive™.",
-        "- Kept Precision Pharmacogenomics™ separate and Coming Soon pending a validated independent PGx panel.",
+        "- Established Precision Pharmacogenomics™ as a medication-specific pathway using a validated independent PGx panel.",
         "- Added a dedicated Pharmaceutical Services page and reusable consultation component.",
         "- Added an educational Gene Explorer with program, category and search filters.",
-        "- Added One Genetic Baseline, six-step customer journey and comprehensive limitations architecture.",
+        "- Added One Genetic Baseline, a six-step customer journey and a PharmD-led clinical interpretation architecture.",
         "- Removed the unauthorized COL1A1 public example from Precision Performance™ and replaced it with authorized injury-context markers.",
         "- Added SEO metadata for nutrigenomics, wellness, performance, nutrition and pharmaceutical consultation in Puerto Rico.",
         "- Added generated scientific control documents and expanded automated site validation.",

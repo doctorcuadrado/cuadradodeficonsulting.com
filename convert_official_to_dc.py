@@ -22,7 +22,7 @@ body = re.sub(
 )
 body = re.sub(
     r'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="[^"]+">\[email&#160;protected\]</a>',
-    '<a href="mailto:contact@cuadradodefi.com">contact@cuadradodefi.com</a>',
+    '<a href="mailto:info@cuadradodeficonsulting.com">info@cuadradodeficonsulting.com</a>',
     body,
 )
 body = re.sub(

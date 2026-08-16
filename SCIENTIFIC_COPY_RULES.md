@@ -7,14 +7,13 @@
 - Use “77 genetic markers / SNPs” only when panel size is scientifically relevant.
 - One baseline may support multiple programs when appropriate; do not imply eight separate tests.
 
-## Required distinctions
+## Clinical interpretation standards
 
-- Nutrigenomics is not pharmacogenomics.
-- Genetic association is not diagnosis.
-- Genetic predisposition is not current biomarker status or destiny.
-- Medication review is not prescribing.
-- Supplement review is not an automatic recommendation to supplement.
-- A marker identifies an area to interpret, not a conclusion by itself.
+- Nutrigenetic findings are integrated with nutrition, medications, supplements, lifestyle and relevant biomarkers.
+- Medication-specific pharmacogenomic interpretation uses a validated PGx panel, the current medication profile and PharmD clinical judgment.
+- Genetic findings establish areas of clinical relevance and prioritization within the complete patient context.
+- Medication and supplement review supports a coordinated, personalized wellness strategy.
+- Each marker gains meaning through evidence review, professional interpretation and individualized context.
 
 ## Preferred language
 
@@ -26,37 +25,36 @@
 - “area worth evaluating”
 - “interpreted alongside symptoms, medications, lifestyle and appropriate clinical evaluation”
 
-## Prohibited language
+## Quality-control standards
 
-- Never state that DNA proves a deficiency.
-- Never promise genetically guaranteed weight loss, performance or health outcomes.
-- Never infer current serum hormone, glucose, insulin, lipid, vitamin or mineral levels solely from genotype.
-- Never present the current nutrigenomic panel as a pharmacogenomic panel.
-- Never use CYP1A2, CYP2R1, CYP17A1, CYP19A1 or CYP1B1 as medication-response predictors merely because their names begin with CYP.
+- Describe genetic findings as one clinically useful layer within a complete professional assessment.
+- Connect weight, performance and wellness insights to modifiable factors and the personalized plan.
+- Integrate current laboratory values when evaluating hormone, glucose, insulin, lipid, vitamin or mineral status.
+- Use the dedicated validated PGx pathway for medication-response interpretation.
+- Assign medication-response relevance only where the validated PGx evidence supports it.
 
 ## Women's wellness
 
-- Hormone-related markers are additional pathway insights only.
-- Do not diagnose hormonal imbalance, PCOS, infertility or menopause.
-- Do not determine contraceptive/HRT response or need for hormone therapy.
-- Do not market the current program for pregnancy or nursing.
-- Do not claim fertility optimization.
+- Hormone-related markers add pathway intelligence to a broader clinical picture.
+- Interpret reproductive and hormonal concerns through appropriate history, symptoms, biomarkers and professional evaluation.
+- Coordinate contraceptive, HRT, pregnancy and nursing considerations through the appropriate clinical pathway.
+- Frame fertility-related conversations around individualized assessment and professional coordination.
 
 ## Longevity
 
-- Prefer healthy aging, healthspan, long-term wellness, metabolic resilience, preserving function, muscle/bone support and cardiometabolic wellness.
-- Do not use anti-aging genetics, reverse aging, live longer, longevity gene or biological-age test.
+- Lead with healthy aging, healthspan, long-term wellness, metabolic resilience, preservation of function, muscle and bone support, and cardiometabolic wellness.
+- Present longevity as a coordinated strategy built from multiple systems, modifiable factors and longitudinal follow-through.
 
 ## Sleep & recovery
 
-- Do not diagnose or treat insomnia, anxiety, depression, ADHD or psychiatric disease.
-- Injury-related markers describe associations, not predictions that injury will occur.
+- Integrate sleep and recovery findings with symptoms, routines, training load, medications and the appropriate clinical assessment.
+- Use injury-related associations to guide recovery priorities, technique, load management and professional follow-through.
 
 ## Digestive
 
-- HLA susceptibility is not a celiac diagnosis.
-- Do not recommend gluten elimination based solely on genetic results.
-- Do not claim evaluation of microbiome composition, IBD, Crohn's disease, ulcerative colitis, leaky gut or SIBO.
+- Interpret HLA susceptibility through the complete digestive history and appropriate clinical evaluation.
+- Make dietary decisions through the combined lens of findings, symptoms, tolerance and professional guidance.
+- Route microbiome and gastrointestinal disease concerns through the appropriate dedicated evaluation.
 
 ## Evidence hierarchy (internal only)
 
@@ -64,7 +62,7 @@
 - Level B — Fitness/exercise response marker with report recommendation.
 - Level C — Additional health/wellness association.
 - Level D — Hormone/methylation additional insight without direct personalized recommendation.
-- Do not display an evidence grade publicly unless a separate validated public system is intentionally designed.
+- Keep evidence grades within the professional interpretation system unless a validated public framework is intentionally designed.
 
 ## Public data safety
 

@@ -1051,7 +1051,7 @@
           <p class="mh-flagship-copy">The entry program within Cuadrado's Precision Wellness Intelligence ecosystem: nutrigenomics, professional interpretation and personalized performance translated into a clearer strategy.</p>
           <a href="/precision-wellness/" class="mh-route" style="margin-top:1.25rem;display:inline-flex">Explore the complete wellness ecosystem</a>
           <a href="/precision-performance/" class="btn-primary mh-flagship-cta">Explore Precision Performance™</a>
-          <p class="flagship-disclaimer">Educational and performance-focused information only. Does not diagnose, treat, cure, or prevent disease.</p>
+          <p class="flagship-disclaimer">PharmD-led interpretation connects genetics, nutrition, recovery, lifestyle and performance goals in one personalized clinical strategy.</p>
 
         </div>
         <div class="mh-dna" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><small class="mh-dna-label">Genomic signal · performance data</small></div>
@@ -1202,7 +1202,7 @@
         <div class="bio-chip">Performance</div>
       </div>
       <a href="/precision-performance/" class="flagship-btn">Enter Precision Performance™</a>
-      <p class="flagship-disclaimer">Educational and performance-focused information only. Precision Performance™ does not diagnose, treat, cure, or prevent disease and does not replace qualified medical care.</p>
+      <p class="flagship-disclaimer">Precision Performance™ combines professional interpretation, PharmD consultation and personalized performance planning within a coordinated clinical framework.</p>
     </div>
   </section>
 
@@ -2478,7 +2478,7 @@
             <div class="divider"></div>
             <h4>Institutional Risk Assessment Framework for Blockchain Adoption</h4>
             <p style="margin-bottom:1.5rem;">A structured multi-dimensional risk assessment tool covering governance, technology, regulatory, operational, and reputational risk vectors for institutional blockchain adoption programs.</p>
-            <a href="#contact" class="btn-secondary" onclick="showPage('contact')" style="font-size:0.7rem;">Request Access</a>
+            <a href="#contact" class="btn-secondary" onclick="requestResource('Institutional Risk Assessment Framework for Blockchain Adoption'); return false;" style="font-size:0.7rem;">Request Access</a>
           </div>
 
           <div class="lead-magnet" style="margin-bottom:1rem;">
@@ -2486,7 +2486,7 @@
             <div class="divider"></div>
             <h4>DeFi Protocol Due Diligence Checklist for Institutional Evaluators</h4>
             <p style="margin-bottom:1.5rem;">A 50-point due diligence checklist designed for institutional teams evaluating DeFi protocol participation, covering smart contract risk, governance, liquidity, and counterparty dimensions.</p>
-            <a href="#contact" class="btn-secondary" onclick="showPage('contact')" style="font-size:0.7rem;">Request Access</a>
+            <a href="#contact" class="btn-secondary" onclick="requestResource('DeFi Protocol Due Diligence Checklist for Institutional Evaluators'); return false;" style="font-size:0.7rem;">Request Access</a>
           </div>
 
           <div class="lead-magnet">
@@ -2494,7 +2494,7 @@
             <div class="divider"></div>
             <h4>Digital Transparency Infrastructure: A Primer for Government Decision-Makers</h4>
             <p style="margin-bottom:1.5rem;">An executive-level briefing document for municipal and federal officials exploring blockchain-enabled transparency and traceability infrastructure for public sector modernization programs.</p>
-            <a href="#contact" class="btn-secondary" onclick="showPage('contact')" style="font-size:0.7rem;">Request Access</a>
+            <a href="#contact" class="btn-secondary" onclick="requestResource('Digital Transparency Infrastructure: A Primer for Government Decision-Makers'); return false;" style="font-size:0.7rem;">Request Access</a>
           </div>
 
           <div style="margin-top:2rem; padding:1.5rem; border:1px solid var(--border-subtle);">
@@ -2533,7 +2533,7 @@
               <span style="color:var(--gold); font-size:0.8rem; flex-shrink:0; margin-top:2px;">▪</span>
               <div>
                 <p style="font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-bottom:0.2rem;">Business Email</p>
-                <p style="font-size:0.9rem; color:var(--white);"><a href="mailto:contact@cuadradodefi.com">contact@cuadradodefi.com</a></p>
+                <p style="font-size:0.9rem; color:var(--white);"><a href="mailto:info@cuadradodeficonsulting.com">info@cuadradodeficonsulting.com</a></p>
               </div>
             </div>
             <div style="display:flex; gap:1rem; align-items:flex-start;">
@@ -2572,8 +2572,8 @@
 
             <!-- Success message (hidden by default) -->
             <div id="form-success" style="display:none; background:rgba(201,168,76,0.1); border:1px solid var(--gold); padding:2rem; text-align:center; margin-bottom:1.5rem;">
-              <p style="color:var(--gold); font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:0.1em; margin-bottom:0.5rem;">EMAIL READY</p>
-              <p style="color:var(--gray-light); font-size:0.9rem;">Your email application opened with the inquiry ready to send. After you send it, we will respond within three business days.</p>
+              <p style="color:var(--gold); font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:0.1em; margin-bottom:0.5rem;">INQUIRY SENT</p>
+              <p style="color:var(--gray-light); font-size:0.9rem;">Your inquiry was delivered directly to the corporate inbox. We will respond within three business days.</p>
             </div>
 
             <!-- Error message (hidden by default) -->
@@ -2631,6 +2631,7 @@
                   <option>Risk Assessment &amp; Control Frameworks</option>
                   <option>Executive &amp; Technical Education Programs</option>
                   <option>General Inquiry / Proposal Request</option>
+                  <option>Resource Access Request</option>
                   <option>Media / Speaking / Academic</option>
                 </select>
               </div>
@@ -2645,7 +2646,7 @@
                   I confirm that this message contains no patient, health, genetic or other regulated information; does not establish an advisory or health-care relationship; and is limited to a general business inquiry.
                 </label>
               </div>
-              <button id="submit-btn" onclick="submitInquiry()" class="btn-primary" style="width:100%; text-align:center;">Submit Institutional Inquiry</button>
+              <button id="submit-btn" type="button" onclick="submitInquiry()" class="btn-primary" style="width:100%; text-align:center;">Submit Institutional Inquiry</button>
               <p style="font-size:0.75rem; color:var(--gray); margin-top:1rem; text-align:center;">We will respond to your inquiry within three business days. Fields marked with * are required.</p>
             </div>
           </div>
@@ -2664,7 +2665,7 @@
     <div class="container">
       <span class="label">Legal Information</span>
       <div class="divider"></div>
-      <h1>Terms, Privacy<br>&amp; <em>Disclosures</em></h1>
+      <h1>Privacy &amp;<br><em>Professional Standards</em></h1>
     </div>
   </section>
 
@@ -2673,17 +2674,10 @@
       <div class="grid-2" style="gap:5rem; align-items:start;">
         <div>
           <div class="legal-block">
-            <h3>Terms &amp; Conditions</h3>
-            <p>By accessing or using the website and services of Cuadrado DeFi Consulting LLC (the "Firm"), you agree to be bound by these Terms and Conditions. These terms govern your use of this website and any information, resources, or services provided herein.</p>
-            <p>The Firm provides strategic and educational advisory services. All content on this website is provided for informational purposes only and does not constitute professional, legal, financial, investment, or regulatory advice. The Firm makes no representations as to the accuracy, completeness, or timeliness of any information presented.</p>
-            <p>Engagement of advisory services is subject to a formal written service agreement. No advisory relationship is established by use of this website, submission of a contact form, or attendance at a consultation session alone.</p>
-            <p>All content, frameworks, and materials produced by the Firm are the intellectual property of Cuadrado DeFi Consulting LLC. Reproduction or distribution without written authorization is prohibited.</p>
-          </div>
-
-          <div class="legal-block">
             <h3>Privacy Policy</h3>
             <p>This public website is designed for general information and business coordination. It is not a patient portal and must not be used to submit patient records, genetic results, diagnoses, laboratory results, medications, medical-record numbers or other protected health information.</p>
-            <p><strong style="color:var(--white); font-size:0.85rem;">Information Collected:</strong> We receive information that a visitor voluntarily sends through their email application, including name, organization, role, business email, country and a general description of the business inquiry. Wellness scheduling is limited to minimum contact information and must not include health or genetic content.</p>
+            <p><strong style="color:var(--white); font-size:0.85rem;">Information Collected:</strong> We receive information that a visitor voluntarily submits, including name, organization, role, business email, telephone, country and a general description of the business inquiry. Wellness scheduling is limited to minimum contact information and must not include health or genetic content.</p>
+            <p><strong style="color:var(--white); font-size:0.85rem;">Form Delivery:</strong> Public business inquiries and scheduling requests are transmitted through FormSubmit, a third-party form-delivery provider, and forwarded to the corporate inbox at info@cuadradodeficonsulting.com. These public forms must never be used for PHI, genetic results, diagnoses, laboratory information or medication information.</p>
             <p><strong style="color:var(--white); font-size:0.85rem;">Use and Disclosure:</strong> Information is used to respond, coordinate and administer an authorized engagement. We do not sell personal or genetic information. Service providers receive information only as needed for an approved purpose and under applicable contractual protections, including a Business Associate Agreement when HIPAA applies.</p>
             <p><strong style="color:var(--white); font-size:0.85rem;">Sensitive Program Information:</strong> When an authorized service requires health or genetic information, separate instructions and an approved secure system will be provided. Sensitive information is not stored in this public website, GitHub repository or a public blockchain.</p>
             <p><strong style="color:var(--white); font-size:0.85rem;">Security and Retention:</strong> Records are subject to access, retention, backup, incident-response and secure-disposal controls appropriate to their classification and applicable legal obligations. Questions or privacy/security requests may be sent to info@cuadradodeficonsulting.com.</p>
@@ -2693,7 +2687,7 @@
 
         <div>
           <div class="legal-block">
-            <h3>General Disclaimer</h3>
+            <h3>Professional Disclosures</h3>
             <div style="padding:2rem; border:2px solid var(--border); background:rgba(201,168,76,0.03); margin-bottom:1.5rem;">
               <p style="font-size:0.87rem; color:var(--off-white); font-weight:400;">The following disclosures apply to all services, content, and communications provided by Cuadrado DeFi Consulting LLC.</p>
             </div>
@@ -2710,7 +2704,7 @@
             <p style="margin-top:1rem;"><strong style="color:var(--gold); font-size:0.82rem; letter-spacing:0.05em;">REGULATORY STATUS</strong></p>
             <p>Cuadrado DeFi Consulting LLC is a strategic and educational advisory firm registered in Puerto Rico. It is not a registered investment advisor, broker-dealer, financial institution, or law firm. It is not regulated by the SEC, FINRA, or any financial regulatory authority in connection with the services described herein.</p>
 
-            <p style="margin-top:1.5rem; font-size:0.78rem; color:var(--gray); font-style:italic;">Last Updated: August 15, 2026. These legal notices are subject to revision. Continued use of this website following any amendment constitutes acceptance of the revised terms.</p>
+            <p style="margin-top:1.5rem; font-size:0.78rem; color:var(--gray); font-style:italic;">Last Updated: August 15, 2026. Privacy and professional disclosures are reviewed periodically to reflect current services and standards.</p>
           </div>
         </div>
       </div>
@@ -2768,11 +2762,10 @@
     <div class="gold-line" style="margin-bottom:2rem;"></div>
 
     <div class="footer-bottom">
-      <p>© 2026 Cuadrado DeFi Consulting LLC. All rights reserved. No financial advice is provided. All advisory is educational and strategic in nature.</p>
+      <p>© 2026 Cuadrado DeFi Consulting LLC. All rights reserved. Advisory and clinical-program services are delivered within their defined professional scope.</p>
       <div class="footer-legal">
-        <a href="#legal" onclick="showPage('legal'); return false;">Terms &amp; Conditions</a>
         <a href="#legal" onclick="showPage('legal'); return false;">Privacy Policy</a>
-        <a href="#legal" onclick="showPage('legal'); return false;">Disclaimer</a>
+        <a href="#legal" onclick="showPage('legal'); return false;">Professional Disclosures</a>
       </div>
     </div>
   </div>
@@ -2782,6 +2775,7 @@
 
 
 </x-dc>
+<script src="assets/contact-delivery.js"></script>
 <script>
 // Load showPage early so nav buttons work immediately
 function showPage(pageId) {
@@ -2869,7 +2863,7 @@ const pageMeta = {
   insights:    { title: 'Insights & Resources | Cuadrado DeFi Consulting LLC', desc: 'Institutional perspectives on blockchain governance, DeFi infrastructure, tokenization, and digital transformation for regulated environments.' },
   contact:     { title: 'Contact | Cuadrado DeFi Consulting LLC', desc: 'Submit an institutional inquiry to Cuadrado DeFi Consulting LLC. We respond to all inquiries within three business days.' },
   schedule:    { title: 'Schedule a Consultation | Cuadrado DeFi Consulting LLC', desc: 'Book a 30-minute strategic advisory session with Dr. Kevin M. Rivera Cuadrado, Founder of Cuadrado DeFi Consulting LLC.' },
-  legal:       { title: 'Legal & Disclosures | Cuadrado DeFi Consulting LLC', desc: 'Terms of Service, Privacy Policy, and Regulatory Disclosures for Cuadrado DeFi Consulting LLC.' }
+  legal:       { title: 'Privacy & Professional Standards | Cuadrado DeFi Consulting LLC', desc: 'Privacy, data protection, and professional disclosures for Cuadrado DeFi Consulting LLC.' }
 };
 
 window.addEventListener('popstate', () => {
@@ -2890,7 +2884,16 @@ function showTab(tabId, trigger) {
   if (trigger) trigger.classList.add('active');
 }
 
-function submitInquiry() {
+function requestResource(resourceName) {
+  showPage('contact');
+  const inquiry = document.getElementById('field-inquiry');
+  const description = document.getElementById('field-description');
+  if (inquiry) inquiry.value = 'Resource Access Request';
+  if (description) description.value = 'Please send access information for: ' + resourceName;
+  window.setTimeout(() => document.getElementById('field-firstname')?.focus(), 80);
+}
+
+async function submitInquiry() {
   const clean = (value, max) => String(value || '').replace(/[<>\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
   const firstName = clean(document.getElementById('field-firstname').value, 80);
   const lastName  = clean(document.getElementById('field-lastname').value, 80);
@@ -2917,7 +2920,7 @@ function submitInquiry() {
   }
 
   const btn = document.getElementById('submit-btn');
-  btn.textContent = 'Opening email...';
+  btn.textContent = 'Sending securely...';
   btn.disabled = true;
   btn.style.opacity = '0.6';
 
@@ -2937,13 +2940,35 @@ function submitInquiry() {
     '',
     'I confirm this message contains no patient, health, genetic or other regulated information.'
   ].join('\n');
-  const href = 'mailto:info@cuadradodeficonsulting.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const delivery = window.CuadradoForms;
+  const href = delivery
+    ? delivery.mailto(subject, body)
+    : 'mailto:info@cuadradodeficonsulting.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
-  document.getElementById('form-success').style.display = 'block';
-  document.getElementById('form-error').style.display = 'none';
-  document.getElementById('inquiry-form').style.display = 'none';
-  try { window.location.href = href; } catch (err) {
+  try {
+    if (!delivery) throw new Error('Delivery service unavailable.');
+    await delivery.submit({
+      name: firstName + ' ' + lastName,
+      email,
+      _replyto: email,
+      organization: org,
+      role: title,
+      country,
+      inquiry_type: inquiry,
+      business_objective: desc,
+      submission_channel: 'Corporate website — Institutional Contact Form',
+      privacy_confirmation: 'No patient, health, genetic or other regulated information.'
+    }, { subject });
+
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('form-error').style.display = 'none';
+    document.getElementById('inquiry-form').style.display = 'none';
+  } catch (err) {
     document.getElementById('form-error').style.display = 'block';
+    btn.textContent = 'Submit Institutional Inquiry';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    try { window.location.href = href; } catch (fallbackError) {}
   }
 }
 </script>

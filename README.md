@@ -6,9 +6,16 @@ Sitio web estático oficial, listo para GitHub Pages.
 
 - `/` — página corporativa principal.
 - `/precision-performance/` — Precision Performance.
-- `/precision-performance/terms.html` — términos y condiciones.
 - `/precision-wellness/` — plataforma Precision Wellness Intelligence y sus programas especializados.
-- `/precision-wellness/program/?id=woman` — plantilla reutilizable para los programas especializados.
+- `/precision-wellness/programs/precision-performance/` — Explore Insights de Precision Performance.
+- `/precision-wellness/programs/precision-woman/` — Explore Insights de Precision Woman.
+- `/precision-wellness/programs/precision-longevity/` — Explore Insights de Precision Longevity.
+- `/precision-wellness/programs/precision-metabolic/` — Explore Insights de Precision Metabolic.
+- `/precision-wellness/programs/precision-nutrients/` — Explore Insights de Precision Nutrients.
+- `/precision-wellness/programs/precision-sleep-recovery/` — Explore Insights de Precision Sleep & Recovery.
+- `/precision-wellness/programs/precision-cardiometabolic/` — Explore Insights de Precision Cardiometabolic.
+- `/precision-wellness/programs/precision-digestive/` — Explore Insights de Precision Digestive.
+- `/precision-wellness/programs/precision-pharmacogenomics/` — ruta medication-specific de Precision Pharmacogenomics.
 - `/precision-wellness/pharmaceutical-services/` — servicios y consulta farmacéutica profesional.
 - `/precision-wellness/science/` — explorador educativo de los 77 marcadores autorizados.
 
@@ -26,10 +33,11 @@ Antes de publicar, ejecuta:
 
 ```bash
 python3 scripts/validate_site.py
+python3 scripts/validate_insights.py
 python3 scripts/security_audit.py
 ```
 
-La arquitectura científica se controla desde `precision-wellness/data/platform-data.js`. Después de modificar el registro o los programas, regenera la documentación:
+El registro maestro y los subconjuntos científicos se controlan desde `precision-wellness/data/platform-data.js`. El contenido compartido de Explore Insights se encuentra en `precision-wellness/assets/program-data.js`, y todas las rutas utilizan un solo renderer y stylesheet. Después de modificar el registro o los programas, regenera la documentación:
 
 ```bash
 python3 scripts/generate_science_docs.py
@@ -63,9 +71,13 @@ GitHub Actions ejecuta:
 
 Antes de activar ePHI, completa todos los elementos **GATE** en `security/IMPLEMENTATION_CHECKLIST.md`.
 
+## Entrega de formularios
+
+Las consultas institucionales, solicitudes de recursos y solicitudes de evaluación utilizan FormSubmit para reenviar información de contacto y coordinación a `info@cuadradodeficonsulting.com`. La primera solicitud genera un correo de activación que debe confirmarse una sola vez desde el buzón corporativo. Si el servicio no confirma la entrega, el sitio ofrece un mensaje de correo prellenado como respaldo. Estos formularios públicos no aceptan PHI, resultados genéticos, diagnósticos, laboratorios ni información de medicamentos.
+
 ## Archivos editables
 
-Los archivos con extensión `.dc.html` y los scripts de importación/exportación son fuentes de edición. Las páginas que se publican son `index.html`, `precision-wellness/index.html`, `precision-performance/index.html`, `precision-performance/terms.html` y sus respectivos recursos.
+Los archivos con extensión `.dc.html` y los scripts de importación/exportación son fuentes de edición. Las páginas publicadas incluyen `index.html`, `precision-wellness/index.html`, las nueve rutas bajo `precision-wellness/programs/`, `precision-performance/index.html` y sus respectivos recursos.
 
 Para regenerar el archivo autocontenido de Precision Wellness para Claude Design:
 

@@ -134,6 +134,34 @@ def main() -> int:
         if not (ROOT / filename).is_file():
             errors.append(f"Falta el documento científico requerido: {filename}")
 
+    delivery_path = ROOT / "assets" / "contact-delivery.js"
+    delivery_source = delivery_path.read_text(encoding="utf-8") if delivery_path.is_file() else ""
+    root_source = (ROOT / "index.html").read_text(encoding="utf-8")
+    performance_source = (ROOT / "precision-performance" / "index.html").read_text(encoding="utf-8")
+    performance_js = (ROOT / "precision-performance" / "assets" / "app.js").read_text(encoding="utf-8")
+    ecosystem_js = (ROOT / "precision-wellness" / "assets" / "ecosystem.js").read_text(encoding="utf-8")
+    detail_js = (ROOT / "precision-wellness" / "assets" / "program-detail.js").read_text(encoding="utf-8")
+    headers_source = (ROOT / "_headers").read_text(encoding="utf-8")
+    inbox = "info@cuadradodeficonsulting.com"
+    if not delivery_source:
+        errors.append("Falta el módulo compartido de entrega de formularios.")
+    elif "https://formsubmit.co/ajax/" not in delivery_source or inbox not in delivery_source:
+        errors.append("El módulo de formularios debe entregar únicamente al correo corporativo configurado.")
+    if 'src="assets/contact-delivery.js"' not in root_source:
+        errors.append("El formulario institucional no carga el módulo de entrega corporativa.")
+    if 'src="../assets/contact-delivery.js"' not in performance_source:
+        errors.append("Precision Performance no carga el módulo de entrega corporativa.")
+    if "delivery.submit" not in root_source or "delivery.submit" not in performance_js:
+        errors.append("Todos los formularios públicos deben intentar entrega directa al correo corporativo.")
+    if "https://formsubmit.co" not in root_source or "https://formsubmit.co" not in performance_source:
+        errors.append("La CSP de los formularios debe autorizar el procesador de entrega configurado.")
+    if "https://formsubmit.co" not in headers_source:
+        errors.append("Las cabeceras de producción deben autorizar el procesador de formularios configurado.")
+    if "contact@cuadradodefi.com" in deployed_sources:
+        errors.append("Se detectó una dirección de contacto anterior; todo debe usar el buzón corporativo.")
+    if "mailto:info@cuadradodeficonsulting.com?subject=Precision%20Pharmacogenomics" in detail_js + ecosystem_js:
+        errors.append("Pharmacogenomics debe utilizar el formulario central, no un mailto aislado.")
+
     if errors:
         print("Validación fallida:")
         for error in errors:
@@ -142,7 +170,7 @@ def main() -> int:
 
     print(
         f"Sitio válido: {len(PAGES)} páginas y {len(registry_snps)} marcadores autorizados; "
-        "enlaces, recursos, IDs y controles científicos verificados."
+        "enlaces, recursos, formularios, IDs y controles científicos verificados."
     )
     return 0
 

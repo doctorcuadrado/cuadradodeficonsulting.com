@@ -140,7 +140,6 @@ def main(source=DEFAULT_INPUT):
         "precio": "$1,795",
         "formulario": 'id="solicitar"',
         "correo": "info@cuadradodeficonsulting.com",
-        "términos": 'href="terms.html"',
         "programa": 'id="programa"',
         "consulta inicial": "Consulta inicial · $150",
     }

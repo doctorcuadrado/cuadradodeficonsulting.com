@@ -212,11 +212,12 @@ class Component extends DCLogic {
   }
 
   _initEvalModal(root) {
-    const EVAL_INBOX = 'info@cuadradodeficonsulting.com';
+    const EVAL_INBOX = window.CuadradoForms?.inbox || 'info@cuadradodeficonsulting.com';
     const PROGRAM_LABELS = {
       performance: 'Precision Performance™', woman: 'Precision Woman™', longevity: 'Precision Longevity™',
       metabolic: 'Precision Metabolic™', nutrients: 'Precision Nutrients™', 'sleep-recovery': 'Precision Sleep & Recovery™',
-      cardiometabolic: 'Precision Cardiometabolic™', digestive: 'Precision Digestive™'
+      cardiometabolic: 'Precision Cardiometabolic™', digestive: 'Precision Digestive™',
+      pharmacogenomics: 'Precision Pharmacogenomics™', 'pharmaceutical-services': 'Pharmaceutical Services'
     };
     const requestedProgram = PROGRAM_LABELS[new URLSearchParams(window.location.search).get('program')] || 'Precision Performance™';
 
@@ -286,7 +287,7 @@ class Component extends DCLogic {
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     root.querySelector('[data-eval-done]').addEventListener('click', closeModal);
 
-    step1.addEventListener('submit', (e) => {
+    step1.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const clean = (v, max) => String(v == null ? '' : v)
@@ -334,8 +335,8 @@ class Component extends DCLogic {
       if (formData.gimnasio) addSummaryLine(formData.gimnasio);
 
       const esConsulta = selectedType === 'consulta';
-      if (doneMessage) doneMessage.textContent = 'Tu aplicación de correo se abrirá con una solicitud de coordinación. Envíala y el equipo se pondrá en contacto contigo.';
-      if (emailFallback) emailFallback.style.display = 'block';
+      if (doneMessage) doneMessage.textContent = 'Enviando tu solicitud directamente al correo corporativo…';
+      if (emailFallback) emailFallback.style.display = 'none';
 
       const esEntrenador = selectedType === 'entrenador';
       const subject = (esConsulta
@@ -360,12 +361,46 @@ class Component extends DCLogic {
       );
 
       this._evalBody = lines.join('\n');
-      const mailtoHref = 'mailto:' + EVAL_INBOX +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(this._evalBody);
+      const delivery = window.CuadradoForms;
+      const mailtoHref = delivery
+        ? delivery.mailto(subject, this._evalBody)
+        : 'mailto:' + EVAL_INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(this._evalBody);
 
       if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
-      try { window.location.href = mailtoHref; } catch (err) {}
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '.6';
+        submitBtn.textContent = 'Enviando…';
+      }
+
+      try {
+        if (!delivery) throw new Error('Delivery service unavailable.');
+        await delivery.submit({
+          name: formData.nombre,
+          email: formData.email,
+          _replyto: formData.email,
+          phone_whatsapp: formData.telefono,
+          request_type: esConsulta ? 'Initial consultation · $150' : esEntrenador ? 'Trainer referral' : 'Program evaluation',
+          program: formData.programa,
+          referral_code: formData.cliente_referido,
+          gym_or_trainer: formData.gimnasio,
+          message: this._evalBody,
+          submission_channel: 'Precision Performance evaluation form',
+          privacy_confirmation: 'Scheduling only; no genetic, diagnostic, laboratory or medication information.'
+        }, { subject });
+        if (doneMessage) doneMessage.textContent = 'Tu solicitud fue enviada directamente al correo corporativo. El equipo se pondrá en contacto contigo.';
+        if (emailFallback) emailFallback.style.display = 'none';
+      } catch (err) {
+        if (doneMessage) doneMessage.textContent = 'No pudimos confirmar la entrega automática. Abrimos tu correo con la solicitud preparada como respaldo.';
+        if (emailFallback) emailFallback.style.display = 'block';
+        try { window.location.href = mailtoHref; } catch (fallbackError) {}
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          applyType(selectedType);
+        }
+      }
 
       showStep(2);
     });

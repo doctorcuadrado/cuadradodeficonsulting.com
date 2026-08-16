@@ -17,7 +17,9 @@ DEPLOYED_HTML = tuple(
     path for path in ROOT.rglob("*.html")
     if not path.name.endswith(".dc.html") and ".git" not in path.parts
 )
+PROGRAM_SURFACES = tuple((ROOT / "precision-wellness" / "programs").rglob("*.html"))
 WELLNESS_SURFACES = (
+    ROOT / "assets" / "contact-delivery.js",
     ROOT / "precision-performance" / "index.html",
     ROOT / "precision-performance" / "assets" / "app.js",
     ROOT / "precision-wellness" / "index.html",
@@ -25,7 +27,9 @@ WELLNESS_SURFACES = (
     ROOT / "precision-wellness" / "science" / "index.html",
     ROOT / "precision-wellness" / "pharmaceutical-services" / "index.html",
     ROOT / "precision-wellness" / "assets" / "ecosystem.js",
-)
+    ROOT / "precision-wellness" / "assets" / "program-data.js",
+    ROOT / "precision-wellness" / "assets" / "program-detail.js",
+) + PROGRAM_SURFACES
 PUBLIC_CODE = DEPLOYED_HTML + tuple(
     path for path in ROOT.rglob("*.js")
     if ".git" not in path.parts and not path.name.endswith(".dc.js")
@@ -97,6 +101,14 @@ def main() -> int:
     if "<textarea" in root_html and "No PHI/ePHI" not in root_html:
         errors.append("Todo texto libre del sitio corporativo debe mostrar el aviso No PHI/ePHI.")
 
+    form_delivery = source(ROOT / "assets" / "contact-delivery.js")
+    if "https://formsubmit.co/ajax/" not in form_delivery:
+        errors.append("Falta el endpoint aprobado para entrega de formularios públicos.")
+    if "info@cuadradodeficonsulting.com" not in form_delivery:
+        errors.append("El endpoint de formularios debe usar el buzón corporativo aprobado.")
+    if re.search(r"patient|diagnos|genetic|laborator|medication|sample[_ -]?id", form_delivery, re.I):
+        errors.append("El módulo de entrega pública no debe definir campos clínicos o genéticos.")
+
     deployed_text = "\n".join(source(path) for path in PUBLIC_CODE)
     if re.search(r"formspree\.io", deployed_text, re.I):
         errors.append("El código desplegado no debe enviar datos a Formspree.")
@@ -106,16 +118,6 @@ def main() -> int:
     for label, pattern in SECRET_PATTERNS:
         if re.search(pattern, deployed_text):
             errors.append(f"Posible secreto público detectado ({label}).")
-
-    terms = source(ROOT / "precision-performance" / "terms.html")
-    placeholder_patterns = (
-        r"\[effective date\]", r"\[fecha de vigencia\]", r"\[business address\]",
-        r"\[direcci[oó]n comercial\]", r"\[retention period\]", r"\[privacy contact email\]",
-        r"\[billing contact email\]", r"\[general contact email\]",
-    )
-    for pattern in placeholder_patterns:
-        if re.search(pattern, terms, re.I):
-            errors.append(f"Placeholder legal sin resolver en términos: {pattern}")
 
     headers = source(ROOT / "_headers")
     for directive in (
@@ -139,8 +141,8 @@ def main() -> int:
         return 1
 
     print(
-        f"Frontera pública válida: {len(DEPLOYED_HTML)} páginas sin endpoints de intake, "
-        "trackers, cargas de archivos ni almacenamiento ePHI en superficies de bienestar."
+        f"Frontera pública válida: {len(DEPLOYED_HTML)} páginas con entrega de coordinación limitada, "
+        "sin trackers, cargas de archivos ni almacenamiento ePHI en superficies de bienestar."
     )
     return 0
 

@@ -57,4 +57,3 @@ def convert(html_name, js_name, output_name):
 
 
 convert("index.html", "app.js", "Precision Performance - ACTUAL.dc.html")
-convert("terms.html", "app-terms.js", "Terms - ACTUAL.dc.html")
