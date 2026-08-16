@@ -153,6 +153,39 @@ def main() -> int:
         errors.append("Precision Performance no carga el módulo de entrega corporativa.")
     if "delivery.submit" not in root_source or "delivery.submit" not in performance_js:
         errors.append("Todos los formularios públicos deben intentar entrega directa al correo corporativo.")
+    forbidden_performance_fallbacks = (
+        "mailtoHref",
+        "window.location.href = mailto",
+        "delivery.mailto(",
+        "data-eval-mailto",
+        "data-eval-email-fallback",
+    )
+    for token in forbidden_performance_fallbacks:
+        if token in performance_source + performance_js:
+            errors.append(f"Precision Performance no debe usar fallback de correo: {token}")
+    required_performance_form_tokens = (
+        "Nueva solicitud — Consulta inicial · $150 — ",
+        "Nueva solicitud recibida desde Precision Performance™",
+        "Tipo: Consulta inicial",
+        "Precio: $150",
+        "Fecha: ",
+        "Hora: ",
+        "Origen: Precision Performance™",
+        "https://cuadradodeficonsulting.com/precision-performance/",
+        "Enviando solicitud…",
+        "No pudimos enviar tu solicitud en este momento. Inténtalo nuevamente.",
+        "Hemos recibido tu solicitud.",
+        "Nuestro equipo estará en contacto contigo próximamente.",
+        'name="website"',
+    )
+    combined_performance_form = performance_source + performance_js
+    for token in required_performance_form_tokens:
+        if token not in combined_performance_form:
+            errors.append(f"Falta un requisito del formulario de consulta inicial: {token}")
+    submit_position = performance_js.find("await delivery.submit")
+    success_position = performance_js.find("showStep(2)", submit_position)
+    if submit_position < 0 or success_position < submit_position:
+        errors.append("El estado de éxito de Precision Performance debe ocurrir después de confirmar el POST.")
     if "https://formsubmit.co" not in root_source or "https://formsubmit.co" not in performance_source:
         errors.append("La CSP de los formularios debe autorizar el procesador de entrega configurado.")
     if "https://formsubmit.co" not in headers_source:

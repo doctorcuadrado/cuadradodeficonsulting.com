@@ -212,7 +212,6 @@ class Component extends DCLogic {
   }
 
   _initEvalModal(root) {
-    const EVAL_INBOX = window.CuadradoForms?.inbox || 'info@cuadradodeficonsulting.com';
     const PROGRAM_LABELS = {
       performance: 'Precision Performance™', woman: 'Precision Woman™', longevity: 'Precision Longevity™',
       metabolic: 'Precision Metabolic™', nutrients: 'Precision Nutrients™', 'sleep-recovery': 'Precision Sleep & Recovery™',
@@ -226,19 +225,22 @@ class Component extends DCLogic {
     const card = root.querySelector('[data-eval-card]');
     const step1 = root.querySelector('[data-eval-step="1"]');
     const stepDone = root.querySelector('[data-eval-step="done"]');
-    const mailtoLink = root.querySelector('[data-eval-mailto]');
-    const copyBtn = root.querySelector('[data-eval-copy]');
     const submitBtn = root.querySelector('[data-eval-submit]');
-    const doneMessage = root.querySelector('[data-eval-done-message]');
-    const emailFallback = root.querySelector('[data-eval-email-fallback]');
+    const errorMessage = root.querySelector('[data-eval-error]');
     const stepLabel = root.querySelector('[data-eval-step-label]');
     const title = root.querySelector('[data-eval-title]');
-    const summary = root.querySelector('[data-eval-summary]');
     const trainerField = root.querySelector('[data-eval-trainer-field]');
     const typeBtns = root.querySelectorAll('[data-eval-type]');
 
-    let formData = {};
     let selectedType = 'cliente';
+    let submitting = false;
+
+    const setError = (message) => {
+      if (!errorMessage) return;
+      errorMessage.textContent = message || '';
+      errorMessage.hidden = !message;
+      if (message) errorMessage.focus({ preventScroll: true });
+    };
 
     const applyType = (type) => {
       selectedType = type;
@@ -251,10 +253,22 @@ class Component extends DCLogic {
       });
       trainerField.style.display = type === 'entrenador' ? 'flex' : 'none';
       title.textContent = type === 'entrenador' ? 'Referir a un cliente' : type === 'consulta' ? 'Consulta inicial · $150' : 'Solicitar evaluación · ' + requestedProgram;
-      if (submitBtn) submitBtn.textContent = type === 'consulta' ? 'Enviar solicitud de consulta' : 'Enviar solicitud';
+      if (submitBtn && !submitting) submitBtn.textContent = type === 'consulta' ? 'Enviar solicitud de consulta' : 'Enviar solicitud';
     };
     typeBtns.forEach(b => b.addEventListener('click', () => applyType(b.getAttribute('data-eval-type'))));
     applyType('cliente');
+
+    const setSubmitting = (active) => {
+      submitting = active;
+      if (submitBtn) {
+        submitBtn.disabled = active;
+        submitBtn.style.opacity = active ? '.6' : '1';
+        submitBtn.textContent = active
+          ? 'Enviando solicitud…'
+          : selectedType === 'consulta' ? 'Enviar solicitud de consulta' : 'Enviar solicitud';
+      }
+      typeBtns.forEach(button => { button.disabled = active; });
+    };
 
     const showStep = (n) => {
       if (step1) step1.style.display = n === 1 ? 'flex' : 'none';
@@ -264,12 +278,14 @@ class Component extends DCLogic {
     };
 
     const openModal = (type) => {
+      step1.reset();
+      setError('');
+      setSubmitting(false);
       applyType(type || 'cliente');
-      if (doneMessage) doneMessage.textContent = 'El equipo se pondrá en contacto contigo.';
-      if (emailFallback) emailFallback.style.display = 'block';
       showStep(1);
       overlay.style.display = 'flex';
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => step1.querySelector('[name="nombre"]')?.focus());
     };
     const closeModal = () => {
       overlay.style.display = 'none';
@@ -289,9 +305,11 @@ class Component extends DCLogic {
 
     step1.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitting) return;
+      setError('');
 
       const clean = (v, max) => String(v == null ? '' : v)
-        .replace(/[<>]/g, '')
+        .replace(/[<>\u0000-\u001f\u007f]/g, '')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, max);
@@ -299,16 +317,19 @@ class Component extends DCLogic {
       const phoneRe = /^[+()\d\s.-]{7,24}$/;
 
       const raw = Object.fromEntries(new FormData(step1).entries());
-      if (String(raw.website || '').trim()) return;
+      if (String(raw.website || '').trim()) {
+        setError('No pudimos enviar tu solicitud en este momento. Inténtalo nuevamente.');
+        return;
+      }
       const nombre = clean(raw.nombre, 80);
       const email = clean(raw.email, 120).toLowerCase();
       const telefono = clean(raw.telefono, 24);
       if (!nombre || !emailRe.test(email) || !phoneRe.test(telefono)) {
-        alert('Revisa tu nombre, email y teléfono: alguno no tiene un formato válido.');
+        setError('Revisa tu nombre, email y teléfono: alguno no tiene un formato válido.');
         return;
       }
 
-      formData = {
+      const formData = {
         tipo: selectedType,
         nombre,
         email,
@@ -318,60 +339,51 @@ class Component extends DCLogic {
         gimnasio: clean(raw.gimnasio, 80),
       };
 
-      summary.replaceChildren();
-      const summaryName = document.createElement('strong');
-      summaryName.style.color = '#f4f0e8';
-      summaryName.textContent = formData.nombre || '';
-      summary.appendChild(summaryName);
-      const addSummaryLine = (value) => {
-        summary.appendChild(document.createElement('br'));
-        summary.appendChild(document.createTextNode(value));
-      };
-      addSummaryLine((formData.email || '') + ' · ' + (formData.telefono || ''));
-      if (selectedType === 'cliente') addSummaryLine('Programa de interés: ' + formData.programa);
-      if (selectedType === 'entrenador' && formData.cliente_referido) {
-        addSummaryLine('Código de referencia: ' + formData.cliente_referido);
-      }
-      if (formData.gimnasio) addSummaryLine(formData.gimnasio);
-
       const esConsulta = selectedType === 'consulta';
-      if (doneMessage) doneMessage.textContent = 'Enviando tu solicitud directamente al correo corporativo…';
-      if (emailFallback) emailFallback.style.display = 'none';
-
       const esEntrenador = selectedType === 'entrenador';
+      const requestedAt = new Date();
+      const requestDate = requestedAt.toLocaleDateString('es-PR', {
+        timeZone: 'America/Puerto_Rico', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      const requestTime = requestedAt.toLocaleTimeString('es-PR', {
+        timeZone: 'America/Puerto_Rico', hour: '2-digit', minute: '2-digit', hour12: true
+      });
       const subject = (esConsulta
-        ? 'Solicitud de consulta inicial · $150 — '
+        ? 'Nueva solicitud — Consulta inicial · $150 — '
         : esEntrenador
           ? 'Referido de entrenador — '
           : 'Solicitud de evaluación · ' + formData.programa + ' — ') + formData.nombre;
-      const lines = [
-        esConsulta ? 'Tipo: consulta inicial · $150' : esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
+      const delivery = window.CuadradoForms;
+      const body = esConsulta ? [
+        'Nueva solicitud recibida desde Precision Performance™',
+        '',
+        'Tipo: Consulta inicial',
+        'Precio: $150',
+        '',
         'Nombre: ' + formData.nombre,
         'Email: ' + formData.email,
         'Teléfono / WhatsApp: ' + formData.telefono,
-      ];
-      if (!esEntrenador && !esConsulta) lines.push('Programa de interés: ' + formData.programa);
-      if (esEntrenador && formData.cliente_referido) lines.push('Código de referencia: ' + formData.cliente_referido);
-      if (formData.gimnasio) lines.push('Gimnasio / entrenador: ' + formData.gimnasio);
-      lines.push(
+        'Gimnasio / entrenador: ' + (formData.gimnasio || 'No indicado'),
         '',
-        'Este mensaje es únicamente para coordinación. No contiene información genética, diagnósticos, laboratorios ni medicamentos.',
-        'Enviado desde la página de Precision Performance™',
-        new Date().toLocaleString('es-PR')
-      );
+        'Fecha: ' + requestDate,
+        'Hora: ' + requestTime,
+        '',
+        'Origen: Precision Performance™'
+      ].join('\n') : [
+        esEntrenador ? 'Tipo: entrenador refiriendo un cliente' : 'Tipo: atleta / cliente',
+        'Nombre: ' + formData.nombre,
+        'Email: ' + formData.email,
+        'Teléfono / WhatsApp: ' + formData.telefono,
+        !esEntrenador ? 'Programa de interés: ' + formData.programa : '',
+        esEntrenador && formData.cliente_referido ? 'Código de referencia: ' + formData.cliente_referido : '',
+        formData.gimnasio ? 'Gimnasio / entrenador: ' + formData.gimnasio : '',
+        '',
+        'Fecha: ' + requestDate,
+        'Hora: ' + requestTime,
+        'Origen: Precision Performance™'
+      ].filter(Boolean).join('\n');
 
-      this._evalBody = lines.join('\n');
-      const delivery = window.CuadradoForms;
-      const mailtoHref = delivery
-        ? delivery.mailto(subject, this._evalBody)
-        : 'mailto:' + EVAL_INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(this._evalBody);
-
-      if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '.6';
-        submitBtn.textContent = 'Enviando…';
-      }
+      setSubmitting(true);
 
       try {
         if (!delivery) throw new Error('Delivery service unavailable.');
@@ -380,63 +392,30 @@ class Component extends DCLogic {
           email: formData.email,
           _replyto: formData.email,
           phone_whatsapp: formData.telefono,
-          request_type: esConsulta ? 'Initial consultation · $150' : esEntrenador ? 'Trainer referral' : 'Program evaluation',
+          request_type: esConsulta ? 'Consulta inicial' : esEntrenador ? 'Trainer referral' : 'Program evaluation',
+          price: esConsulta ? '$150' : 'Not applicable',
           program: formData.programa,
           referral_code: formData.cliente_referido,
-          gym_or_trainer: formData.gimnasio,
-          message: this._evalBody,
-          submission_channel: 'Precision Performance evaluation form',
-          privacy_confirmation: 'Scheduling only; no genetic, diagnostic, laboratory or medication information.'
-        }, { subject });
-        if (doneMessage) doneMessage.textContent = 'Tu solicitud fue enviada directamente al correo corporativo. El equipo se pondrá en contacto contigo.';
-        if (emailFallback) emailFallback.style.display = 'none';
+          gym_or_trainer: formData.gimnasio || 'No indicado',
+          request_date: requestDate,
+          request_time: requestTime,
+          submitted_at_iso: requestedAt.toISOString(),
+          origin: 'Precision Performance™',
+          message: body,
+          privacy_scope: 'Coordinación administrativa inicial; sin información genética, diagnósticos, medicamentos, laboratorios ni información clínica sensible.'
+        }, {
+          subject,
+          url: 'https://cuadradodeficonsulting.com/precision-performance/'
+        });
+        step1.reset();
+        showStep(2);
+        requestAnimationFrame(() => root.querySelector('[data-eval-done]')?.focus());
       } catch (err) {
-        if (doneMessage) doneMessage.textContent = 'No pudimos confirmar la entrega automática. Abrimos tu correo con la solicitud preparada como respaldo.';
-        if (emailFallback) emailFallback.style.display = 'block';
-        try { window.location.href = mailtoHref; } catch (fallbackError) {}
+        setError('No pudimos enviar tu solicitud en este momento. Inténtalo nuevamente.');
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-          applyType(selectedType);
-        }
+        setSubmitting(false);
       }
-
-      showStep(2);
     });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        const text = EVAL_INBOX + '\n\n' + (this._evalBody || '');
-        const original = copyBtn.textContent;
-        const flash = (msg) => {
-          copyBtn.textContent = msg;
-          setTimeout(() => { copyBtn.textContent = original; }, 2400);
-        };
-        const done = () => flash('Copiado ✓');
-        const fail = () => {
-          flash('No se pudo copiar');
-          window.prompt('Copia estos datos y envíalos a ' + EVAL_INBOX, text);
-        };
-        const legacyCopy = () => {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          let ok = false;
-          try { ok = document.execCommand('copy'); } catch (err) {}
-          document.body.removeChild(ta);
-          if (ok) { done(); } else { fail(); }
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(legacyCopy);
-        } else {
-          legacyCopy();
-        }
-      });
-    }
   }
 
   _runPulse(canvas, reduce) {

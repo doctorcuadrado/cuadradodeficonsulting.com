@@ -178,6 +178,8 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
 .pp-faq-panel [data-faq-a] p,.pp-faq-panel [data-faq-a] li{font-size:13.5px!important}
 .pp-faq-dock-close{position:absolute;top:19px;right:19px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.03);color:var(--brand-muted);font:500 15px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:color var(--brand-motion-fast) ease,border-color var(--brand-motion-fast) ease,background var(--brand-motion-fast) ease}
 .pp-faq-dock-close:hover{color:var(--brand-ivory);border-color:rgba(199,166,90,.48);background:rgba(199,166,90,.07)}
+.pp-eval-contact-row{display:flex;gap:12px}
+.pp-eval-contact-row>label{min-width:0}
 
 /* ---- responsive: every grid in the source is a fixed-column inline style ---- */
 @media (max-width:1024px){
@@ -228,6 +230,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
   .pp-pad{padding:28px 20px!important}
   [data-eval-card]{padding:36px 22px 30px!important}
   [data-eval-overlay]{padding:20px 12px!important}
+  .pp-eval-contact-row{display:grid;grid-template-columns:1fr;gap:16px}
   #faq.pp-faq-dock{right:14px;bottom:14px;padding:0!important}
   .pp-faq-panel{width:calc(100vw - 28px);max-height:74vh;padding:24px 18px 18px!important;border-radius:18px}
   .pp-faq-dock-toggle{min-height:46px;padding:11px 15px;font-size:10px}
@@ -971,7 +974,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
         <span>Website</span>
         <input type="text" name="website" tabindex="-1" autocomplete="off">
       </label>
-      <div style="display:flex;gap:12px">
+      <div class="pp-eval-contact-row">
         <label style="flex:1;display:flex;flex-direction:column;gap:6px">
           <span style="font-size:12px;color:#7f8997;font-weight:500">Email</span>
           <input required="" type="email" name="email" maxlength="120" autocomplete="email" placeholder="tu@email.com" style="padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f4f0e8;font-family:inherit;font-size:14.5px;outline:none">
@@ -995,6 +998,7 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
       <p style="margin:2px 0 -4px;font-size:11.5px;line-height:1.5;color:#697483" data-en="Public scheduling channel only. Do not share genetic data, diagnoses, symptoms, lab results, medications, medical-record numbers or another person's information. Sensitive intake will occur later through a separately authorized secure channel.">Canal público solo para coordinación. No compartas datos genéticos, diagnósticos, síntomas, resultados de laboratorio, medicamentos, números de expediente ni información de otra persona. El intake sensible se realizará luego mediante un canal seguro autorizado por separado.</p>
 
       <button type="submit" data-eval-submit="" style="margin-top:8px;padding:15px;border-radius:100px;border:0;background:#f4f0e8;color:#070b12;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" data-en="Send request">Enviar solicitud</button>
+      <p data-eval-error="" role="alert" aria-live="assertive" tabindex="-1" hidden style="margin:0;padding:12px 14px;border:1px solid rgba(224,112,112,.36);border-radius:10px;background:rgba(224,112,112,.08);color:#efaaaa;font-size:12.5px;line-height:1.55;text-align:center">No pudimos enviar tu solicitud en este momento. Inténtalo nuevamente.</p>
       <p style="margin:0;text-align:center;font-size:12px;color:#697483" data-en="Scheduling and initial contact only — do not include sensitive health information">Solo coordinación y contacto inicial — no incluyas información sensible de salud</p>
     </form>
 
@@ -1002,18 +1006,9 @@ input:focus,textarea:focus{border-color:rgba(199,166,90,.55)!important}
     <div data-eval-step="done" style="display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:12px 0 0">
       <div style="width:52px;height:52px;border-radius:50%;background:#c7a65a;display:flex;align-items:center;justify-content:center;color:#070b12;font-size:24px;font-weight:700">✓</div>
       <h3 style="margin:0;font-size:22px;font-weight:600" data-en="Thank you">Gracias</h3>
-      <p data-eval-done-message="" style="margin:0;max-width:400px;font-size:15px;line-height:1.65;color:#c1c1c6" data-en="The team will get in touch with you.">El equipo se pondrá en contacto contigo.</p>
-
-      <div data-eval-summary="" style="width:100%;margin-top:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.015);font-size:13px;line-height:1.7;color:#9ea7b4;text-align:left"></div>
-
-      <div data-eval-email-fallback="" style="width:100%;padding:18px 20px;border:1px solid rgba(199,166,90,.28);border-radius:12px;background:rgba(199,166,90,.06);text-align:left">
-        <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#e8e8ea" data-en="Your email app should have opened with a scheduling-only request ready to send. Do not add health or genetic information. If it didn't open, use one of the options below.">Se abrió tu aplicación de correo con una solicitud únicamente de coordinación. No añadas información de salud ni genética. Si no se abrió, usa una de las opciones de abajo.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:9px">
-          <a data-eval-mailto="" href="#" style="font-size:13px;font-weight:600;color:#070b12;background:#c7a65a;padding:10px 18px;border-radius:100px;text-decoration:none" data-en="Open my email app">Abrir mi correo</a>
-          <button type="button" data-eval-copy="" style="font-size:13px;font-weight:600;color:#f4f0e8;background:transparent;border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:100px;font-family:inherit;cursor:pointer" data-en="Copy my details">Copiar mis datos</button>
-        </div>
-        <p style="margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#7f8997" data-en="Or write to us directly:">O escríbenos directamente:</p>
-        <p style="margin:2px 0 0;font-size:13px;font-weight:600;color:#f4f0e8">info@cuadradodeficonsulting.com</p>
+      <div data-eval-done-message="" style="margin:0;max-width:400px;font-size:15px;line-height:1.65;color:#c1c1c6">
+        <p style="margin:0">Hemos recibido tu solicitud.</p>
+        <p style="margin:8px 0 0">Nuestro equipo estará en contacto contigo próximamente.</p>
       </div>
 
       <button type="button" data-eval-done="" style="margin-top:6px;padding:13px 30px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f4f0e8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" data-en="Close">Cerrar</button>

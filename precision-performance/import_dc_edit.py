@@ -148,8 +148,8 @@ def main(source=DEFAULT_INPUT):
         raise SystemExit("Faltan elementos críticos: " + ", ".join(missing))
     if "formspree.io" in output_js or re.search(r"fetch\s*\(\s*['\"]https?://", output_js):
         raise SystemExit("La edición intenta reintroducir un endpoint externo prohibido para bienestar.")
-    if "'mailto:' + EVAL_INBOX" not in output_js:
-        raise SystemExit("Falta el flujo de coordinación por correo sin intake clínico.")
+    if "window.location.href = mailtoHref" in output_js or "data-eval-mailto" in output_html:
+        raise SystemExit("La edición intenta reintroducir un fallback mailto en el formulario.")
     if "No compartas datos genéticos" not in output_html:
         raise SystemExit("Falta el aviso público que prohíbe enviar ePHI.")
 
